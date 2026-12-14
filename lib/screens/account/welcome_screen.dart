@@ -51,56 +51,68 @@ class WelcomeScreen extends StatelessWidget {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(KappSpace.screen, KappSpace.s8, KappSpace.screen, KappSpace.s8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const _LocationPill(),
-                  const Spacer(),
-                  const _LiveParkCard(),
-                  const SizedBox(height: KappSpace.s24),
-                  Text(
-                    context.t('welcome.wordmark'),
-                    style: KappText.hero.copyWith(color: c.text, fontWeight: FontWeight.w800),
-                  ),
-                  const SizedBox(height: KappSpace.s8),
-                  Text(context.t('welcome.title'), style: KappText.hero.copyWith(color: c.text)),
-                  const SizedBox(height: KappSpace.s12),
-                  Text(context.t('welcome.body'), style: KappText.body.copyWith(color: c.muted)),
-                  const SizedBox(height: KappSpace.s24),
-                  KappButton(
-                    label: context.t('welcome.start'),
-                    trailingArrow: true,
-                    onPressed: () => context.push(Routes.onboardingDiscover),
-                  ),
-                  const SizedBox(height: KappSpace.s12),
-                  KappButton(
-                    label: context.t('auth.continueWithApple'),
-                    icon: KappIcons.apple,
-                    style: ButtonStyleKind.apple,
-                    // Sign in with Apple needs a paid Apple developer account; disabled until then.
-                    onPressed: null,
-                  ),
-                  KappLink(
-                    label: context.t('welcome.haveAccount'),
-                    center: true,
-                    onPressed: () => context.push(Routes.logIn),
-                  ),
-                  // Opens the app with the sample account and the demo tour (for a teacher).
-                  KappButton(
-                    label: context.t('welcome.demo'),
-                    icon: KappIcons.sparkles,
-                    style: ButtonStyleKind.secondary,
-                    small: true,
-                    onPressed: () {
-                      context.read<AppState>().signIn();
-                      context.go(Routes.demoGuide);
-                    },
-                  ),
-                ],
+            // On a tall phone the Spacer pushes the text to the bottom. On a small phone or in
+            // landscape there is not enough height, so the content scrolls instead of overflowing:
+            // the scroll view is at least as tall as the screen and IntrinsicHeight lets the
+            // Spacer work inside it.
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: IntrinsicHeight(child: _content(context)),
+                ),
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _content(BuildContext context) {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(KappSpace.screen, KappSpace.s8, KappSpace.screen, KappSpace.s8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const _LocationPill(),
+          const Spacer(),
+          const _LiveParkCard(),
+          const SizedBox(height: KappSpace.s24),
+          Text(
+            context.t('welcome.wordmark'),
+            style: KappText.hero.copyWith(color: c.text, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: KappSpace.s8),
+          Text(context.t('welcome.title'), style: KappText.hero.copyWith(color: c.text)),
+          const SizedBox(height: KappSpace.s12),
+          Text(context.t('welcome.body'), style: KappText.body.copyWith(color: c.muted)),
+          const SizedBox(height: KappSpace.s24),
+          KappButton(
+            label: context.t('welcome.start'),
+            trailingArrow: true,
+            onPressed: () => context.push(Routes.onboardingDiscover),
+          ),
+          const SizedBox(height: KappSpace.s12),
+          KappButton(
+            label: context.t('auth.continueWithApple'),
+            icon: KappIcons.apple,
+            style: ButtonStyleKind.apple,
+            // Sign in with Apple needs a paid Apple developer account; disabled until then.
+            onPressed: null,
+          ),
+          KappLink(label: context.t('welcome.haveAccount'), center: true, onPressed: () => context.push(Routes.logIn)),
+          // Opens the app with the sample account and the demo tour (for a teacher).
+          KappButton(
+            label: context.t('welcome.demo'),
+            icon: KappIcons.sparkles,
+            style: ButtonStyleKind.secondary,
+            small: true,
+            onPressed: () {
+              context.read<AppState>().signIn();
+              context.go(Routes.demoGuide);
+            },
           ),
         ],
       ),

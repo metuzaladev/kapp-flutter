@@ -93,9 +93,16 @@ const signedOutPaths = [
   Routes.resetPassword,
 ];
 
-Future<void> startApp(WidgetTester tester, AppState app) async {
-  // An iPhone-sized screen (390 × 844 points like the Figma frames).
-  tester.view.physicalSize = const Size(1170, 2532);
+/// The phone sizes every screen is checked on (logical pixels). qa-lab rotates the phone and
+/// uses small Android phones, so landscape and a small screen must not overflow either.
+const phoneSizes = {
+  'portrait': Size(390, 844), // the Figma frame size
+  'landscape': Size(844, 390),
+  'small phone': Size(320, 568),
+};
+
+Future<void> startApp(WidgetTester tester, AppState app, {Size size = const Size(390, 844)}) async {
+  tester.view.physicalSize = size * 3;
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(KappApp(state: app));
@@ -105,15 +112,22 @@ Future<void> startApp(WidgetTester tester, AppState app) async {
 GoRouter routerOf(WidgetTester tester) => GoRouter.of(tester.element(find.byType(Scaffold).first));
 
 Future<void> visitAll(WidgetTester tester, List<String> paths) async {
+  // Errors (for example overflows) are collected so that one run lists every broken screen.
+  final errors = <String>[];
   for (final path in paths) {
     routerOf(tester).go(path);
     await tester.pumpAndSettle();
     final error = tester.takeException();
-    if (error != null) fail('screen $path: ${error is FlutterError ? error.toStringDeep() : error}');
+    if (error != null) {
+      final text = error is FlutterError ? error.toStringDeep() : '$error';
+      errors.add('screen $path: ${text.split('\n').take(3).join(' ')}');
+      continue;
+    }
     // A key that was not found in the translations shows up as text with dots, e.g. "home.title".
     final rawKeys = find.byWidgetPredicate((w) => w is Text && RegExp(r'^[a-z]+\.[a-zA-Z.]+$').hasMatch(w.data ?? ''));
     expect(rawKeys, findsNothing, reason: 'untranslated text on $path');
   }
+  if (errors.isNotEmpty) fail(errors.join('\n'));
 }
 
 /// Tests draw text with a placeholder font by default; the real fonts give real text widths,
@@ -157,6 +171,19 @@ void main() {
       await startApp(tester, app);
       await visitAll(tester, signedOutPaths);
     });
+  }
+
+  // Landscape and a small phone: every screen, in every language, without overflow.
+  for (final entry in phoneSizes.entries.skip(1)) {
+    for (final language in ['et', 'en', 'ru']) {
+      testWidgets('every screen fits on ${entry.key} ($language)', (tester) async {
+        final app = AppState()..setLocale(Locale(language));
+        await startApp(tester, app, size: entry.value);
+        await visitAll(tester, signedOutPaths);
+        app.signIn();
+        await visitAll(tester, allPaths(app));
+      });
+    }
   }
 
   testWidgets('dark mode renders every tab', (tester) async {

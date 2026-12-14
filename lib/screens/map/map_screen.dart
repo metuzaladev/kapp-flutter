@@ -174,8 +174,15 @@ class _MapScreenState extends State<MapScreen> {
                 const MapCredits(),
                 Row(
                   children: [
-                    _CommunityButton(onTap: () => context.push(Routes.community)),
-                    const Spacer(),
+                    // Takes the space left by the two round buttons; on a narrow phone the
+                    // label is shortened with "…" instead of overflowing.
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: _CommunityButton(onTap: () => context.push(Routes.community)),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
                     KappRoundButton(
                       icon: KappIcons.list,
                       tooltip: context.t('map.list'),
@@ -226,10 +233,18 @@ class _CommunityButton extends StatelessWidget {
             boxShadow: [BoxShadow(color: c.shadow, offset: const Offset(0, 6), blurRadius: 20)],
           ),
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               KappIcon(KappIcons.sparkles, size: 20, color: c.accent),
               const SizedBox(width: 8),
-              Text(context.t('map.communityTips'), style: KappText.label.copyWith(color: c.accent)),
+              Flexible(
+                child: Text(
+                  context.t('map.communityTips'),
+                  style: KappText.label.copyWith(color: c.accent),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ],
           ),
         ),

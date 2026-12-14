@@ -112,32 +112,45 @@ class _BalanceCard extends StatelessWidget {
               Expanded(
                 child: Text(context.t('rewards.balance'), style: KappText.label.copyWith(color: c.onBrand)),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(color: c.onBrand.withValues(alpha: 0.18), borderRadius: KappRadius.round),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    KappIcon(KappIcons.trophy, size: 14, color: c.onBrand),
-                    const SizedBox(width: 6),
-                    Text(
-                      context.t('rewards.levelBadge', {'name': context.t(level.nameKey), 'number': level.number}),
-                      style: KappText.caption.copyWith(color: c.onBrand),
-                    ),
-                  ],
+              // Flexible + ellipsis: a long level name is shortened on a narrow phone.
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(color: c.onBrand.withValues(alpha: 0.18), borderRadius: KappRadius.round),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      KappIcon(KappIcons.trophy, size: 14, color: c.onBrand),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          context.t('rewards.levelBadge', {'name': context.t(level.nameKey), 'number': level.number}),
+                          style: KappText.caption.copyWith(color: c.onBrand),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: KappSpace.s12),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(context.format.number(points), style: KappText.display.copyWith(color: c.onBrand)),
-              const SizedBox(width: 8),
-              Text(context.t('rewards.unit'), style: KappText.title.copyWith(color: c.onBrand)),
-            ],
+          // The big number shrinks a little on a narrow phone instead of overflowing.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(context.format.number(points), style: KappText.display.copyWith(color: c.onBrand)),
+                const SizedBox(width: 8),
+                Text(context.t('rewards.unit'), style: KappText.title.copyWith(color: c.onBrand)),
+              ],
+            ),
           ),
           const SizedBox(height: KappSpace.s12),
           ClipRRect(
@@ -186,25 +199,28 @@ class _StreakCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: KappSpace.s12),
+          // Seven equal columns; a tile is 36 px wide, or narrower on a small phone.
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               for (var i = 0; i < 7; i++)
-                Column(
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(color: i < days ? c.brand : c.soft, borderRadius: KappRadius.small),
-                      alignment: Alignment.center,
-                      child: KappIcon(KappIcons.pawPrint, size: 18, color: i < days ? c.onBrand : c.accent),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      context.format.weekdayLetter(monday.add(Duration(days: i))),
-                      style: KappText.micro.copyWith(color: c.muted),
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    children: [
+                      Container(
+                        constraints: const BoxConstraints(maxWidth: 36),
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                        height: 36,
+                        decoration: BoxDecoration(color: i < days ? c.brand : c.soft, borderRadius: KappRadius.small),
+                        alignment: Alignment.center,
+                        child: KappIcon(KappIcons.pawPrint, size: 18, color: i < days ? c.onBrand : c.accent),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        context.format.weekdayLetter(monday.add(Duration(days: i))),
+                        style: KappText.micro.copyWith(color: c.muted),
+                      ),
+                    ],
+                  ),
                 ),
             ],
           ),

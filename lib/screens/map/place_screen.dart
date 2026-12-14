@@ -76,7 +76,10 @@ class _PlaceScreenState extends State<PlaceScreen> {
           ),
           Align(
             alignment: Alignment.bottomCenter,
+            // The sheet never grows over the back button. In landscape it is not tall enough for
+            // everything, so its content scrolls.
             child: Container(
+              constraints: BoxConstraints(maxHeight: screenHeight - MediaQuery.paddingOf(context).top - 72),
               width: double.infinity,
               padding: EdgeInsets.fromLTRB(
                 KappSpace.screen,
@@ -89,14 +92,16 @@ class _PlaceScreenState extends State<PlaceScreen> {
                 borderRadius: KappRadius.sheet,
                 boxShadow: [BoxShadow(color: c.shadow, offset: const Offset(0, -4), blurRadius: 24)],
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: spaced([
-                  const SheetHandle(),
-                  _PlaceHeader(place: place, service: service),
-                  if (service != null) ..._serviceContent(context, service) else ..._placeContent(context, place),
-                ], KappSpace.s16),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: spaced([
+                    const SheetHandle(),
+                    _PlaceHeader(place: place, service: service),
+                    if (service != null) ..._serviceContent(context, service) else ..._placeContent(context, place),
+                  ], KappSpace.s16),
+                ),
               ),
             ),
           ),
