@@ -99,6 +99,12 @@ class ProfileScreen extends StatelessWidget {
           onTap: () => context.push(Routes.favorites),
         ),
         ListRow(
+          icon: KappIcons.circleHelp,
+          title: context.t('profile.demo'),
+          subtitle: context.t('profile.demoBody'),
+          onTap: () => context.push(Routes.demoGuide),
+        ),
+        ListRow(
           icon: KappIcons.settings,
           title: context.t('profile.settings'),
           subtitle: context.t('profile.settingsBody'),

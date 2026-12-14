@@ -32,7 +32,12 @@ class AppState extends ChangeNotifier {
       _bookings = demo.bookings,
       _vaccinations = demo.vaccinations,
       _vetVisits = demo.vetVisits,
-      _dogPhotos = demo.dogPhotos;
+      _dogPhotos = demo.dogPhotos,
+      shops = demo.shops,
+      challenges = demo.challenges,
+      _pawHistory = demo.pawHistory,
+      _redemptions = demo.redemptions,
+      points = demo.pawHistory.fold(0, (sum, e) => sum + e.amount);
 
   // ---------------------------------------------------------------------------
   // Account and app settings
@@ -192,7 +197,7 @@ class AppState extends ChangeNotifier {
         status: VisitStatus.active,
       ),
     ];
-    points += 5;
+    _earn(PawReason.checkIn, 5, park(parkId).name);
     notifyListeners();
   }
 
@@ -236,7 +241,7 @@ class AppState extends ChangeNotifier {
         ...reviewsFor(parkId),
       ];
     }
-    points += 5;
+    _earn(PawReason.review, 5, park(parkId).name);
     notifyListeners();
   }
 
@@ -379,8 +384,62 @@ class AppState extends ChangeNotifier {
   final List<FeedPost> feed;
   List<Booking> _bookings;
 
-  /// Käpad (paws) earned by walks, visits and recommendations.
-  int points = 320;
+  /// Käpad (paws) earned by walks, visits and recommendations, minus what was spent in
+  /// the shops. Starts as the sum of the sample history (320).
+  int points;
+
+  /// Everything earned and spent, newest first (Käpad → Ajalugu).
+  List<PawEntry> _pawHistory;
+  List<PawEntry> get pawHistory => [..._pawHistory]..sort((a, b) => b.time.compareTo(a.time));
+
+  /// This week's challenges (Kuidas teenida).
+  final List<PawChallenge> challenges;
+
+  /// Shops that accept Käpad and the coupons the user got there.
+  final List<PartnerShop> shops;
+  List<Redemption> _redemptions;
+  List<Redemption> get redemptions => [..._redemptions]..sort((a, b) => b.time.compareTo(a.time));
+
+  PartnerShop shop(String id) => shops.firstWhere((s) => s.id == id);
+  ShopItem shopItem(String shopId, String itemId) => shop(shopId).items.firstWhere((i) => i.id == itemId);
+  Redemption redemption(String id) => _redemptions.firstWhere((r) => r.id == id);
+
+  void _earn(PawReason reason, int amount, String detail) {
+    points += amount;
+    _pawHistory = [PawEntry(reason: reason, amount: amount, time: DateTime.now(), detail: detail), ..._pawHistory];
+  }
+
+  /// Exchanges paws for [itemId] in [shopId]. Returns the coupon, or null when the user
+  /// does not have enough paws.
+  Redemption? redeem(String shopId, String itemId) {
+    final shop = this.shop(shopId);
+    final item = shopItem(shopId, itemId);
+    if (points < item.pawPrice) return null;
+    final now = DateTime.now();
+    final redemption = Redemption(
+      id: 'r${now.microsecondsSinceEpoch}',
+      shopId: shopId,
+      itemId: itemId,
+      code: couponCode(now.microsecondsSinceEpoch),
+      time: now,
+    );
+    _redemptions = [..._redemptions, redemption];
+    _earn(PawReason.redeem, -item.pawPrice, '${shop.name} · ${item.name}');
+    notifyListeners();
+    return redemption;
+  }
+
+  /// A short code like "KAPP-7Q4M" without letters that look alike (0/O, 1/I).
+  static String couponCode(int seed) {
+    const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var n = seed;
+    final buffer = StringBuffer('KAPP-');
+    for (var i = 0; i < 4; i++) {
+      buffer.write(letters[n % letters.length]);
+      n = n ~/ letters.length + 7919 * (i + 1);
+    }
+    return buffer.toString();
+  }
 
   /// Days in a row the user has been outside.
   int streakDays = 5;
@@ -445,7 +504,7 @@ class AppState extends ChangeNotifier {
       note: note,
     );
     _bookings = [..._bookings, booking];
-    points += 20;
+    _earn(PawReason.booking, 20, service(serviceId).name);
     notifyListeners();
     return booking;
   }

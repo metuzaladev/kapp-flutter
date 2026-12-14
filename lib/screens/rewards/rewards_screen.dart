@@ -13,6 +13,7 @@ import '../../widgets/buttons.dart';
 import '../../widgets/cards.dart';
 import '../../widgets/kapp_icon.dart';
 import '../../widgets/screen.dart';
+import 'paw_widgets.dart';
 
 /// A Käpad level and how many paws it needs.
 class RewardLevel {
@@ -35,15 +36,6 @@ RewardLevel currentLevel(int points) => rewardLevels.lastWhere((l) => points >= 
 
 RewardLevel? nextLevel(int points) => rewardLevels.where((l) => l.from > points).firstOrNull;
 
-/// Ways to earn paws, shown under "Kuidas teenida".
-const _earnings = [
-  (key: 'walk', icon: KappIcons.footprints, points: 10),
-  (key: 'checkIn', icon: KappIcons.mapPin, points: 5),
-  (key: 'newPlace', icon: KappIcons.sparkles, points: 15),
-  (key: 'review', icon: KappIcons.star, points: 5),
-  (key: 'friendJoins', icon: KappIcons.users, points: 25),
-];
-
 /// Figma "Rewards / Käpad": balance, level, streak and ways to earn.
 class RewardsScreen extends StatelessWidget {
   const RewardsScreen({super.key});
@@ -64,14 +56,28 @@ class RewardsScreen extends StatelessWidget {
           onPressed: () => context.push(Routes.shop),
         ),
         _StreakCard(days: app.streakDays),
-        SectionHeading(context.t('rewards.howToEarn')),
-        for (final e in _earnings)
+        SectionHeading(
+          context.t('rewards.howToEarn'),
+          action: KappLink(label: context.t('rewards.seeAll'), onPressed: () => context.push(Routes.earn)),
+        ),
+        for (final e in pawEarnings.take(4))
           ListRow(
             icon: e.icon,
             title: context.t('rewards.earn.${e.key}.title'),
             subtitle: context.t('rewards.earn.${e.key}.body'),
             trailing: KappTag(label: '+${e.points}', icon: KappIcons.pawPrint),
           ),
+        KappButton(
+          label: context.t('rewards.allWays'),
+          style: ButtonStyleKind.secondary,
+          trailingArrow: true,
+          onPressed: () => context.push(Routes.earn),
+        ),
+        SectionHeading(
+          context.t('rewards.recent'),
+          action: KappLink(label: context.t('rewards.history'), onPressed: () => context.push(Routes.pawHistory)),
+        ),
+        for (final entry in app.pawHistory.take(4)) PawHistoryRow(entry: entry),
         InfoCard(
           title: context.t('rewards.honestyTitle'),
           body: context.t('rewards.honestyBody'),

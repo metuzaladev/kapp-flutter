@@ -476,3 +476,129 @@ class FeedPost {
   /// Extra info after the distance, e.g. "avatud 21-ni" (data, written by the author).
   final String detail;
 }
+
+// -----------------------------------------------------------------------------
+// Käpad: history, weekly challenges and the partner shops where paws are spent
+// -----------------------------------------------------------------------------
+
+/// Why the user got (or spent) paws. Keys match `paws.reason.*` in the translations.
+enum PawReason { walk, checkIn, review, newPlace, friendJoins, booking, streak, challenge, redeem }
+
+/// One line in the Käpad history: + for earned paws, − for paws spent in a shop.
+class PawEntry {
+  const PawEntry({required this.reason, required this.amount, required this.time, this.detail = ''});
+
+  final PawReason reason;
+  final int amount;
+  final DateTime time;
+
+  /// The park, shop or friend the entry is about (data, not translated).
+  final String detail;
+}
+
+/// A weekly challenge on the "Kuidas teenida" screen, e.g. 5 walks this week → +50 paws.
+/// The key matches `earn.challenge.*` in the translations.
+class PawChallenge {
+  const PawChallenge({
+    required this.key,
+    required this.icon,
+    required this.done,
+    required this.goal,
+    required this.reward,
+  });
+
+  final String key;
+  final String icon;
+  final int done;
+  final int goal;
+  final int reward;
+
+  bool get isComplete => done >= goal;
+}
+
+/// What a partner shop sells. Keys match `shops.kind.*`.
+enum ShopKind { petStore, bakery, cafe, grooming }
+
+/// Something a partner shop gives for paws.
+class ShopItem {
+  const ShopItem({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.pawPrice,
+    required this.worth,
+    required this.icon,
+  });
+
+  final String id;
+  final String name;
+  final String description;
+  final int pawPrice;
+
+  /// What the item would cost in euros, shown as "väärtus 6,90 €".
+  final double worth;
+  final String icon;
+}
+
+/// A shop that accepts Käpad (Pood → Poed).
+class PartnerShop {
+  const PartnerShop({
+    required this.id,
+    required this.name,
+    required this.kind,
+    required this.district,
+    required this.address,
+    required this.hours,
+    required this.description,
+    required this.icon,
+    required this.colorIndex,
+    required this.distanceKm,
+    required this.rating,
+    required this.items,
+    this.photo,
+    this.isNew = false,
+  });
+
+  final String id;
+  final String name;
+  final ShopKind kind;
+  final String district;
+  final String address;
+  final String hours;
+  final String description;
+  final String icon;
+
+  /// Which reward colour (KappColors.rewardLevels) the shop's logo tile uses.
+  final int colorIndex;
+  final double distanceKm;
+  final double rating;
+  final List<ShopItem> items;
+  final String? photo;
+
+  /// Joined Käpp recently ("Uus").
+  final bool isNew;
+
+  int get cheapest => items.map((i) => i.pawPrice).reduce((a, b) => a < b ? a : b);
+}
+
+/// A coupon the user got for paws. The code is shown at the shop's till.
+class Redemption {
+  const Redemption({
+    required this.id,
+    required this.shopId,
+    required this.itemId,
+    required this.code,
+    required this.time,
+    this.used = false,
+  });
+
+  final String id;
+  final String shopId;
+  final String itemId;
+  final String code;
+  final DateTime time;
+  final bool used;
+
+  /// Coupons are valid for 30 days.
+  DateTime get validUntil => time.add(const Duration(days: 30));
+}

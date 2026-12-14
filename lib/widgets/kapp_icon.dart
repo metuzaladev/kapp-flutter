@@ -42,6 +42,7 @@ abstract final class KappIcons {
   static const circleHelp = 'circle-help';
   static const clock = 'clock';
   static const coffee = 'coffee';
+  static const cookie = 'cookie';
   static const dog = 'dog';
   static const droplet = 'droplet';
   static const eye = 'eye';

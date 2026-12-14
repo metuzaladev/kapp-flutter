@@ -30,7 +30,8 @@
     "start": "Let’s start",
     "haveAccount": "I already have an account",
     "liveTitle": "{dogs} in {park} park",
-    "livePlaying": "{names} are playing"
+    "livePlaying": "{names} are playing",
+    "demo": "Try the demo (for teachers)"
   },
   "auth": {
     "continueWithApple": "Continue with Apple",
@@ -278,28 +279,47 @@
     "earn": {
       "walk": {
         "title": "Walk",
-        "body": "At least 30 minutes"
+        "body": "At least 30 minutes",
+        "how": "Start a walk in the app. At least 30 minutes gives 10 paws."
       },
       "checkIn": {
         "title": "In the park",
-        "body": "Check in at a park"
+        "body": "Check in at a park",
+        "how": "Tap “We’re here” in a park. Once per park per day."
       },
       "newPlace": {
         "title": "New place",
-        "body": "When the community confirms it"
+        "body": "When the community confirms it",
+        "how": "Suggest a new dog-friendly place. Paws come when the community confirms it."
       },
       "review": {
         "title": "Review",
-        "body": "Of a park or a service"
+        "body": "Of a park or a service",
+        "how": "After a visit, write a few lines about the park or service."
       },
       "friendJoins": {
         "title": "A friend joins",
-        "body": "With your invitation"
+        "body": "With your invitation",
+        "how": "Invite a friend to Käpp. Paws come when they add their dog."
+      },
+      "streak": {
+        "title": "Daily streak",
+        "body": "Outside every day",
+        "how": "Go outside every day. Each day in a row gives +5."
+      },
+      "booking": {
+        "title": "Booking",
+        "body": "A partner service",
+        "how": "Book grooming or training with a Käpp partner."
       }
     },
     "honestyTitle": "Honesty first",
     "honestyBody": "Paws come from confirmed activities. Double check-ins and faked walks don’t count.",
-    "note": "Paws have no monetary value."
+    "note": "Paws have no monetary value.",
+    "seeAll": "All",
+    "allWays": "All ways to earn paws",
+    "recent": "Recent",
+    "history": "History"
   },
   "home": {
     "greeting": "Walkies, {dog}?",
@@ -887,7 +907,9 @@
     "favorites": "Favourite parks",
     "favoritesBody": "Always good to come back",
     "settings": "Settings",
-    "settingsBody": "Make Käpp your own"
+    "settingsBody": "Make Käpp your own",
+    "demo": "Demo guide",
+    "demoBody": "What to try in the app"
   },
   "editProfile": {
     "title": "Just like you.",
@@ -968,7 +990,15 @@
       "subtitle": "Blocking and reporting"
     },
     "writeUs": "Write to us",
-    "writeUsBody": "In the app’s support form you can describe the problem and add a screenshot."
+    "writeUsBody": "In the app’s support form you can describe the problem and add a screenshot.",
+    "demo": {
+      "title": "How do I try the app?",
+      "subtitle": "Step-by-step demo guide"
+    },
+    "paws": {
+      "title": "How do I earn paws?",
+      "subtitle": "Activities, challenges and levels"
+    }
   },
   "shop": {
     "title": "Shop.",
@@ -987,7 +1017,20 @@
     "popularServices": "Popular services",
     "partnerProducts": "Partner products",
     "addToCart": "Add to cart: {product}",
-    "added": "Added to cart."
+    "added": "Added to cart.",
+    "shops": "Shops",
+    "spendHere": "Exchange paws in partner shops.",
+    "myCoupons": "My coupons",
+    "showCode": "Show",
+    "partnerShops": "Partner shops",
+    "moreSoon": "More shops soon",
+    "moreSoonBody": "More cafés and pet shops in Tallinn and Tartu are joining.",
+    "new": "New",
+    "fromPaws": "from {paws}",
+    "items": {
+      "one": "{count} item",
+      "other": "{count} items"
+    }
   },
   "addService": {
     "title": "Add a service",
@@ -1002,5 +1045,146 @@
     "note": "Only Käpp partners can be booked in the app. The service you add stays in the list so it is always at hand.",
     "save": "Add service",
     "done": "Service added"
+  },
+  "paws": {
+    "title": "Paw history.",
+    "subtitle": "Everything that came in and went out.",
+    "earned": "Earned",
+    "spent": "Spent",
+    "balance": "Balance",
+    "yesterday": "yesterday",
+    "streakDays": {
+      "one": "{count} day in a row",
+      "other": "{count} days in a row"
+    },
+    "reason": {
+      "walk": "Walk",
+      "checkIn": "In the park",
+      "review": "Review",
+      "newPlace": "New place confirmed",
+      "friendJoins": "A friend joined",
+      "booking": "Booking",
+      "streak": "Daily streak",
+      "challenge": "Weekly challenge",
+      "redeem": "Spent in a shop"
+    }
+  },
+  "earn": {
+    "title": "How to earn.",
+    "subtitle": "Every good walk counts.",
+    "stepsTitle": "Three steps",
+    "step": {
+      "do": {
+        "title": "Do",
+        "body": "Walk, check in at parks, suggest places."
+      },
+      "confirm": {
+        "title": "We confirm",
+        "body": "Paws for confirmed activities go straight to your account."
+      },
+      "spend": {
+        "title": "Spend",
+        "body": "Exchange paws for treats and gear in partner shops."
+      }
+    },
+    "everyDay": "Every day",
+    "community": "In the community",
+    "challenges": "Weekly challenges",
+    "challengesBody": "New challenges every Monday.",
+    "challenge": {
+      "walks": "5 walks this week",
+      "parks": "Visit 2 different parks",
+      "invite": "Invite a friend to Käpp",
+      "review": "Write one review"
+    },
+    "challengeDone": "Done! The paws are in your account.",
+    "progress": "{done} / {goal} done",
+    "levels": "Levels",
+    "perk": {
+      "puppy": "Start: all shops are open",
+      "walker": "−5% on partner services",
+      "parkFriend": "−10% on partner services",
+      "parkLegend": "−15% and special offers",
+      "packLeader": "−15% and a gift every month"
+    },
+    "youAreHere": "You",
+    "from": "from {points}",
+    "toShops": "See where to spend paws"
+  },
+  "shops": {
+    "kind": {
+      "petStore": "Pet shop",
+      "bakery": "Dog bakery",
+      "cafe": "Café",
+      "grooming": "Grooming"
+    },
+    "rating": "{rating} · community rating",
+    "earnMore": "Earn more",
+    "forPaws": "For paws",
+    "howTitle": "How does it work?",
+    "howBody": "Pick an item and exchange paws. You get a code to show at the till. It is valid for 30 days.",
+    "worth": "worth {price}",
+    "missing": "{paws} more needed",
+    "redeem": "Exchange",
+    "confirmTitle": "Exchange: {item}?",
+    "confirmBody": "This uses {paws} at {shop}. You will have {left} left.",
+    "confirm": "Exchange paws",
+    "cancel": "Cancel"
+  },
+  "coupon": {
+    "title": "Your coupon is ready!",
+    "subtitle": "Show the code at the {shop} till.",
+    "code": "Code",
+    "validUntil": "Valid until {date}",
+    "howTitle": "At the till",
+    "howBody": "Say you are paying with paws and show the code. It can be used once.",
+    "backToShops": "Back to shops"
+  },
+  "demo": {
+    "title": "Demo guide.",
+    "subtitle": "See how Käpp works in a couple of minutes.",
+    "accountTitle": "You are on the demo account",
+    "accountBody": "{name} and the dog {dog}. The account has {paws} paws, {friends} friends, visits, messages and bookings. All data is sample data.",
+    "tryThis": "Try these in order",
+    "step": {
+      "home": {
+        "title": "Home",
+        "body": "The nearest park, how many dogs are there now and friends’ plans."
+      },
+      "checkIn": {
+        "title": "Check in at a park",
+        "body": "Tap “Check in” and get +5 paws right away."
+      },
+      "map": {
+        "title": "Map",
+        "body": "Parks, cafés and services on the map. Try the filters."
+      },
+      "dog": {
+        "title": "Dog profile",
+        "body": "Freddy’s personality, health, vaccinations and photos."
+      },
+      "friends": {
+        "title": "Friends and messages",
+        "body": "Send a friend request or write to Mari."
+      },
+      "earn": {
+        "title": "How to earn paws",
+        "body": "Activities, weekly challenges and levels."
+      },
+      "shops": {
+        "title": "Shops",
+        "body": "Exchange paws in a partner shop and get a coupon code."
+      },
+      "book": {
+        "title": "Book a service",
+        "body": "Book grooming and earn +20 paws."
+      },
+      "settings": {
+        "title": "Settings",
+        "body": "Switch the language (Estonian, English, Russian) and try dark mode."
+      }
+    },
+    "noteTitle": "Sample data",
+    "noteBody": "The app works without a server. Everything you do stays until the app is closed and then starts over."
   }
 }

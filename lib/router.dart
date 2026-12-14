@@ -35,6 +35,7 @@ import 'screens/map/park_screen.dart';
 import 'screens/map/park_visitors_screen.dart';
 import 'screens/map/place_screen.dart';
 import 'screens/map/suggest_place_screen.dart';
+import 'screens/profile/demo_guide_screen.dart';
 import 'screens/profile/edit_profile_screen.dart';
 import 'screens/profile/help_screen.dart';
 import 'screens/profile/location_settings_screen.dart';
@@ -42,8 +43,12 @@ import 'screens/profile/notification_settings_screen.dart';
 import 'screens/profile/privacy_screen.dart';
 import 'screens/profile/profile_screen.dart';
 import 'screens/profile/settings_screen.dart';
+import 'screens/rewards/coupon_screen.dart';
+import 'screens/rewards/earn_screen.dart';
+import 'screens/rewards/paw_history_screen.dart';
 import 'screens/rewards/rewards_screen.dart';
 import 'screens/rewards/shop_screen.dart';
+import 'screens/rewards/store_screen.dart';
 import 'screens/services/add_park_screen.dart';
 import 'screens/services/add_service_screen.dart';
 import 'screens/services/booking_confirmed_screen.dart';
@@ -108,7 +113,12 @@ abstract final class Routes {
   static const meetups = '/profile/meetups';
   static const bookings = '/profile/bookings';
   static const rewards = '/profile/rewards';
+  static const earn = '/profile/rewards/earn';
+  static const pawHistory = '/profile/rewards/history';
   static const shop = '/profile/shop';
+  static String store(String id) => '/profile/shop/store/$id';
+  static String coupon(String id) => '/profile/shop/coupon/$id';
+  static const demoGuide = '/profile/demo';
   static const settings = '/profile/settings';
   static const privacy = '/profile/settings/privacy';
   static const notificationSettings = '/profile/settings/notifications';
@@ -222,7 +232,12 @@ GoRouter buildRouter(AppState app) {
               tab('meetups', (s) => const MeetupsEmptyScreen()),
               tab('bookings', (s) => const MyBookingsScreen()),
               tab('rewards', (s) => const RewardsScreen()),
+              tab('rewards/earn', (s) => const EarnScreen()),
+              tab('rewards/history', (s) => const PawHistoryScreen()),
               tab('shop', (s) => const ShopScreen()),
+              tab('shop/store/:id', (s) => StoreScreen(shopId: s.pathParameters['id']!)),
+              tab('shop/coupon/:id', (s) => CouponScreen(redemptionId: s.pathParameters['id']!)),
+              tab('demo', (s) => const DemoGuideScreen()),
               tab('settings', (s) => const SettingsScreen()),
               tab('settings/privacy', (s) => const PrivacyScreen()),
               tab('settings/notifications', (s) => const NotificationSettingsScreen()),

@@ -30,7 +30,8 @@
     "start": "Alustame",
     "haveAccount": "Mul on juba konto",
     "liveTitle": "{dogs} {park} pargis",
-    "livePlaying": "{names} mängivad"
+    "livePlaying": "{names} mängivad",
+    "demo": "Proovi demot (õpetajale)"
   },
   "auth": {
     "continueWithApple": "Jätka Apple’iga",
@@ -278,28 +279,47 @@
     "earn": {
       "walk": {
         "title": "Jalutuskäik",
-        "body": "Vähemalt 30 minutit"
+        "body": "Vähemalt 30 minutit",
+        "how": "Alusta jalutuskäiku äpis. Vähemalt 30 minutit toob 10 käppa."
       },
       "checkIn": {
         "title": "Pargis kohal",
-        "body": "Märgi end pargis kohale"
+        "body": "Märgi end pargis kohale",
+        "how": "Vajuta pargis „Oleme siin“. Üks kord pargi kohta päevas."
       },
       "newPlace": {
         "title": "Uus koht",
-        "body": "Kui kogukond kinnitab"
+        "body": "Kui kogukond kinnitab",
+        "how": "Soovita uut koeradega sõbralikku kohta. Käpad tulevad, kui kogukond kinnitab."
       },
       "review": {
         "title": "Arvustus",
-        "body": "Pargile või teenusele"
+        "body": "Pargile või teenusele",
+        "how": "Kirjuta pärast külastust paar rida pargist või teenusest."
       },
       "friendJoins": {
         "title": "Sõber liitub",
-        "body": "Sinu kutsel"
+        "body": "Sinu kutsel",
+        "how": "Kutsu sõber Käppa. Käpad tulevad, kui ta oma koera lisab."
+      },
+      "streak": {
+        "title": "Päevade seeria",
+        "body": "Iga päev järjest õues",
+        "how": "Käi iga päev õues. Iga järjestikune päev annab +5."
+      },
+      "booking": {
+        "title": "Broneering",
+        "body": "Partneri teenus",
+        "how": "Broneeri hooldus või treening Käpp partneri juures."
       }
     },
     "honestyTitle": "Ausus ennekõike",
     "honestyBody": "Käpad tulevad kinnitatud tegevustest. Topelt-kohalolekud ja võltsitud jalutuskäigud ei loe.",
-    "note": "Käppadel ei ole rahalist väärtust."
+    "note": "Käppadel ei ole rahalist väärtust.",
+    "seeAll": "Kõik",
+    "allWays": "Kõik viisid käppasid teenida",
+    "recent": "Viimati",
+    "history": "Ajalugu"
   },
   "home": {
     "greeting": "Õue, {dog}?",
@@ -887,7 +907,9 @@
     "favorites": "Lemmikpargid",
     "favoritesBody": "Alati hea tagasi tulla",
     "settings": "Seaded",
-    "settingsBody": "Tee Käpp enda omaks"
+    "settingsBody": "Tee Käpp enda omaks",
+    "demo": "Demo juhend",
+    "demoBody": "Mida äpis proovida"
   },
   "editProfile": {
     "title": "Täpselt sinu moodi.",
@@ -968,7 +990,15 @@
       "subtitle": "Blokeerimine ja teavitamine"
     },
     "writeUs": "Kirjuta meile",
-    "writeUsBody": "Rakenduse tugivormis saad kirjeldada probleemi ja lisada kuvatõmmise."
+    "writeUsBody": "Rakenduse tugivormis saad kirjeldada probleemi ja lisada kuvatõmmise.",
+    "demo": {
+      "title": "Kuidas äppi proovida?",
+      "subtitle": "Demo juhend samm-sammult"
+    },
+    "paws": {
+      "title": "Kuidas käppasid teenida?",
+      "subtitle": "Tegevused, väljakutsed ja tasemed"
+    }
   },
   "shop": {
     "title": "Pood.",
@@ -987,7 +1017,20 @@
     "popularServices": "Populaarsed teenused",
     "partnerProducts": "Partnerite tooted",
     "addToCart": "Lisa ostukorvi: {product}",
-    "added": "Lisatud ostukorvi."
+    "added": "Lisatud ostukorvi.",
+    "shops": "Poed",
+    "spendHere": "Vaheta käpad partnerpoodides.",
+    "myCoupons": "Minu kupongid",
+    "showCode": "Näita",
+    "partnerShops": "Partnerpoed",
+    "moreSoon": "Varsti rohkem poode",
+    "moreSoonBody": "Liitumas on veel kohvikuid ja lemmikloomapoode Tallinnas ja Tartus.",
+    "new": "Uus",
+    "fromPaws": "alates {paws}",
+    "items": {
+      "one": "{count} toode",
+      "other": "{count} toodet"
+    }
   },
   "addService": {
     "title": "Lisa teenus",
@@ -1002,5 +1045,146 @@
     "note": "Broneerida saab ainult Käpa partnerite juures. Sinu lisatud teenus jääb nimekirja, et see oleks alati käepärast.",
     "save": "Lisa teenus",
     "done": "Teenus lisatud"
+  },
+  "paws": {
+    "title": "Käppade ajalugu.",
+    "subtitle": "Kõik, mis on tulnud ja läinud.",
+    "earned": "Teenitud",
+    "spent": "Kulutatud",
+    "balance": "Saldo",
+    "yesterday": "eile",
+    "streakDays": {
+      "one": "{count} päev järjest",
+      "other": "{count} päeva järjest"
+    },
+    "reason": {
+      "walk": "Jalutuskäik",
+      "checkIn": "Pargis kohal",
+      "review": "Arvustus",
+      "newPlace": "Uus koht kinnitatud",
+      "friendJoins": "Sõber liitus",
+      "booking": "Broneering",
+      "streak": "Päevade seeria",
+      "challenge": "Nädala väljakutse",
+      "redeem": "Vahetatud poes"
+    }
+  },
+  "earn": {
+    "title": "Kuidas teenida.",
+    "subtitle": "Iga hea jalutuskäik loeb.",
+    "stepsTitle": "Kolm sammu",
+    "step": {
+      "do": {
+        "title": "Tee",
+        "body": "Jaluta, märgi end pargis kohale, soovita kohti."
+      },
+      "confirm": {
+        "title": "Kinnitame",
+        "body": "Käpad tulevad kinnitatud tegevustest kohe kontole."
+      },
+      "spend": {
+        "title": "Kasuta",
+        "body": "Vaheta käpad partnerpoodides maiuste ja asjade vastu."
+      }
+    },
+    "everyDay": "Iga päev",
+    "community": "Kogukonnas",
+    "challenges": "Nädala väljakutsed",
+    "challengesBody": "Uued väljakutsed tulevad igal esmaspäeval.",
+    "challenge": {
+      "walks": "5 jalutuskäiku sel nädalal",
+      "parks": "Külasta 2 erinevat parki",
+      "invite": "Kutsu sõber Käppa",
+      "review": "Kirjuta üks arvustus"
+    },
+    "challengeDone": "Tehtud! Käpad on kontol.",
+    "progress": "{done} / {goal} tehtud",
+    "levels": "Tasemed",
+    "perk": {
+      "puppy": "Algus: kõik poed on avatud",
+      "walker": "−5% partnerteenustelt",
+      "parkFriend": "−10% partnerteenustelt",
+      "parkLegend": "−15% ja eripakkumised",
+      "packLeader": "−15% ja kingitus igal kuul"
+    },
+    "youAreHere": "Sina",
+    "from": "alates {points}",
+    "toShops": "Vaata, kus käppasid kasutada"
+  },
+  "shops": {
+    "kind": {
+      "petStore": "Lemmikloomapood",
+      "bakery": "Koerte pagariäri",
+      "cafe": "Kohvik",
+      "grooming": "Hooldus"
+    },
+    "rating": "{rating} · kogukonna hinnang",
+    "earnMore": "Teeni juurde",
+    "forPaws": "Käppade eest",
+    "howTitle": "Kuidas see käib?",
+    "howBody": "Vali toode ja vaheta käpad. Saad koodi, mida näitad kassas. Kood kehtib 30 päeva.",
+    "worth": "väärtus {price}",
+    "missing": "Veel {paws} puudu",
+    "redeem": "Vaheta",
+    "confirmTitle": "Vaheta: {item}?",
+    "confirmBody": "Kulub {paws} poes {shop}. Alles jääb {left}.",
+    "confirm": "Vaheta käpad",
+    "cancel": "Loobu"
+  },
+  "coupon": {
+    "title": "Kupong on valmis!",
+    "subtitle": "Näita koodi poe {shop} kassas.",
+    "code": "Kood",
+    "validUntil": "Kehtib kuni {date}",
+    "howTitle": "Kassas",
+    "howBody": "Ütle, et maksad käppadega, ja näita koodi. Kood on ühekordne.",
+    "backToShops": "Tagasi poodidesse"
+  },
+  "demo": {
+    "title": "Demo juhend.",
+    "subtitle": "Nii näed paari minutiga, kuidas Käpp töötab.",
+    "accountTitle": "Sa oled demokontol",
+    "accountBody": "{name} ja koer {dog}. Kontol on {paws} käppa, {friends} sõpra, külastused, sõnumid ja broneeringud. Kõik andmed on näidised.",
+    "tryThis": "Proovi järjest",
+    "step": {
+      "home": {
+        "title": "Avaleht",
+        "body": "Lähim park, mitu koera on praegu pargis ja sõprade plaanid."
+      },
+      "checkIn": {
+        "title": "Märgi end pargis kohale",
+        "body": "Vajuta „Märgi kohalolek“ ja saad kohe +5 käppa."
+      },
+      "map": {
+        "title": "Kaart",
+        "body": "Pargid, kohvikud ja teenused kaardil. Proovi filtreid."
+      },
+      "dog": {
+        "title": "Koera profiil",
+        "body": "Freddy iseloom, tervis, vaktsiinid ja fotod."
+      },
+      "friends": {
+        "title": "Sõbrad ja sõnumid",
+        "body": "Saada sõbrakutse või kirjuta Marile."
+      },
+      "earn": {
+        "title": "Kuidas käppasid teenida",
+        "body": "Tegevused, nädala väljakutsed ja tasemed."
+      },
+      "shops": {
+        "title": "Poed",
+        "body": "Vaheta käpad partnerpoes ja saa kupongikood."
+      },
+      "book": {
+        "title": "Broneeri teenus",
+        "body": "Broneeri hooldus ja teeni +20 käppa."
+      },
+      "settings": {
+        "title": "Seaded",
+        "body": "Vaheta keelt (eesti, inglise, vene) ja proovi tumedat välimust."
+      }
+    },
+    "noteTitle": "Näidisandmed",
+    "noteBody": "Äpp töötab ilma serverita. Kõik, mida teed, jääb alles kuni äpi sulgemiseni ja algab siis uuesti."
   }
 }

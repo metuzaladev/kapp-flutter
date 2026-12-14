@@ -1,5 +1,6 @@
 import 'package:latlong2/latlong.dart';
 
+import '../widgets/kapp_icon.dart';
 import 'models.dart';
 
 /// Sample data the app starts with. There is no server: everything the user does changes
@@ -573,5 +574,213 @@ class DemoData {
       comments: 6,
       detail: 'rihmata ala',
     ),
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Käpad: history, challenges, partner shops and coupons
+  // ---------------------------------------------------------------------------
+
+  /// Everything Kristofer has earned and spent in the last month. The sum is the balance
+  /// the app starts with (320 paws).
+  List<PawEntry> get pawHistory => [
+    PawEntry(reason: PawReason.walk, amount: 10, time: _today(8, 40), detail: 'Kadrioru park'),
+    PawEntry(reason: PawReason.streak, amount: 5, time: _today(8, 41), detail: '5'),
+    PawEntry(reason: PawReason.checkIn, amount: 5, time: _daysAgo(1, 18, 10), detail: 'Politseiaia koerapark'),
+    PawEntry(reason: PawReason.walk, amount: 10, time: _daysAgo(1, 17, 30), detail: 'Politseiaia koerapark'),
+    PawEntry(reason: PawReason.review, amount: 5, time: _daysAgo(2, 19), detail: 'Tiigiveski koerapark'),
+    PawEntry(reason: PawReason.walk, amount: 10, time: _daysAgo(2, 16), detail: 'Tiigiveski koerapark'),
+    PawEntry(reason: PawReason.redeem, amount: -60, time: _daysAgo(3, 12), detail: 'Käpa Pagarikoda · Maiusekarp'),
+    PawEntry(reason: PawReason.booking, amount: 20, time: _daysAgo(3, 11), detail: 'Käpakoda'),
+    PawEntry(reason: PawReason.challenge, amount: 50, time: _daysAgo(4, 9), detail: '5 jalutuskäiku nädalas'),
+    PawEntry(reason: PawReason.newPlace, amount: 15, time: _daysAgo(5, 18), detail: 'Kohvik Kalamaja Kiri'),
+    PawEntry(reason: PawReason.walk, amount: 10, time: _daysAgo(6, 17), detail: 'Karjamaa koerapark'),
+    PawEntry(reason: PawReason.checkIn, amount: 5, time: _daysAgo(7, 17), detail: 'Karjamaa koerapark'),
+    PawEntry(reason: PawReason.friendJoins, amount: 25, time: _daysAgo(8, 10), detail: 'Mari'),
+    PawEntry(reason: PawReason.walk, amount: 10, time: _daysAgo(11, 18), detail: 'Politseiaia koerapark'),
+    PawEntry(reason: PawReason.review, amount: 5, time: _daysAgo(13, 20), detail: 'Käpakoda'),
+    PawEntry(reason: PawReason.challenge, amount: 50, time: _daysAgo(14, 9), detail: '5 jalutuskäiku nädalas'),
+    PawEntry(reason: PawReason.friendJoins, amount: 25, time: _daysAgo(16, 12), detail: 'Karl'),
+    PawEntry(reason: PawReason.booking, amount: 20, time: _daysAgo(18, 15), detail: 'Mõnus samm'),
+    PawEntry(reason: PawReason.newPlace, amount: 15, time: _daysAgo(20, 13), detail: 'Pirita matkarada'),
+    PawEntry(reason: PawReason.walk, amount: 10, time: _daysAgo(22, 17), detail: 'Tiigiveski koerapark'),
+    PawEntry(reason: PawReason.walk, amount: 10, time: _daysAgo(25, 18), detail: 'Politseiaia koerapark'),
+    PawEntry(reason: PawReason.challenge, amount: 50, time: _daysAgo(28, 9), detail: '5 jalutuskäiku nädalas'),
+    PawEntry(reason: PawReason.newPlace, amount: 15, time: _daysAgo(30, 14), detail: 'Kadrioru park'),
+  ];
+
+  /// This week's challenges (Kuidas teenida → Nädala väljakutsed).
+  List<PawChallenge> get challenges => const [
+    PawChallenge(key: 'walks', icon: KappIcons.footprints, done: 3, goal: 5, reward: 50),
+    PawChallenge(key: 'parks', icon: KappIcons.trees, done: 1, goal: 2, reward: 30),
+    PawChallenge(key: 'invite', icon: KappIcons.userPlus, done: 0, goal: 1, reward: 25),
+    PawChallenge(key: 'review', icon: KappIcons.star, done: 1, goal: 1, reward: 10),
+  ];
+
+  /// The first shops that accept Käpad.
+  List<PartnerShop> get shops => const [
+    PartnerShop(
+      id: 'kapa-pagarikoda',
+      name: 'Käpa Pagarikoda',
+      kind: ShopKind.bakery,
+      district: 'Telliskivi',
+      address: 'Telliskivi 60a, Tallinn',
+      hours: 'T–P 9–18',
+      description: 'Koerte pagariäri: kaeraküpsised, maiusekarbid ja sünnipäevatordid ilma suhkruta.',
+      icon: KappIcons.cookie,
+      colorIndex: 0,
+      distanceKm: 1.1,
+      rating: 4.9,
+      photo: Photos.treats,
+      items: [
+        ShopItem(
+          id: 'kupsis',
+          name: 'Kaerahelbeküpsis',
+          description: 'Üks suur küpsis kohe kaasa.',
+          pawPrice: 25,
+          worth: 2,
+          icon: KappIcons.cookie,
+        ),
+        ShopItem(
+          id: 'maiusekarp',
+          name: 'Maiusekarp (10 tk)',
+          description: 'Segu kõige populaarsematest maiustest.',
+          pawPrice: 60,
+          worth: 6.9,
+          icon: KappIcons.gift,
+        ),
+        ShopItem(
+          id: 'kook',
+          name: 'Sünnipäevakook',
+          description: 'Väike kook kanaliha ja porgandiga. Telli päev ette.',
+          pawPrice: 140,
+          worth: 14.5,
+          icon: KappIcons.sparkles,
+        ),
+      ],
+    ),
+    PartnerShop(
+      id: 'karvane-koht',
+      name: 'Karvane Kõht',
+      kind: ShopKind.petStore,
+      district: 'Kalamaja',
+      address: 'Kotzebue 9, Tallinn',
+      hours: 'E–L 10–19',
+      description: 'Väike lemmikloomapood Kalamajas: kohalikud maiused, rihmad ja mänguasjad.',
+      icon: KappIcons.shoppingBag,
+      colorIndex: 4,
+      distanceKm: 0.8,
+      rating: 4.8,
+      items: [
+        ShopItem(
+          id: 'narimispulgad',
+          name: 'Närimispulgad (3 tk)',
+          description: 'Kuivatatud veiseliha, ilma lisaaineteta.',
+          pawPrice: 40,
+          worth: 4.5,
+          icon: KappIcons.bone,
+        ),
+        ShopItem(
+          id: 'pall',
+          name: 'Ujuv mängupall',
+          description: 'Kummist pall, mis ei upu. Sobib keskmistele koertele.',
+          pawPrice: 80,
+          worth: 8.9,
+          icon: KappIcons.dog,
+        ),
+        ShopItem(
+          id: 'helkurrihm',
+          name: 'Helkurrihm',
+          description: '150 cm, helendav õmblus pimedaks ajaks.',
+          pawPrice: 150,
+          worth: 16,
+          icon: KappIcons.sparkles,
+        ),
+      ],
+    ),
+    PartnerShop(
+      id: 'kalamaja-kiri',
+      name: 'Kohvik Kalamaja Kiri',
+      kind: ShopKind.cafe,
+      district: 'Kalamaja',
+      address: 'Soo 22, Tallinn',
+      hours: 'Iga päev 8–21',
+      description: 'Koertega oodatud kohvik. Koerale vesi ja küpsis, inimesele kohv ja terrass.',
+      icon: KappIcons.coffee,
+      colorIndex: 1,
+      distanceKm: 1.2,
+      rating: 4.7,
+      photo: Photos.cafe,
+      items: [
+        ShopItem(
+          id: 'puppuccino',
+          name: 'Puppuccino koerale',
+          description: 'Vahukoor laktoosivabast piimast.',
+          pawPrice: 20,
+          worth: 2,
+          icon: KappIcons.droplet,
+        ),
+        ShopItem(
+          id: 'kohv',
+          name: 'Kohv omanikule',
+          description: 'Iga kohvijook menüüst.',
+          pawPrice: 30,
+          worth: 3.2,
+          icon: KappIcons.coffee,
+        ),
+        ShopItem(
+          id: 'brunch',
+          name: 'Pühapäeva brunch',
+          description: 'Brunch omanikule ja maiusekauss koerale.',
+          pawPrice: 120,
+          worth: 15,
+          icon: KappIcons.heart,
+        ),
+      ],
+    ),
+    PartnerShop(
+      id: 'rihm-ja-rakmed',
+      name: 'Rihm & Rakmed',
+      kind: ShopKind.petStore,
+      district: 'Kesklinn',
+      address: 'Tartu mnt 14, Tallinn',
+      hours: 'E–P 10–20',
+      description: 'Kõik jalutuskäiguks: rihmad, rakmed, kotid ja joogikausid.',
+      icon: KappIcons.store,
+      colorIndex: 3,
+      distanceKm: 1.6,
+      rating: 4.6,
+      isNew: true,
+      items: [
+        ShopItem(
+          id: 'kotid',
+          name: 'Kakakotid (4 rulli)',
+          description: 'Lagunevad kotid, 60 tk.',
+          pawPrice: 30,
+          worth: 3.5,
+          icon: KappIcons.trash,
+        ),
+        ShopItem(
+          id: 'kauss',
+          name: 'Kokkupandav joogikauss',
+          description: 'Mahub taskusse, 350 ml.',
+          pawPrice: 70,
+          worth: 7.9,
+          icon: KappIcons.droplet,
+        ),
+        ShopItem(
+          id: 'rakmed',
+          name: 'Pehmed rakmed',
+          description: 'Ei hõõru, suurused XS–L.',
+          pawPrice: 220,
+          worth: 24.9,
+          icon: KappIcons.heart,
+        ),
+      ],
+    ),
+  ];
+
+  /// The coupon Kristofer got three days ago and has not used yet.
+  List<Redemption> get redemptions => [
+    Redemption(id: 'r1', shopId: 'kapa-pagarikoda', itemId: 'maiusekarp', code: 'KAPP-7Q4M', time: _daysAgo(3, 12)),
   ];
 }

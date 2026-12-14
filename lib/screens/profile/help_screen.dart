@@ -49,6 +49,8 @@ class _HelpScreenState extends State<HelpScreen> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final topics = [
+      (icon: KappIcons.sparkles, key: 'demo', onTap: () => context.push(Routes.demoGuide)),
+      (icon: KappIcons.pawPrint, key: 'paws', onTap: () => context.push(Routes.earn)),
       (icon: KappIcons.circleHelp, key: 'presence', onTap: () => _showAnswer('presence')),
       (icon: KappIcons.users, key: 'friends', onTap: () => _showAnswer('friends')),
       (

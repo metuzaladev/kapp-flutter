@@ -63,6 +63,29 @@ void main() {
     expect(app.points, 340);
   });
 
+  test('checking in is added to the paw history', () {
+    app.checkIn('politseiaia', app.myDog.id);
+    expect(app.pawHistory.first.reason, PawReason.checkIn);
+    expect(app.pawHistory.first.amount, 5);
+    expect(app.pawHistory.fold(0, (sum, e) => sum + e.amount), app.points);
+  });
+
+  test('paws can be exchanged in a partner shop for a coupon', () {
+    final coupons = app.redemptions.length;
+    final coupon = app.redeem('kapa-pagarikoda', 'kook');
+    expect(coupon, isNotNull);
+    expect(coupon!.code, startsWith('KAPP-'));
+    expect(app.points, 320 - 140);
+    expect(app.redemptions.length, coupons + 1);
+    expect(app.pawHistory.first.amount, -140);
+  });
+
+  test('a shop item needs enough paws', () {
+    app.redeem('rihm-ja-rakmed', 'rakmed'); // 220 → 100 left
+    expect(app.redeem('rihm-ja-rakmed', 'rakmed'), isNull);
+    expect(app.points, 100);
+  });
+
   test('messages are added to the conversation', () {
     app.sendMessage('karl', 'Tulen ka!');
     expect(app.conversationWith('karl').last.text, 'Tulen ka!');

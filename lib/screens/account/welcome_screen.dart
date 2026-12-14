@@ -85,6 +85,17 @@ class WelcomeScreen extends StatelessWidget {
                     center: true,
                     onPressed: () => context.push(Routes.logIn),
                   ),
+                  // Opens the app with the sample account and the demo tour (for a teacher).
+                  KappButton(
+                    label: context.t('welcome.demo'),
+                    icon: KappIcons.sparkles,
+                    style: ButtonStyleKind.secondary,
+                    small: true,
+                    onPressed: () {
+                      AppScope.read(context).signIn();
+                      context.go(Routes.demoGuide);
+                    },
+                  ),
                 ],
               ),
             ),
