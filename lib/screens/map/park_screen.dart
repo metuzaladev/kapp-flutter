@@ -244,8 +244,8 @@ class _SquareButton extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          width: 44,
-          height: 44,
+          width: 48,
+          height: 48,
           decoration: BoxDecoration(color: c.soft, borderRadius: KappRadius.card),
           alignment: Alignment.center,
           child: KappIcon(icon, size: 22, color: c.accent),

@@ -149,26 +149,43 @@ class _FeedPostCardState extends State<FeedPostCard> {
                   label: context.t('feed.like'),
                   onTap: () => setState(() => _liked = !_liked),
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 8),
                 _Action(icon: KappIcons.messageCircle, count: post.comments, label: context.t('feed.comments')),
-                const SizedBox(width: 16),
+                const SizedBox(width: 8),
                 GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () => setState(() => _saved = !_saved),
                   child: Semantics(
                     button: true,
                     label: context.t('feed.save'),
-                    child: KappIcon(_saved ? KappIcons.bookmarkFilled : KappIcons.bookmark, size: 22, color: c.text),
+                    child: _TapArea(
+                      child: KappIcon(_saved ? KappIcons.bookmarkFilled : KappIcons.bookmark, size: 22, color: c.text),
+                    ),
                   ),
                 ),
                 const Spacer(),
-                GestureDetector(
-                  onTap: widget.onShowOnMap,
-                  child: Row(
-                    children: [
-                      KappIcon(KappIcons.mapPin, size: 18, color: c.accent),
-                      const SizedBox(width: 4),
-                      Text(context.t('feed.onMap'), style: KappText.label.copyWith(color: c.accent)),
-                    ],
+                // Flexible: on a narrow phone the label is shortened with "…".
+                Flexible(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: widget.onShowOnMap,
+                    child: _TapArea(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          KappIcon(KappIcons.mapPin, size: 18, color: c.accent),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                              context.t('feed.onMap'),
+                              style: KappText.label.copyWith(color: c.accent),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -195,15 +212,35 @@ class _Action extends StatelessWidget {
       label: '$label $count',
       excludeSemantics: true,
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Row(
-          children: [
-            KappIcon(icon, size: 22, color: context.colors.text),
-            const SizedBox(width: 6),
-            Text('$count', style: KappText.label),
-          ],
+        child: _TapArea(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              KappIcon(icon, size: 22, color: context.colors.text),
+              const SizedBox(width: 6),
+              Text('$count', style: KappText.label),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Makes a small icon or label at least 48 × 48 px to tap (Android's minimum), without
+/// changing how it looks.
+class _TapArea extends StatelessWidget {
+  const _TapArea({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+      child: Center(widthFactor: 1, heightFactor: 1, child: child),
     );
   }
 }

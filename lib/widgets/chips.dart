@@ -39,7 +39,7 @@ class KappChip extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: withIcon ? 40 : 44,
+          height: 48, // Android's minimum tap target height
           padding: EdgeInsets.only(left: withIcon ? 12 : 16, right: 16),
           decoration: BoxDecoration(
             color: background,
@@ -104,7 +104,7 @@ class SegmentedPills extends StatelessWidget {
               child: GestureDetector(
                 onTap: () => onSelected(i),
                 child: Container(
-                  height: 46,
+                  height: 48,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: i == selected ? c.brand : c.soft, borderRadius: KappRadius.round),
                   child: Text(labels[i], style: KappText.label.copyWith(color: i == selected ? c.onBrand : c.accent)),

@@ -35,7 +35,7 @@ class KappButton extends StatelessWidget {
   /// Full width (default) or as wide as the label.
   final bool expand;
 
-  /// A 40 px high button for use inside cards ("Oleme siin", "Tulen").
+  /// A narrower button for use inside cards ("Oleme siin", "Tulen"); still 48 px high.
   final bool small;
 
   @override
@@ -75,7 +75,7 @@ class KappButton extends StatelessWidget {
           customBorder: const StadiumBorder(),
           onTap: onPressed,
           child: Container(
-            height: small ? 40 : 52,
+            height: small ? 48 : 52,
             padding: EdgeInsets.symmetric(horizontal: small ? KappSpace.s12 : KappSpace.s16),
             child: content,
           ),
@@ -103,7 +103,8 @@ class KappLink extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onPressed,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: KappSpace.s12),
+          // 20 px of text + 2 × 14 px = 48 px, Android's minimum tap target height.
+          padding: const EdgeInsets.symmetric(vertical: 14),
           child: center ? Center(child: text) : text,
         ),
       ),
@@ -175,7 +176,8 @@ class KappRoundButton extends StatelessWidget {
   }
 }
 
-/// The square back button in the top-left corner of a screen (44 × 44, white with a border).
+/// The square back button in the top-left corner of a screen (48 × 48, white with a border).
+/// 48 dp is Android's minimum tap target size.
 class KappBackButton extends StatelessWidget {
   const KappBackButton({super.key, required this.onPressed, this.icon = KappIcons.arrowLeft});
 
@@ -191,8 +193,8 @@ class KappBackButton extends StatelessWidget {
       child: GestureDetector(
         onTap: onPressed,
         child: Container(
-          width: 44,
-          height: 44,
+          width: 48,
+          height: 48,
           decoration: BoxDecoration(
             color: c.surface,
             borderRadius: const BorderRadius.all(Radius.circular(14)),

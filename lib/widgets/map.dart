@@ -164,30 +164,38 @@ class PlacePin extends StatelessWidget {
   final PlaceCategory category;
   final VoidCallback? onTap;
 
-  static const width = 40.0;
-  static const height = 46.0;
+  // The bubble is 40 px, the tap area 48 × 48 (Android's minimum tap target).
+  static const width = 48.0;
+  static const height = 48.0;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final color = categoryColor(c, category);
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: Column(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: color,
-              shape: BoxShape.circle,
-              border: Border.all(color: c.background, width: 2),
+      child: SizedBox(
+        width: width,
+        height: height,
+        child: Column(
+          // The tip of the tail is at the bottom edge, exactly on the map point.
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: color,
+                shape: BoxShape.circle,
+                border: Border.all(color: c.background, width: 2),
+              ),
+              alignment: Alignment.center,
+              child: KappIcon(categoryIcon(category), size: 20, color: c.mapPinInk),
             ),
-            alignment: Alignment.center,
-            child: KappIcon(categoryIcon(category), size: 20, color: c.mapPinInk),
-          ),
-          _Tail(color: color, width: 12, height: 6),
-        ],
+            _Tail(color: color, width: 12, height: 6),
+          ],
+        ),
       ),
     );
   }

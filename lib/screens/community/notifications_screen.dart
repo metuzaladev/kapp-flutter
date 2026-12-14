@@ -48,7 +48,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       headerTrailing: KappRoundButton(
         icon: KappIcons.messageCircle,
         tooltip: context.t('inbox.title'),
-        size: 44,
+        size: 48,
         onPressed: () => context.push(Routes.inbox),
       ),
       children: [

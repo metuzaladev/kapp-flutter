@@ -38,10 +38,12 @@ class KappTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    // The TextField fills the whole box, so the whole box is the tap target (not only the
+    // 22 px line of text). Its top padding leaves room for the label, which is drawn on top
+    // and ignores taps.
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
         decoration: BoxDecoration(
           color: c.surface,
           borderRadius: KappRadius.card,
@@ -50,11 +52,8 @@ class KappTextField extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Stack(
                 children: [
-                  Text(label, style: KappText.caption.copyWith(color: c.muted)),
-                  const SizedBox(height: 4),
                   TextField(
                     controller: controller,
                     obscureText: obscure,
@@ -65,15 +64,26 @@ class KappTextField extends StatelessWidget {
                     onTap: onTap,
                     onChanged: onChanged,
                     style: KappText.body.copyWith(color: c.text),
-                    decoration: InputDecoration.collapsed(
+                    decoration: InputDecoration(
+                      isDense: true,
+                      border: InputBorder.none,
+                      // 12 px edge + 18 px label + 4 px gap above the text.
+                      contentPadding: EdgeInsets.fromLTRB(16, 34, trailing == null ? 16 : 0, 12),
                       hintText: hint,
                       hintStyle: KappText.body.copyWith(color: c.muted),
+                    ),
+                  ),
+                  Positioned(
+                    left: 16,
+                    top: 12,
+                    child: IgnorePointer(
+                      child: Text(label, style: KappText.caption.copyWith(color: c.muted)),
                     ),
                   ),
                 ],
               ),
             ),
-            if (trailing != null) ...[const SizedBox(width: 12), trailing!],
+            if (trailing != null) Padding(padding: const EdgeInsets.fromLTRB(12, 0, 16, 0), child: trailing!),
           ],
         ),
       ),

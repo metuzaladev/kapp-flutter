@@ -47,7 +47,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
       headerTrailing: KappRoundButton(
         icon: KappIcons.messageCircle,
         tooltip: context.t('inbox.title'),
-        size: 44,
+        size: 48,
         onPressed: () => context.push(Routes.inbox),
       ),
       children: [

@@ -116,7 +116,7 @@ class ScreenHeader extends StatelessWidget {
         children: [
           if (hasNavRow)
             SizedBox(
-              height: 44,
+              height: 48,
               child: Row(
                 children: [
                   if (showBack) KappBackButton(onPressed: onBack ?? () => _goBack(context)),

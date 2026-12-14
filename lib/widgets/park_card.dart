@@ -41,20 +41,31 @@ class ParkCard extends StatelessWidget {
               children: [
                 Positioned.fill(child: Photo(park.photo, radius: 12)),
                 Positioned(left: 10, top: 10, child: ParkTag(park: park)),
+                // The heart is a 34 px circle, but the tap area around it is 48 × 48.
                 Positioned(
-                  right: 10,
-                  top: 10,
+                  right: 3,
+                  top: 3,
                   child: Semantics(
                     button: true,
                     label: context.t(favorite ? 'park.removeFavorite' : 'park.addFavorite'),
                     child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
                       onTap: () => context.read<AppState>().toggleFavorite(park.id),
-                      child: Container(
-                        width: 34,
-                        height: 34,
-                        decoration: BoxDecoration(color: c.surface, shape: BoxShape.circle),
-                        alignment: Alignment.center,
-                        child: KappIcon(favorite ? KappIcons.heartFilled : KappIcons.heart, size: 18, color: c.accent),
+                      child: SizedBox.square(
+                        dimension: 48,
+                        child: Center(
+                          child: Container(
+                            width: 34,
+                            height: 34,
+                            decoration: BoxDecoration(color: c.surface, shape: BoxShape.circle),
+                            alignment: Alignment.center,
+                            child: KappIcon(
+                              favorite ? KappIcons.heartFilled : KappIcons.heart,
+                              size: 18,
+                              color: c.accent,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),

@@ -186,6 +186,29 @@ void main() {
     }
   }
 
+  // qa-lab measures tap targets on an Android phone: Android asks for at least 48 × 48 dp.
+  // Flutter's androidTapTargetGuideline checks every tappable element on the screen.
+  testWidgets('every tappable element is at least 48 × 48 dp', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final app = AppState()..setLocale(const Locale('et'));
+    await startApp(tester, app);
+    final problems = <String>[];
+    Future<void> check(List<String> paths) async {
+      for (final path in paths) {
+        routerOf(tester).go(path);
+        await tester.pumpAndSettle();
+        final result = await androidTapTargetGuideline.evaluate(tester);
+        if (!result.passed) problems.add('$path:\n${result.reason}');
+      }
+    }
+
+    await check(signedOutPaths);
+    app.signIn();
+    await check(allPaths(app));
+    semantics.dispose();
+    if (problems.isNotEmpty) fail(problems.join('\n'));
+  });
+
   testWidgets('dark mode renders every tab', (tester) async {
     final app = AppState()
       ..setThemeMode(ThemeMode.dark)
