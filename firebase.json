@@ -1,0 +1,41 @@
+{
+  "firestore": {
+    "database": "(default)",
+    "location": "eur3",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true
+    }
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "kapp-icd0018-g7tz",
+          "appId": "1:1087563655095:android:bb13e36f20ec686762aa32",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "kapp-icd0018-g7tz",
+          "appId": "1:1087563655095:ios:3db4c5461fb11bba62aa32",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "kapp-icd0018-g7tz",
+          "configurations": {
+            "android": "1:1087563655095:android:bb13e36f20ec686762aa32",
+            "ios": "1:1087563655095:ios:3db4c5461fb11bba62aa32"
+          }
+        }
+      }
+    }
+  }
+}

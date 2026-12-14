@@ -14,10 +14,15 @@ analyzer:
 
 linter:
   rules:
-    - prefer_single_quotes
-    - prefer_const_constructors
-    - prefer_final_locals
-    - avoid_print
-    - unawaited_futures
-    - always_declare_return_types
-    - directives_ordering
+    prefer_single_quotes: true
+    prefer_const_constructors: true
+    prefer_final_locals: true
+    avoid_print: true
+    unawaited_futures: true
+    always_declare_return_types: true
+    directives_ordering: true
+    # KappScreen lists its arguments in screen order: header, content (children), then the
+    # buttons fixed at the bottom. Moving `children` last would hide that order.
+    sort_child_properties_last: false
+    # `if (x != null) x!` reads more plainly than the newer `?x` element syntax.
+    use_null_aware_elements: false

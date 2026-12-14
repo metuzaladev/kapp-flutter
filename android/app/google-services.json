@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1087563655095",
+    "project_id": "kapp-icd0018-g7tz",
+    "storage_bucket": "kapp-icd0018-g7tz.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1087563655095:android:bb13e36f20ec686762aa32",
+        "android_client_info": {
+          "package_name": "ee.icd0018.kapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPdDLt_zr3mxcGSPJpluHeSAeIcEq2btc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
