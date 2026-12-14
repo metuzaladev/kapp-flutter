@@ -209,6 +209,18 @@ void main() {
     if (problems.isNotEmpty) fail(problems.join('\n'));
   });
 
+  // qa-lab finds the login fields by their autofill hints (labels in Estonian are not enough).
+  testWidgets('the login fields are marked as e-mail and password', (tester) async {
+    final app = AppState()..setLocale(const Locale('et'));
+    await startApp(tester, app);
+    routerOf(tester).go(Routes.logIn);
+    await tester.pumpAndSettle();
+    final fields = tester.widgetList<TextField>(find.byType(TextField)).toList();
+    expect(fields[0].autofillHints, [AutofillHints.email]);
+    expect(fields[1].autofillHints, [AutofillHints.password]);
+    expect(fields[1].obscureText, isTrue);
+  });
+
   testWidgets('dark mode renders every tab', (tester) async {
     final app = AppState()
       ..setThemeMode(ThemeMode.dark)

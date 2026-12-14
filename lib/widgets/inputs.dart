@@ -63,6 +63,13 @@ class KappTextField extends StatelessWidget {
                     readOnly: readOnly,
                     onTap: onTap,
                     onChanged: onChanged,
+                    // Autofill hints let the phone (and the qa-lab test agent) know which field
+                    // takes the e-mail address and which the password, in any language.
+                    autofillHints: switch ((keyboardType, obscure)) {
+                      (_, true) => const [AutofillHints.password],
+                      (TextInputType.emailAddress, _) => const [AutofillHints.email],
+                      _ => null,
+                    },
                     style: KappText.body.copyWith(color: c.text),
                     decoration: InputDecoration(
                       isDense: true,
