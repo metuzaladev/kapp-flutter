@@ -142,6 +142,9 @@ class KappColors extends ThemeExtension<KappColors> {
     Color(0xFF8EC5F0),
   ];
 
+  /// Text and icons on top of a reward colour: dark ink on the light pastels, in both modes.
+  static const onReward = Color(0xFF111A33);
+
   // ThemeExtension needs these two methods. The palette is never copied and switching
   // between light and dark happens without an animation, so they stay minimal.
   @override

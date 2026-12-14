@@ -57,11 +57,11 @@ class CouponScreen extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Column(
                   children: [
-                    Text(context.t('coupon.code'), style: KappText.caption.copyWith(color: const Color(0xFF4E5970))),
+                    Text(context.t('coupon.code'), style: KappText.caption.copyWith(color: KappColors.light.muted)),
                     const SizedBox(height: 4),
                     Text(
                       redemption.code,
-                      style: KappText.hero.copyWith(color: const Color(0xFF1C44C8), letterSpacing: 2),
+                      style: KappText.hero.copyWith(color: KappColors.light.brand, letterSpacing: 2),
                     ),
                   ],
                 ),

@@ -197,7 +197,7 @@ class _LevelRow extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(color: KappColors.rewardLevels[level.number - 1], shape: BoxShape.circle),
             alignment: Alignment.center,
-            child: Text('${level.number}', style: KappText.heading.copyWith(color: const Color(0xFF111A33))),
+            child: Text('${level.number}', style: KappText.heading.copyWith(color: KappColors.onReward)),
           ),
           const SizedBox(width: 12),
           Expanded(

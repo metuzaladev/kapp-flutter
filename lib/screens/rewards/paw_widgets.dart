@@ -127,7 +127,7 @@ class PawTile extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(radius)),
       alignment: Alignment.center,
-      child: KappIcon(icon, size: size * 0.46, color: const Color(0xFF111A33)),
+      child: KappIcon(icon, size: size * 0.46, color: KappColors.onReward),
     );
   }
 }

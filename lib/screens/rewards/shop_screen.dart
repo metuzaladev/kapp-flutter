@@ -280,7 +280,7 @@ class ShopBanner extends StatelessWidget {
             Container(
               color: color,
               alignment: const Alignment(0.75, 0),
-              child: KappIcon(shop.icon, size: 88, color: const Color(0xFF111A33).withValues(alpha: 0.18)),
+              child: KappIcon(shop.icon, size: 88, color: KappColors.onReward.withValues(alpha: 0.18)),
             ),
           Positioned(
             left: 12,
