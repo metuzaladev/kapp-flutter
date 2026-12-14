@@ -1,0 +1,275 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kapp/app.dart';
+import 'package:kapp/data/app_state.dart';
+import 'package:kapp/data/connection.dart';
+import 'package:kapp/data/models.dart';
+import 'package:kapp/l10n/translations.dart';
+import 'package:kapp/router.dart';
+import 'package:kapp/widgets/map.dart';
+
+/// Every screen of the Figma design, with sample ids.
+List<String> allPaths(AppState app) {
+  final service = app.service('kapakoda');
+  final booking = app.book(serviceId: service.id, offer: service.offers.first, time: DateTime(2100, 1, 1, 13));
+  final ownService = app.addService(name: 'Koerahotell Lumi', kind: ServiceKind.other, district: 'Pirita');
+  return [
+    Routes.home,
+    Routes.services,
+    Routes.service('kapakoda'),
+    Routes.service(ownService.id), // a service the user added
+    Routes.addService,
+    Routes.offline,
+    Routes.map,
+    Routes.parkList,
+    Routes.park('politseiaia'),
+    Routes.parkVisitors('politseiaia'),
+    Routes.parkReviews('politseiaia'),
+    Routes.place('kapakoda'),
+    Routes.place('kalamaja-kiri'),
+    Routes.community,
+    Routes.notifications,
+    Routes.profile,
+    Routes.myDogs,
+    Routes.dog('freddy'),
+    Routes.dogHealth('freddy'),
+    Routes.dogPhotos('freddy'),
+    Routes.visits,
+    Routes.friends,
+    Routes.friend('mari'),
+    Routes.friend('anu'), // not a friend yet: "Saada sõbrakutse"
+    Routes.friend('eva'), // has sent the user a friend request
+    Routes.inbox,
+    Routes.favorites,
+    Routes.meetups,
+    Routes.bookings,
+    Routes.rewards,
+    Routes.shop,
+    Routes.settings,
+    Routes.privacy,
+    Routes.notificationSettings,
+    Routes.locationSettings,
+    Routes.help,
+    Routes.checkIn('politseiaia'),
+    Routes.planVisit('politseiaia'),
+    Routes.visitPlanned,
+    Routes.addReview('politseiaia'),
+    Routes.reportIssue('politseiaia'),
+    Routes.editDog('freddy'),
+    Routes.newDog,
+    Routes.addVaccination('freddy'),
+    Routes.addVetVisit('freddy'),
+    Routes.conversation('mari'),
+    Routes.reportUser('mari'),
+    Routes.book('kapakoda'),
+    Routes.bookingConfirmed(booking.id),
+    Routes.addPark,
+    Routes.suggestPlace,
+    Routes.editProfile,
+    Routes.deleteAccount,
+    Routes.legal('privacy'),
+    Routes.legal('terms'),
+    Routes.locationPermission,
+    Routes.activeVisit,
+  ];
+}
+
+/// The screens shown before signing in.
+const signedOutPaths = [
+  Routes.welcome,
+  Routes.onboardingDiscover,
+  Routes.onboardingConnect,
+  Routes.signUp,
+  Routes.logIn,
+  Routes.resetPassword,
+];
+
+Future<void> startApp(WidgetTester tester, AppState app) async {
+  // An iPhone-sized screen (390 × 844 points like the Figma frames).
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(KappApp(state: app));
+  await tester.pumpAndSettle();
+}
+
+GoRouter routerOf(WidgetTester tester) => GoRouter.of(tester.element(find.byType(Scaffold).first));
+
+Future<void> visitAll(WidgetTester tester, List<String> paths) async {
+  for (final path in paths) {
+    routerOf(tester).go(path);
+    await tester.pumpAndSettle();
+    final error = tester.takeException();
+    if (error != null) fail('screen $path: ${error is FlutterError ? error.toStringDeep() : error}');
+    // A key that was not found in the translations shows up as text with dots, e.g. "home.title".
+    final rawKeys = find.byWidgetPredicate((w) => w is Text && RegExp(r'^[a-z]+\.[a-zA-Z.]+$').hasMatch(w.data ?? ''));
+    expect(rawKeys, findsNothing, reason: 'untranslated text on $path');
+  }
+}
+
+/// Tests draw text with a placeholder font by default; the real fonts give real text widths,
+/// so a text that overflows here also overflows on a phone.
+Future<void> loadFonts() async {
+  final fonts = {
+    'Manrope': ['Manrope_700Bold', 'Manrope_800ExtraBold'],
+    'DM Sans': ['DMSans_400Regular', 'DMSans_500Medium', 'DMSans_700Bold'],
+  };
+  for (final entry in fonts.entries) {
+    final loader = FontLoader(entry.key);
+    for (final file in entry.value) {
+      loader.addFont(rootBundle.load('assets/fonts/$file.ttf'));
+    }
+    await loader.load();
+  }
+}
+
+void main() {
+  setUpAll(() async {
+    await loadFonts();
+    await Translations.preload();
+  });
+
+  setUp(() {
+    KappMap.loadTiles = false;
+    hasInternet = () async => true;
+  });
+
+  for (final language in ['et', 'en', 'ru']) {
+    testWidgets('every screen opens without errors ($language)', (tester) async {
+      final app = AppState()
+        ..setLocale(Locale(language))
+        ..signIn();
+      await startApp(tester, app);
+      await visitAll(tester, allPaths(app));
+    });
+
+    testWidgets('the screens before signing in open without errors ($language)', (tester) async {
+      final app = AppState()..setLocale(Locale(language));
+      await startApp(tester, app);
+      await visitAll(tester, signedOutPaths);
+    });
+  }
+
+  testWidgets('dark mode renders every tab', (tester) async {
+    final app = AppState()
+      ..setThemeMode(ThemeMode.dark)
+      ..signIn();
+    await startApp(tester, app);
+    await visitAll(tester, [Routes.home, Routes.map, Routes.notifications, Routes.profile, Routes.settings]);
+  });
+
+  testWidgets('logging in leads to the home screen', (tester) async {
+    final app = AppState()..setLocale(const Locale('et'));
+    await startApp(tester, app);
+    expect(find.text('Koerad ühendavad inimesi.'), findsOneWidget);
+
+    await tester.tap(find.text('Mul on juba konto'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(0), 'kristofer@näide.ee');
+    await tester.enterText(find.byType(TextField).at(1), 'salasõna123');
+    await tester.ensureVisible(find.text('Logi sisse').last);
+    await tester.tap(find.text('Logi sisse').last);
+    await tester.pumpAndSettle();
+
+    expect(app.isSignedIn, isTrue);
+    expect(find.text('Õue, Freddy?'), findsOneWidget);
+  });
+
+  testWidgets('checking in from the home screen shows the active visit', (tester) async {
+    final app = AppState()
+      ..setLocale(const Locale('et'))
+      ..signIn();
+    await startApp(tester, app);
+
+    await tester.tap(find.text('Oleme siin').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Oletegi kohal!'), findsOneWidget);
+
+    await tester.tap(find.text('Märgi kohalolek'));
+    await tester.pumpAndSettle();
+    expect(find.text('Head mängimist!'), findsOneWidget);
+    expect(app.activeVisit?.parkId, 'politseiaia');
+  });
+
+  testWidgets('a friend request can be sent from a dog owner\'s profile', (tester) async {
+    final app = AppState()
+      ..setLocale(const Locale('et'))
+      ..signIn();
+    await startApp(tester, app);
+    routerOf(tester).go(Routes.friend('anu'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Saada sõbrakutse'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sõbrakutse saadetud'), findsOneWidget);
+    expect(app.friendshipWith('anu'), Friendship.requestSent);
+
+    await tester.tap(find.text('Tühista kutse'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saada sõbrakutse'), findsOneWidget);
+  });
+
+  testWidgets('a friend request can be accepted in the notifications', (tester) async {
+    final app = AppState()
+      ..setLocale(const Locale('et'))
+      ..signIn();
+    await startApp(tester, app);
+    routerOf(tester).go(Routes.notifications);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Kinnita'));
+    await tester.pumpAndSettle();
+    expect(find.text('Uus sõber'), findsOneWidget);
+    expect(app.friends.map((p) => p.id), contains('eva'));
+  });
+
+  testWidgets('a missing service can be added to the services list', (tester) async {
+    final app = AppState()
+      ..setLocale(const Locale('et'))
+      ..signIn();
+    await startApp(tester, app);
+    routerOf(tester).go(Routes.services);
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Lisa teenus, mida siin pole'));
+    await tester.tap(find.text('Lisa teenus, mida siin pole'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(0), 'Koerahotell Lumi');
+    await tester.tap(find.text('Muu'));
+    await tester.enterText(find.byType(TextField).at(1), 'Pirita');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lisa teenus').last);
+    await tester.pumpAndSettle();
+
+    expect(app.services.last.name, 'Koerahotell Lumi');
+    expect(app.services.last.kind, ServiceKind.other);
+    expect(find.text('Koerahotell Lumi · muu'), findsOneWidget);
+  });
+
+  testWidgets('full-screen screens can open tab screens', (tester) async {
+    final app = AppState()
+      ..setLocale(const Locale('et'))
+      ..signIn();
+    await startApp(tester, app);
+
+    Future<void> openAndTap(String screen, String button) async {
+      unawaited(routerOf(tester).push(screen));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(button));
+      await tester.tap(find.text(button));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+
+    await openAndTap(Routes.visitPlanned, 'Kutsu sõpru kaasa');
+    expect(find.text('Oma kamp'), findsOneWidget);
+    await openAndTap(Routes.conversation('mari'), 'Ühine mänguplaan');
+    app.checkIn('politseiaia', 'freddy');
+    await openAndTap(Routes.activeVisit, 'Vaata mängusõpru');
+    expect(find.text('Praegu pargis'), findsOneWidget);
+  });
+}

@@ -1,69 +1,20 @@
 {
   "common": {
-    "loading": "Laen…",
+    "dogs": {
+      "one": "{count} koer",
+      "other": "{count} koera"
+    },
+    "and": "ja",
+    "ownerAndDog": "{owner} ja {dog}",
+    "next": "Edasi",
+    "skip": "Jäta vahele",
+    "todayAt": "täna {time}",
+    "addPhoto": "Lisa foto",
+    "backHome": "Tagasi avalehele",
+    "photoAdded": "Foto lisatud",
     "save": "Salvesta",
-    "cancel": "Loobu",
-    "delete": "Kustuta",
-    "close": "Sulge",
-    "openSettings": "Ava seaded",
-    "you": "Sina",
-    "dog": "koer",
-    "until": "kuni {{time}}",
-    "retry": "Proovi uuesti",
-    "listAnd": "{{rest}} ja {{last}}"
-  },
-  "units": {
-    "km": "{{value}} km",
-    "kg": "{{value}} kg",
-    "minutes": "{{value}} min",
-    "hours": "{{value}} h",
-    "hoursMinutes": "{{hours}} h {{minutes}} min",
-    "priceFrom": "alates {{price}}"
-  },
-  "counts": {
-    "dogs_one": "{{count}} koer",
-    "dogs_other": "{{count}} koera",
-    "reviews_one": "{{count}} arvustus",
-    "reviews_other": "{{count}} arvustust",
-    "photos_one": "{{count}} foto",
-    "photos_other": "{{count}} fotot",
-    "visits_one": "{{count}} külastus",
-    "visits_other": "{{count}} külastust",
-    "friendsInPark_one": "{{count}} sõber pargis",
-    "friendsInPark_other": "{{count}} sõpra pargis",
-    "plannedVisits_one": "{{count}} plaanitud külastus",
-    "plannedVisits_other": "{{count}} plaanitud külastust"
-  },
-  "dates": {
-    "today": "täna",
-    "tomorrow": "homme",
-    "yesterday": "eile",
-    "inDays_one": "{{count}} päeva pärast",
-    "inDays_other": "{{count}} päeva pärast",
-    "overdue_one": "{{count}} päev hilinenud",
-    "overdue_other": "{{count}} päeva hilinenud",
-    "ageNewborn": "alla kuu",
-    "ageMonths_one": "{{count}} kuu",
-    "ageMonths_other": "{{count}} kuud",
-    "ageYears_one": "{{count}} aasta",
-    "ageYears_other": "{{count}} aastat",
-    "justNow": "just praegu",
-    "minutesAgo_one": "{{count}} min tagasi",
-    "minutesAgo_other": "{{count}} min tagasi",
-    "hoursAgo_one": "{{count}} h tagasi",
-    "hoursAgo_other": "{{count}} h tagasi",
-    "daysAgo_one": "{{count}} päev tagasi",
-    "daysAgo_other": "{{count}} päeva tagasi"
-  },
-  "errors": {
-    "network": "Internetiühendus puudub või server ei vasta",
-    "unknown": "Midagi läks valesti",
-    "generic": "Midagi läks valesti, proovi uuesti",
-    "genericDev": "Midagi läks valesti: {{detail}}",
-    "checkChoices": "Kontrolli valikuid",
-    "photoTooLarge": "Pilt on liiga suur (kuni {{max}} MB)",
-    "uploadNetwork": "Pildi üleslaadimine ebaõnnestus, kontrolli internetiühendust",
-    "uploadFailed": "Pildi üleslaadimine ebaõnnestus, proovi uuesti"
+    "saved": "Salvestatud.",
+    "date": "Kuupäev"
   },
   "tabs": {
     "home": "Avaleht",
@@ -71,1195 +22,985 @@
     "notifications": "Teated",
     "profile": "Profiil"
   },
-  "nav": {
-    "profileEdit": "Muuda profiili",
-    "filters": "Filtrid",
-    "checkIn": "Märgi kohalolek",
-    "planVisit": "Planeeri külastus",
-    "review": "Hinnang",
-    "report": "Teavita",
-    "dogAdd": "Lisa koer",
-    "dogEdit": "Muuda koera",
-    "vaccinationAdd": "Lisa vaktsineerimine",
-    "vetVisitAdd": "Loomaarsti külastus",
-    "healthRecordEdit": "Muuda kirjet",
-    "reportUser": "Teavita või blokeeri",
-    "book": "Vali aeg",
-    "suggestPlace": "Uus soovitus",
-    "reportPost": "Teavita soovitusest"
+  "welcome": {
+    "location": "Tallinn · Eesti",
+    "wordmark": "käpp",
+    "title": "Koerad ühendavad inimesi.",
+    "body": "Leia oma koerale mängusõber ja endale uus lemmikpark.",
+    "start": "Alustame",
+    "haveAccount": "Mul on juba konto",
+    "liveTitle": "{dogs} {park} pargis",
+    "livePlaying": "{names} mängivad"
   },
   "auth": {
+    "continueWithApple": "Jätka Apple’iga",
+    "createAccount": "Loo konto",
+    "orWithEmail": "või e-postiga",
     "email": "E-post",
-    "emailPlaceholder": "Sinu e-posti aadress",
+    "emailHint": "Sinu e-posti aadress",
     "password": "Parool",
-    "passwordHint": "Vähemalt {{min}} tähemärki",
-    "backToSignIn": "Tagasi sisselogimisse",
-    "welcome": {
-      "region": "Tallinn · Eesti",
-      "tagline": "Koerad ühendavad inimesi.",
-      "photoLabel": "Cardigan corgi murul",
-      "intro": "Leia oma koerale mängusõber ja endale uus lemmikpark.",
-      "start": "Alustame",
-      "haveAccount": "Mul on juba konto",
-      "liveTitle": "{{dogs}} pargis praegu",
-      "liveA11y": "{{park}}: {{dogs}} praegu"
-    },
-    "signUp": {
-      "title": "Tere tulemast meie kampa.",
-      "subtitle": "Üks konto sulle ja sinu koertele.",
-      "name": "Sinu nimi",
-      "namePlaceholder": "Ees- ja perekonnanimi",
-      "emailPlaceholder": "nimi@näide.ee",
-      "terms": "Konto luues nõustud kasutustingimustega ja kinnitad, et oled lugenud privaatsuspoliitikat. Käppa võib kasutada alates 13. eluaastast.",
-      "submit": "Loo konto",
-      "haveAccount": "Juba liige? Logi sisse",
-      "socialProof": "Liitu Tallinna koeraomanike kampa"
-    },
-    "signIn": {
-      "title": "Tore sind jälle näha.",
-      "subtitle": "Mängusõbrad juba ootavad.",
-      "passwordPlaceholder": "••••••••",
-      "submit": "Logi sisse",
-      "forgot": "Unustasid parooli?",
-      "createAccount": "Loo uus konto",
-      "passwordChanged": "Parool on muudetud. Logi uue parooliga sisse."
-    },
-    "resetPassword": {
-      "title": "Uus algus?",
-      "subtitle": "Saadame sulle lingi parooli taastamiseks.",
-      "submit": "Saada taastamislink",
-      "step1Title": "Sisesta e-post",
-      "step1Body": "Sama, millega konto lõid.",
-      "step2Title": "Ava link postkastis",
-      "step2Body": "Kontrolli ka rämpsposti. Link kehtib piiratud aja.",
-      "step3Title": "Vali uus parool",
-      "step3Body": "Vähemalt {{min}} tähemärki.",
-      "stepA11y": "Samm {{step}}: {{title}}. {{body}}"
-    },
-    "resetSent": {
-      "title": "Vaata oma postkasti",
-      "subtitle": "Kui selle aadressiga konto on olemas, saatsime sinna lingi. Link kehtib üks tund."
-    },
-    "newPassword": {
-      "title": "Uus parool",
-      "subtitle": "Vali parool, mida sa mujal ei kasuta.",
-      "label": "Uus parool",
-      "submit": "Salvesta parool",
-      "requestNew": "Küsi uus link",
-      "linkInvalid": "Link on aegunud või vigane, küsi uus"
-    },
-    "social": {
-      "google": "Jätka Google’iga",
-      "appleFailed": "Apple’iga sisselogimine ebaõnnestus"
-    },
-    "orEmail": "või e-postiga"
+    "passwordHint": "Vähemalt 8 tähemärki",
+    "invalidEmail": "Kontrolli e-posti aadressi.",
+    "shortPassword": "Parool peab olema vähemalt 8 tähemärki."
   },
   "onboarding": {
-    "discover": {
-      "title": "Hea park on lähemal, kui arvad.",
-      "body": "Kaardil on näha, kus koerad praegu mängivad.",
-      "seeTitle": "Näe, kes on pargis praegu",
-      "seeBody": "Näed koerte arvu juba enne, kui kodust välja astud.",
-      "crewTitle": "Leia sobiv seltskond",
-      "crewBody": "Aiaga park, ujumiskoht või valgustus: vali, mis sinu koerale sobib."
-    },
-    "connect": {
-      "title": "Vähem ootamist. Rohkem mängu.",
-      "body": "Kutsu sõbrad kaasa ja teeni käppi.",
-      "sampleTitle": "Mari ja Luna kutsuvad",
-      "sampleSubtitle": "Politseiaia koertepark · täna 17.00",
-      "sampleAction": "Tulen",
-      "planTitle": "Planeeri pargikäik",
-      "planBody": "Sõbrad näevad, millal ja kuhu lähed.",
-      "pawsTitle": "Teeni käppi",
-      "pawsBody": "Pargikülastused, peetud plaanid ja soovitused toovad käppi, mida saad partnerite juures soodustuseks vahetada."
-    },
-    "step": "Samm {{current}}, kokku {{total}}",
-    "next": "Edasi",
-    "skip": "Jäta vahele",
-    "createAccount": "Loo konto"
+    "discoverTitle": "Hea park on lähemal, kui arvad.",
+    "discoverSubtitle": "Kaardil on näha, kus koerad praegu mängivad.",
+    "seeWhoTitle": "Näe, kes on pargis praegu",
+    "seeWhoBody": "Koerte arv ja nende tempo enne, kui kodust välja astud.",
+    "findCompanyTitle": "Leia sobiv seltskond",
+    "findCompanyBody": "Väikesed, rahulikud või mängulised: vali, mis sinu koerale sobib.",
+    "connectTitle": "Vähem ootamist. Rohkem mängu.",
+    "connectSubtitle": "Kutsu sõbrad kaasa ja teeni käppi.",
+    "planTitle": "Planeeri jalutuskäik",
+    "planBody": "Sõbrad näevad, millal ja kuhu lähed.",
+    "earnTitle": "Teeni käppi",
+    "earnBody": "Iga jalutuskäik ja pargikülastus toob soodustusi partneritelt.",
+    "inviteTitle": "{who} kutsuvad",
+    "inviteAccept": "Tulen"
   },
-  "location": {
-    "title": "Mis on sinu lähedal?",
-    "body": "Asukoht aitab leida lähedal olevaid parke.",
+  "signUp": {
+    "title": "Tere tulemast meie kampa.",
+    "subtitle": "Üks konto sulle ja sinu koertele.",
+    "joinOthers": "Liitu 1 200 koeraomanikuga Tallinnas",
+    "name": "Sinu nimi",
+    "nameHint": "Ees- ja perekonnanimi",
+    "emailHint": "nimi@näide.ee",
+    "terms": "Konto loomisel nõustud kasutustingimuste ja privaatsuspoliitikaga.",
+    "haveAccount": "Juba liige? Logi sisse"
+  },
+  "logIn": {
+    "title": "Tore sind jälle näha.",
+    "subtitle": "Mängusõbrad juba ootavad.",
+    "dogWaiting": "{dog} ootab juba",
+    "dogsInPark": "{park} pargis on praegu {dogs}.",
+    "withApple": "Logi sisse Apple’iga",
+    "submit": "Logi sisse",
+    "forgotPassword": "Unustasid parooli?",
+    "newAccount": "Loo uus konto"
+  },
+  "resetPassword": {
+    "title": "Uus algus?",
+    "subtitle": "Saadame sulle lingi parooli taastamiseks.",
+    "send": "Saada taastamislink",
+    "sent": "Link on teele saadetud. Vaata oma postkasti.",
+    "backToLogIn": "Tagasi sisselogimisse",
+    "step1Title": "Sisesta e-post",
+    "step1Body": "Sama, millega konto lõid.",
+    "step2Title": "Ava link postkastis",
+    "step2Body": "Kontrolli ka rämpsposti. Link kehtib piiratud aja.",
+    "step3Title": "Vali uus parool",
+    "step3Body": "Vähemalt 8 tähemärki."
+  },
+  "locationPermission": {
+    "title": "Mis on teie lähedal?",
+    "subtitle": "Asukoht aitab leida lähedal olevaid parke.",
+    "nearestTitle": "Lähimad pargid kohe näha",
+    "nearestBody": "Kaugus ja koerte arv sinu ümber.",
+    "friendsTitle": "Sõbrad sinu lähedal",
+    "friendsBody": "Ainult siis, kui nemad seda jagavad.",
+    "privateTitle": "Sinu asukoht jääb sinu kätte",
+    "privateBody": "Teised näevad sind pargis ainult siis, kui märgid end kohale.",
     "allow": "Luba asukoht",
-    "notNow": "Mitte praegu",
-    "deniedTitle": "Asukoht on välja lülitatud",
-    "deniedBody": "Näitame parke Tallinna kesklinna ümbruses. Asukoha saad lubada seadetes.",
-    "benefitParksTitle": "Lähimad pargid kohe näha",
-    "benefitParksBody": "Kaugus ja koerte arv sinu ümber.",
-    "benefitFriendsTitle": "Sõbrad sinu lähedal",
-    "benefitFriendsBody": "Ainult siis, kui nemad seda jagavad.",
-    "benefitPrivacyTitle": "Sinu asukoht jääb sinu kätte",
-    "benefitPrivacyBody": "Teised näevad sind pargis ainult siis, kui märgid end kohale."
+    "chooseRegion": "Valin piirkonna ise"
   },
-  "offline": {
-    "title": "Internetiühendus puudub.",
-    "body": "Näitame viimati laaditud andmeid ja uuendame, kui ühendus taastub."
-  },
-  "home": {
-    "greeting": "Õue, {{name}}?",
-    "greetingNoName": "Õue?",
-    "subtitle": "{{date}}",
-    "activeTitle": "Head mängimist!",
-    "activeDogs": "{{dogs}} · kuni {{time}}",
-    "openPark": "Ava park",
-    "idleTitle": "Täna võiks koos mängida",
-    "idleBody": "Planeeri pargikäik, siis saavad sõbrad teate. Pargis olles märgi kohalolek.",
-    "planned": "Plaanis {{day}} {{from}}–{{to}}",
-    "remindersTitle": "Tervise meeldetuletused",
-    "reminderDue": "Tähtaeg {{date}} · {{due}}",
-    "findPark": "Leia lähim park",
-    "nearby": "Sinu lähedal",
-    "friendsPlansTitle": "Sõbrad lähevad parki",
-    "friendsPlansEmpty": "Lähima kahe päeva jooksul pole sõpradel plaane.",
-    "friendPlan": "{{name}} · {{day}} {{from}}–{{to}}",
-    "findFriends": "Leia mängusõbrad",
-    "servicesTitle": "Teenused",
-    "servicesSub": "Hooldus, treening ja kliinik",
-    "allParks": "Vaata kõiki parke",
-    "activity": {
-      "title": "Lemmikparkides täna",
-      "titleNearby": "Lähimates parkides täna",
-      "now": "Praegu pargis {{dogs}}",
-      "nowQuiet": "Praegu on pargis vaikne",
-      "planned": "{{part}}: {{visits}}",
-      "parts": {
-        "morning": "Hommikul",
-        "day": "Päeval",
-        "evening": "Õhtul"
-      },
-      "friends_one": "Sõber: {{names}}",
-      "friends_other": "Sõbrad: {{names}}",
-      "noPlans": "Tänaseks pole keegi plaani teinud.",
-      "noFavorites": "Lemmikparke veel pole",
-      "noFavoritesBody": "Lisa lemmikpark ja näed siin, mitu koera sinna täna tuleb.",
-      "addFavorite": "Lisa lemmikpark",
-      "addFavoriteHint": "Avab parkide nimekirja, pargi lehel saad selle südamega lemmikuks märkida",
-      "manageFavorites": "Minu lemmikpargid"
+  "legal": {
+    "consentTitle": "Enne alustamist",
+    "consentBody": "Käpa kasutamiseks loe läbi kasutustingimused ja privaatsuspoliitika ning nõustu nendega. Käppa võib kasutada alates 13. eluaastast.",
+    "termsTitle": "Kasutustingimused",
+    "privacyTitle": "Privaatsuspoliitika",
+    "openAndRead": "Ava ja loe",
+    "agree": "Nõustun",
+    "version": "Versioon {version}",
+    "privacy": {
+      "title": "Käpa privaatsuspoliitika",
+      "section1Title": "1. Vastutav töötleja",
+      "section1Body": "[Vastutav töötleja: nimi, registrikood, e-post]. Käpp on TalTechi aine ICD0018 raames tehtud tudengiprojekt.",
+      "section2Title": "2. Milliseid andmeid töötleme",
+      "section2Body": "Konto (nimi, e-post), profiil ja seaded, koerte andmed ja fotod, kohalolekud ja plaanid, sõnumid ning soovitused.",
+      "section3Title": "3. Milleks",
+      "section3Body": "Et saaksid parke leida, sõpradega suhelda ja teenuseid broneerida. Asukohta kasutame ainult siis, kui oled selle lubanud.",
+      "section4Title": "4. Sinu õigused",
+      "section4Body": "Saad oma andmed alla laadida ja konto koos andmetega kustutada otse rakenduse seadetest."
     },
-    "picks": {
-      "title": "Kogukonna soovitused",
-      "by": "soovitas {{name}}",
-      "openHint": "Avab soovituse",
-      "seeAll": "Vaata kõiki",
-      "empty": "Lähedal pole veel soovitusi",
-      "emptyBody": "Tead head koerasõbralikku kohvikut või rada? Jaga seda teistega.",
-      "suggest": "Soovita kohta"
+    "terms": {
+      "title": "Käpa kasutustingimused",
+      "section1Title": "1. Teenus",
+      "section1Body": "Käpp aitab leida koertele sobivaid parke, kohti ja mängusõpru. Käpp on TalTechi aine ICD0018 tudengiprojekt ja kasutab näidisandmeid.",
+      "section2Title": "2. Konto",
+      "section2Body": "Käppa võib kasutada alates 13. eluaastast. Hoia oma parool enda teada ja vastutad oma konto tegevuse eest.",
+      "section3Title": "3. Hea tava",
+      "section3Body": "Ole teiste vastu sõbralik, ära jaga valeinfot ega teiste isikuandmeid. Rikkumisest saad teada anda rakenduses.",
+      "section4Title": "4. Käpad",
+      "section4Body": "Käpad tulevad kinnitatud tegevustest ja neil ei ole rahalist väärtust. Võltsitud tegevuste eest käppi ei anta."
     }
-  },
-  "map": {
-    "title": "Avastame Tallinna.",
-    "subtitle": "Sinu järgmine lemmikpaik on siin.",
-    "all": "Kõik",
-    "near": "Lähedal",
-    "filters": "Filtrid",
-    "filtersCount": "Filtrid ({{count}})",
-    "listTitle": "Pargid sinu ümber",
-    "count_one": "{{count}} paik väikesteks seiklusteks.",
-    "count_other": "{{count}} paika väikesteks seiklusteks.",
-    "fallbackNote": "Kaugused on arvutatud Tallinna kesklinnast.",
-    "empty": "Selles raadiuses parke ei leitud. Proovi suuremat kaugust või vähem filtreid.",
-    "marker": "{{name}}, {{dogs}} praegu",
-    "filtersHint": "Avab filtrid",
-    "emptyAction": "Tühjenda filtrid",
-    "searchPlaceholder": "Otsi kohta või aadressi",
-    "searchLabel": "Otsi kaardilt",
-    "searchHint": "Pakume parke, teenuseid, soovitusi ja aadresse. Valik viib kaardi sinna.",
-    "categories": {
-      "all": "Kõik",
-      "parks": "Pargid",
-      "cafes": "Kohvikud",
-      "services": "Teenused",
-      "beaches": "Rannad",
-      "vets": "Kliinikud"
-    },
-    "openList": "Näita nimekirjana",
-    "openListHint": "Avab parkide nimekirja",
-    "locate": "Näita minu asukohta",
-    "noMatches": "Selle nimega kohta ei leitud.",
-    "providerMarker": "{{name}}, teenusepakkuja",
-    "active": "Aktiivsed",
-    "favorites": "Lemmikud",
-    "placeMarker": "{{name}}, {{kind}}",
-    "placeKinds": {
-      "park": "park",
-      "cafe": "kohvik",
-      "beach": "rand",
-      "service": "teenusepakkuja",
-      "vet": "loomakliinik",
-      "shop": "pood või muu koht"
-    },
-    "providerHint": "Avab vabad ajad ja broneerimise",
-    "emptyPlaces": "Selles kaardi osas siin veel midagi pole. Liiguta kaarti või vaata kogukonna soovitusi.",
-    "cluster_one": "{{count}} koht, suumi lähemale",
-    "cluster_other": "{{count}} kohta, suumi lähemale",
-    "myLocation": "Sinu asukoht",
-    "markerQuiet": "{{name}}, praegu vaikne",
-    "zoomIn": "Suumi sisse",
-    "zoomOut": "Suumi välja",
-    "searchPin": "Otsitud koht: {{name}}",
-    "search": {
-      "suggestions": "Otsingu soovitused",
-      "addresses": "Aadressid",
-      "selectHint": "Viib kaardi sellesse kohta",
-      "loading": "Otsin…",
-      "empty": "Midagi ei leitud. Proovi teist nime või aadressi.",
-      "failed": "Otsing ei õnnestunud. Kontrolli internetiühendust.",
-      "addressesUnavailable": "Aadresse ei saanud praegu otsida, näitame ainult Käpa kohti."
-    }
-  },
-  "parkRow": {
-    "dogsNow": "{{dogs}} praegu",
-    "quiet": "praegu vaikne",
-    "hint": "Avab pargi lehe"
-  },
-  "filters": {
-    "title": "Just sulle sobiv.",
-    "subtitle": "Vali, mis teeb ühe pargi heaks.",
-    "features": "Pargi võimalused",
-    "smallDogArea": "Eraldi ala väikestele koertele",
-    "water": "Ujumiskoht koertele",
-    "lighting": "Valgustatud",
-    "fenced": "Aiaga piiratud",
-    "distance": "Kaugus",
-    "apply": "Näita parke",
-    "clear": "Tühjenda filtrid"
-  },
-  "park": {
-    "favoriteAdd": "Lisa lemmikutesse",
-    "favoriteRemove": "Eemalda lemmikutest",
-    "photoLabel": "Pargi foto (näidis)",
-    "hereUntil": "Oled pargis kuni {{time}}",
-    "endVisit": "Lõpeta külastus",
-    "dogsNow_zero": "Praegu on pargis vaikne.",
-    "dogsNow_one": "{{count}} koer, uus tutvus ootab.",
-    "dogsNow_other": "{{count}} koera, palju häid tutvusi.",
-    "rating": "{{rating}} / 5 · {{reviews}}",
-    "noReviews": "Arvustusi veel pole",
-    "goodToKnow": "Hea teada",
-    "feature": {
-      "fenced": "Aiaga piiratud",
-      "smallDogArea": "Eraldi väike ala",
-      "water": "Ujumiskoht",
-      "lighting": "Valgustus"
-    },
-    "checkIn": "Oleme siin",
-    "plan": "Planeeri külastus",
-    "directions": "Juhata kohale",
-    "visitorsTitle": "Praegu pargis",
-    "visitorDetails": "{{breeds}} · kuni {{time}}",
-    "hiddenDogs_one": "+ {{count}} koer, kelle omanik ei jaga oma kohalolekut",
-    "hiddenDogs_other": "+ {{count}} koera, kelle omanikud ei jaga oma kohalolekut",
-    "firstMeetTitle": "Esimene kohtumine?",
-    "firstMeetBody": "Küsi enne omanikult ja anna koertele ruumi omas tempos tutvuda.",
-    "reviewsTitle": "Teiste käpaliste mõtted",
-    "reviewA11y": "{{name}}, hinne {{rating}} viiest",
-    "reviewsEmpty": "Ole esimene, kes parki hindab.",
-    "addReview": "Lisa oma kogemus",
-    "report": "Märkasid probleemi?",
-    "visitorHint": "Ava profiil ja saada sõbrakutse"
-  },
-  "checkIn": {
-    "title": "Oletegi kohal!",
-    "who": "Kes täna mängima tuli?",
-    "duration": "Kui kauaks?",
-    "expiry_one": "Kohalolek aegub {{count}} minuti pärast. Saad selle igal ajal lõpetada.",
-    "expiry_other": "Kohalolek aegub {{count}} minuti pärast. Saad selle igal ajal lõpetada.",
-    "privacy": "Teised näevad sind vastavalt sinu privaatsusseadele.",
-    "submit": "Märgi kohalolek",
-    "noDogs": "Lisa enne oma koer.",
-    "addDog": "Lisa koer",
-    "done": "Kohalolek märgitud. Head mängimist!",
-    "seeFriends": "Vaata mängusõpru"
-  },
-  "plan": {
-    "title": "Teeme mänguplaani.",
-    "subtitle": "Anna sõpradele teada, millal tuled.",
-    "date": "Kuupäev",
-    "time": "Kellaaeg",
-    "duration": "Kestus",
-    "tooLate": "Tänaseks on hilja, vali teine päev.",
-    "chooseTime": "Vali kellaaeg",
-    "note": "Sõnum sõpradele",
-    "notePlaceholder": "Ootame rahulikke mängusõpru!",
-    "submit": "Planeeri külastus"
-  },
-  "visits": {
-    "title": "Meie jalajäljed",
-    "subtitle": "Iga käik on üks väike lugu.",
-    "planned": "Planeeritud",
-    "cancelPlan": "Tühista plaan",
-    "done": "Käidud",
-    "empty": "Külastusi veel pole. Märgi pargis kohalolek, siis jääb käik siia meelde.",
-    "addReview": "Lisa hinnang",
-    "plannedEmptyTitle": "Veel üks tühi kalender.",
-    "plannedEmptyBody": "Sul pole veel planeeritud kohtumisi. Vali park, aeg ja kutsu sõbrad kaasa.",
-    "plannedEmptyAction": "Vaata lähedal olevaid parke",
-    "emptyAction": "Leia lähim park"
-  },
-  "review": {
-    "title": "Kuidas läks?",
-    "hint": "Sinu hinnang aitab teistel õige pargi valida.",
-    "ratingA11y": "Hinne {{rating}} viiest",
-    "star_one": "{{count}} tärn",
-    "star_other": "{{count}} tärni",
-    "experience": "Sinu kogemus",
-    "experiencePlaceholder": "Sõbralikud koerad ja mõnus jalutuskäik.",
-    "submit": "Salvesta hinnang",
-    "chooseRating": "Vali hinne 1–5",
-    "saved": "Hinnang salvestatud. Aitäh!",
-    "ratingLabel": "Hinne"
-  },
-  "report": {
-    "title": "Hoiame pargid mõnusad.",
-    "examples": "Näiteks katkine värav, klaasikillud või mürgikahtlus. Ohu korral helista 112.",
-    "what": "Mis juhtus?",
-    "whatPlaceholder": "Kirjelda ohtu ja selle täpset asukohta",
-    "calmTitle": "Kirjelda olukorda rahulikult",
-    "calmBody": "Lisa kontrollitavad asjaolud. Vahetu ohu korral hoia ise ja oma koer ohutus kauguses.",
-    "submit": "Saada teavitus",
-    "thanksTitle": "Aitäh!",
-    "thanksBody": "Vaatame teate üle ja anname teistele pargikülastajatele teada, kui see on oluline."
-  },
-  "favorites": {
-    "title": "Meie lemmikpaigad",
-    "subtitle": "Paigad, kuhu ikka tagasi tulla.",
-    "empty": "Lemmikuid veel pole. Vajuta pargi lehel südamele.",
-    "explore": "Avasta veel parke"
-  },
-  "dogs": {
-    "sex": {
-      "male": "isane",
-      "female": "emane"
-    },
-    "list": {
-      "title": "Minu käpalised",
-      "subtitle": "Sinu parimad sõbrad, ühes kohas.",
-      "emptyTitle": "Tutvusta oma koera",
-      "emptyBody": "Tõug, vanus ja iseloom aitavad pargisõpradel sinu koera tundma õppida.",
-      "noDetails": "Lisa tõug ja muud andmed",
-      "add": "Lisa koer",
-      "openHint": "Avab koera profiili"
-    },
-    "profile": {
-      "notFound": "Koera ei leitud",
-      "photoA11y": "{{name}}, profiilipilt",
-      "born": "Sünnikuupäev: {{date}}",
-      "temperament": "ISELOOM",
-      "photos": "Fotod",
-      "photosEmpty": "Lisa esimene foto",
-      "photosCount": "Meie väikesed seiklused · {{photos}}",
-      "health": "Tervis ja vaktsiinid",
-      "healthPrivate": "Privaatne · ainult sulle",
-      "nextDue": "Järgmine tähtaeg {{due}}",
-      "edit": "Muuda profiili"
-    },
-    "edit": {
-      "title": "Räägi oma sõbrast.",
-      "subtitle": "Nime ja tõugu näevad kõik, vanust ja iseloomu ainult sinu sõbrad.",
-      "name": "Koera nimi",
-      "breed": "Tõug",
-      "breedPlaceholder": "Näiteks cardigan corgi",
-      "sex": "Sugu",
-      "male": "Isane",
-      "female": "Emane",
-      "birthDate": "Sünnikuupäev",
-      "datePlaceholder": "AAAA-KK-PP",
-      "weight": "Kaal (kg)",
-      "weightPlaceholder": "12,5",
-      "temperament": "Iseloom ja eelistused",
-      "temperamentPlaceholder": "Alguses veidi arg, hiljem väga mänguline.",
-      "save": "Salvesta profiil",
-      "add": "Lisa koer",
-      "delete": "Kustuta koer",
-      "deleteTitle": "Kustutada koer {{name}}?",
-      "deleteBody": "Kustuvad ka koera fotod ja tervisekirjed ning koer eemaldatakse külastuste ajaloost."
-    }
-  },
-  "health": {
-    "title": "{{name}} tervis",
-    "titleFallback": "Tervis",
-    "subtitle": "Privaatne tervisepäevik.",
-    "introTitle": "Kõik oluline, ühes kohas",
-    "introBody": "Tervisekirjed on nähtavad ainult sulle.",
-    "vaccinations": "Vaktsineerimised",
-    "vetVisits": "Loomaarsti külastused",
-    "addVaccination": "Lisa vaktsineerimine",
-    "addVetVisit": "Lisa arstivisiit",
-    "emptyVaccinations": "Vaktsineerimisi pole veel lisatud.",
-    "emptyVetVisits": "Loomaarsti külastusi pole veel lisatud.",
-    "next": "järgmine {{due}}",
-    "rowHint": "Muuda kirjet. Pikk vajutus kustutab.",
-    "deleteTitle": "Kustutada „{{title}}“?",
-    "deleteBody": "Kirjet ei saa taastada.",
-    "edit": {
-      "subtitle": "{{name}} · privaatne",
-      "kind": "Liik",
-      "vaccination": "Vaktsineerimine",
-      "vetVisit": "Arstivisiit",
-      "vaccinationTitle": "Vaktsiini nimi",
-      "vaccinationPlaceholder": "Marutaud",
-      "vetVisitTitle": "Visiidi nimetus",
-      "vetVisitPlaceholder": "Üldkontroll",
-      "date": "Kuupäev",
-      "nextDue": "Järgmine tähtaeg",
-      "datePlaceholder": "AAAA-KK-PP",
-      "reminderHint_one": "Meeldetuletus ilmub avalehele {{count}} päev enne tähtaega.",
-      "reminderHint_other": "Meeldetuletus ilmub avalehele {{count}} päeva enne tähtaega.",
-      "clinic": "Kliinik",
-      "clinicPlaceholder": "Lisa kliiniku nimi",
-      "notes": "Märkmed",
-      "notesPlaceholder": "Kontrolli tulemused ja loomaarsti juhised",
-      "saveVetVisit": "Salvesta visiit",
-      "delete": "Kustuta kirje",
-      "notFound": "Tervisekirjet ei leitud"
-    }
-  },
-  "photos": {
-    "title": "{{name}} fotoalbum",
-    "titleFallback": "Fotoalbum",
-    "subtitle": "Väikesed hetked, mida alles hoida.",
-    "camera": "Pildista",
-    "library": "Vali galeriist",
-    "uploading": "Laen pilti üles…",
-    "full": "Koeral on juba {{max}} fotot. Lisamiseks kustuta mõni vanem.",
-    "empty": "Fotosid veel pole. Asukohaandmed eemaldatakse piltidelt enne salvestamist.",
-    "cameraDeniedTitle": "Kaamera kasutamine pole lubatud",
-    "cameraDeniedBody": "Luba seadetes kaamera kasutamine, et koerast pilti teha.",
-    "actionsTitle": "Foto {{date}}",
-    "setProfile": "Määra profiilipildiks",
-    "removeProfile": "Eemalda profiilipildist",
-    "deleteTitle": "Kustutada foto?",
-    "deleteBody": "Fotot ei saa taastada.",
-    "a11y": "Foto, lisamise kuupäev {{date}}",
-    "a11yProfile": "Foto, lisamise kuupäev {{date}}, profiilipilt",
-    "hint": "Ava valikud: profiilipilt või kustutamine",
-    "badge": "PROFIIL"
-  },
-  "profile": {
-    "greeting": "Tere, {{name}}.",
-    "greetingNoName": "Tere!",
-    "subtitle_zero": "Sinu väike maailm.",
-    "subtitle_one": "Sinu ja su käpalise väike maailm.",
-    "subtitle_other": "Sinu ja su käpaliste väike maailm.",
-    "stats": "{{dogs}} · {{visits}}",
-    "presence": "Kohalolek nähtav: {{who}}",
-    "presenceWho": {
-      "nobody": "mitte kellelegi",
-      "friends": "ainult sõpradele",
-      "everyone": "kõigile"
-    },
-    "myDogs": "Minu koerad",
-    "myVisits": "Minu külastused",
-    "myVisitsSub": "Plaanid ja mälestused",
-    "favorites": "Lemmikpargid",
-    "favoritesSub": "Alati hea tagasi tulla",
-    "settings": "Seaded",
-    "settingsSub": "Tee Käpp enda omaks",
-    "friends": "Oma kamp",
-    "friendsSub": "Sõbrad ja sõbrakutsed",
-    "friendRequests_one": "{{count}} uus sõbrakutse",
-    "friendRequests_other": "{{count}} uut sõbrakutset",
-    "messages": "Sõnumid",
-    "messagesSub": "Väikesed tere’d",
-    "unreadMessages_one": "{{count}} lugemata sõnum",
-    "unreadMessages_other": "{{count}} lugemata sõnumit",
-    "bookings": "Minu broneeringud",
-    "bookingsSub": "Hooldus ja kohtumised",
-    "upcomingBookings_one": "{{count}} tulev kohtumine",
-    "upcomingBookings_other": "{{count}} tulevat kohtumist",
-    "rewards": "Käpad",
-    "rewardsSub": "{{paws}} · {{level}}",
-    "rewardsSubEmpty": "Teeni pargis käies",
-    "shop": "Pood",
-    "shopSub": "Partnerite soodustused käppadega",
-    "myPosts": "Minu soovitused",
-    "myPostsSub": "Soovitatud ja salvestatud kohad"
   },
   "settings": {
+    "logOut": "Logi välja",
     "title": "Sinu Käpp.",
     "subtitle": "Kõik oluline, sinu kontrolli all.",
     "editProfile": "Muuda profiili",
-    "editProfileSub": "Nimi, piirkond ja tutvustus",
-    "language": "Keel",
-    "languageAuto": "automaatne",
-    "languageAutoCurrent": "automaatne · praegu {{language}}",
-    "languageNames": {
-      "et": "eesti",
-      "en": "English",
-      "ru": "русский"
-    },
-    "signOut": "Logi välja",
+    "editProfileBody": "Nimi, piirkond ja tutvustus",
     "notifications": "Teavitused",
-    "notificationsSub": "Sõnumid, sõbrad, broneeringud ja käpad",
+    "notificationsBody": "Sõnumid, sõbrad, broneeringud ja käpad",
     "privacy": "Privaatsus",
-    "privacySub": "Nähtavus ja turvalisus",
+    "privacyBody": "Nähtavus ja turvalisus",
+    "location": "Asukoht",
+    "locationBody": "{region} · raadius {km} km",
+    "help": "Abi ja tugi",
+    "helpBody": "Oleme siin, et aidata",
+    "addPark": "Lisa koertepark",
+    "addParkBody": "Jaga oma lemmikpaika",
+    "language": "Keel",
+    "automatic": "Automaatne · praegu {language}",
     "appearance": "Välimus",
-    "appearanceOptions": {
+    "theme": {
       "system": "Süsteem",
       "light": "Hele",
       "dark": "Tume"
     },
     "account": "Konto",
     "legal": "Privaatsus ja tingimused",
-    "legalSub": "Privaatsuspoliitika, tingimused ja sinu andmed",
+    "legalBody": "Kasutustingimused ja privaatsuspoliitika",
+    "logOutBody": "Sinu andmed jäävad alles",
     "deleteAccount": "Kustuta konto",
-    "deleteAccountSub": "Jäädavalt, koos kõigi andmetega"
+    "deleteAccountBody": "Jäädavalt koos kõigi andmetega"
   },
-  "profileEdit": {
-    "title": "Täpselt sinu moodi.",
-    "subtitle": "Muuda oma profiili.",
-    "name": "Nimi",
-    "area": "Piirkond",
-    "areaPlaceholder": "Näiteks Kadriorg",
-    "bio": "Tutvustus",
-    "bioPlaceholder": "Paar sõna sinust ja su koerast",
-    "presenceTitle": "Kes näeb, kui oled pargis?",
-    "presence": {
-      "nobody": "Mitte keegi",
-      "friends": "Sõbrad",
-      "everyone": "Kõik"
+  "deleteAccount": {
+    "title": "Kustuta konto",
+    "subtitle": "See on jäädav: kustutatud kontot ega andmeid ei saa taastada.",
+    "whatIsDeleted": "Mis kustutatakse",
+    "item1": "Sinu profiil, e-post ja sisselogimised",
+    "item2": "Koerad, nende fotod ja tervisekirjed",
+    "item3": "Kohalolekud, plaanid ja arvustused",
+    "item4": "Sõbrad, sõnumid ja teavitused",
+    "item5": "Soovitused, käpad ja sooduskoodid",
+    "messagesStay": "Sinu saadetud sõnumid jäävad vestluskaaslasele nähtavaks nime „Kustutatud kasutaja“ all.",
+    "download": "Laadi minu andmed alla",
+    "downloadReady": "Sinu andmete fail on valmis.",
+    "passwordHint": "Kinnitamiseks sisesta parool",
+    "passwordNeeded": "Kinnitamiseks sisesta oma parool.",
+    "confirm": "Kustuta konto jäädavalt"
+  },
+  "park": {
+    "addFavorite": "Lisa lemmikuks",
+    "removeFavorite": "Eemalda lemmikutest",
+    "friendsHere": {
+      "one": "{count} sõber pargis",
+      "other": "{count} sõpra pargis"
     },
-    "save": "Salvesta muudatused"
+    "quietNow": "praegu vaikne",
+    "dogsNow": {
+      "one": "{count} koer praegu",
+      "other": "{count} koera praegu"
+    },
+    "tagFenced": "Aiaga",
+    "tagSeaside": "Mere ääres",
+    "tagWater": "vesi",
+    "nearest": "Lähim park",
+    "weAreHere": "Oleme siin",
+    "emptyNow": "Praegu on pargis vaikne.",
+    "dogsAndFriends": {
+      "one": "{count} koer, palju häid tutvusi.",
+      "other": "{count} koera, palju häid tutvusi."
+    },
+    "seeWhoPlays": "Vaata, kes praegu mängivad",
+    "planVisit": "Planeeri külastus",
+    "goodToKnow": "Hea teada",
+    "alerts": "Pargi teated",
+    "alertToday": "Täna on uus teade — vaata enne minekut",
+    "noAlerts": "Täna uusi ohuteateid pole",
+    "reviews": "Arvustused",
+    "ratingSummary": "{rating} / 5 · {reviews}",
+    "reviewCount": {
+      "one": "{count} arvustus",
+      "other": "{count} arvustust"
+    },
+    "namesAndOthers": "{names} ja {others}",
+    "friends": {
+      "one": "{count} sõber",
+      "other": "{count} sõpra"
+    },
+    "featureFenced": "Aiaga piiratud",
+    "featureSmallDogArea": "eraldi väike ala",
+    "featureSeaside": "mere ääres",
+    "featureWater": "Vesi",
+    "featureSwimming": "ujumiskoht",
+    "featureBenches": "pingid",
+    "featureLit": "valgustus",
+    "section": {
+      "overview": "Ülevaade",
+      "visitors": "Külastajad",
+      "reviews": "Arvustused"
+    }
   },
-  "notifications": {
-    "title": "Mis uut?",
-    "subtitle": "Head uudised sinu väikesele kambale.",
-    "body": "Siia jõuavad sõprade plaanid, sõbrakutsed, sõnumid ja broneeringud.",
-    "someone": "Keegi",
-    "friendRequest": "Uus sõbrakutse",
-    "friendRequestBody": "{{name}} tahab sõbraks saada",
-    "friendAccepted": "{{name}} on nüüd sinu sõber",
-    "message": "{{name}} saatis sõnumi",
-    "friendPlan": "{{name}} läheb parki",
-    "filters": {
+  "map": {
+    "search": "Otsi parke",
+    "filters": "Filtrid",
+    "all": "Kõik",
+    "filter": {
+      "park": "Pargid",
+      "cafe": "Kohvikud",
+      "service": "Teenused",
+      "beach": "Rannad",
+      "vet": "Kliinikud"
+    },
+    "list": "Nimekiri",
+    "findMe": "Leia mind",
+    "communityTips": "Kogukonna soovitused"
+  },
+  "rewards": {
+    "balanceLabel": {
+      "one": "{count} käpp",
+      "other": "{count} käppa"
+    },
+    "title": "Sinu käpad.",
+    "subtitle": "Teeni jalutades, kasuta partnerite juures.",
+    "balance": "Saldo",
+    "levelBadge": "{name} · tase {number}",
+    "unit": "käppa",
+    "level": {
+      "puppy": "Kutsikas",
+      "walker": "Jalutaja",
+      "parkFriend": "Pargisõber",
+      "parkLegend": "Pargilegend",
+      "packLeader": "Karjajuht"
+    },
+    "toNextLevel": "Veel {paws} tasemeni {level}",
+    "topLevel": "Oled kõrgeimal tasemel!",
+    "useInShop": "Kasuta poes",
+    "streak": {
+      "one": "{count} päev järjest õues",
+      "other": "{count} päeva järjest õues"
+    },
+    "perDay": "+5 päevas",
+    "howToEarn": "Kuidas teenida",
+    "earn": {
+      "walk": {
+        "title": "Jalutuskäik",
+        "body": "Vähemalt 30 minutit"
+      },
+      "checkIn": {
+        "title": "Pargis kohal",
+        "body": "Märgi end pargis kohale"
+      },
+      "newPlace": {
+        "title": "Uus koht",
+        "body": "Kui kogukond kinnitab"
+      },
+      "review": {
+        "title": "Arvustus",
+        "body": "Pargile või teenusele"
+      },
+      "friendJoins": {
+        "title": "Sõber liitub",
+        "body": "Sinu kutsel"
+      }
+    },
+    "honestyTitle": "Ausus ennekõike",
+    "honestyBody": "Käpad tulevad kinnitatud tegevustest. Topelt-kohalolekud ja võltsitud jalutuskäigud ei loe.",
+    "note": "Käppadel ei ole rahalist väärtust."
+  },
+  "home": {
+    "greeting": "Õue, {dog}?",
+    "activeTitle": "Head mängimist!",
+    "activeBody": "{dog} on {park} pargis kuni {time}.",
+    "favoritesToday": "Lemmikparkides täna",
+    "communityTips": "Kogukonna soovitused",
+    "seeAll": "Vaata kõiki →",
+    "nearYou": "Sinu lähedal",
+    "quietNow": "Praegu vaikne",
+    "dogsInPark": "Praegu pargis {dogs}",
+    "noPlansTonight": "õhtuks plaane pole",
+    "plannedTonight": {
+      "one": "Õhtul {count} plaanitud külastus",
+      "other": "Õhtul {count} plaanitud külastust"
+    },
+    "friend": "Sõber: {name}",
+    "recommendedBy": "{name} soovitab",
+    "likes": {
+      "one": "{count} meeldimine",
+      "other": "{count} meeldimist"
+    }
+  },
+  "categories": {
+    "park": "Park",
+    "cafe": "Kohvik",
+    "beach": "Rand",
+    "service": "Teenus",
+    "vet": "Kliinik",
+    "trail": "Matkarada"
+  },
+  "offline": {
+    "banner": "Internetiühendus puudub",
+    "title": "Võtame korraks hoo maha.",
+    "subtitle": "Internetiühendus puudub.",
+    "body": "Salvestatud parke saad endiselt vaadata. Pargi hetkeaktiivsus uueneb, kui ühendus taastub.",
+    "retry": "Proovi uuesti",
+    "favorites": "Minu lemmikpargid",
+    "back": "Ühendus on tagasi!",
+    "still": "Ühendus puudub endiselt."
+  },
+  "filters": {
+    "title": "Just teile sobiv.",
+    "subtitle": "Vali, mis teeb ühe pargi heaks.",
+    "dogSize": "Koerte suurus",
+    "size": {
+      "small": "Väikesed",
+      "medium": "Keskmised",
+      "large": "Suured"
+    },
+    "features": "Pargi võimalused",
+    "smallDogArea": "Eraldi ala väikestele koertele",
+    "swimming": "Ujumiskoht koertele",
+    "lit": "Valgustatud",
+    "distance": "Kaugus",
+    "showParks": "Näita parke",
+    "clear": "Tühjenda filtrid"
+  },
+  "parkList": {
+    "title": "Pargid sinu ümber",
+    "subtitle": {
+      "one": "{count} paik väikesteks seiklusteks.",
+      "other": "{count} paika väikesteks seiklusteks."
+    },
+    "nearby": "Lähedal",
+    "active": "Aktiivsed",
+    "favorites": "Lemmikud"
+  },
+  "visitors": {
+    "title": "Praegu pargis",
+    "filter": {
       "all": "Kõik",
-      "friends": "Sõbrad",
-      "messages": "Sõnumid"
+      "small": "Väikesed",
+      "calm": "Rahulikud"
     },
-    "markAll": "Märgi kõik loetuks",
-    "unreadHint": "Lugemata",
-    "more": "Näita vanemaid",
-    "bookingConfirmed": "Broneering on kirjas",
-    "bookingCancelled": "Broneering tühistatud",
-    "bookingReminder": "Kohtumiseni varsti!",
-    "bookingBody": "{{service}} · {{provider}} · {{when}}",
-    "levelUp": "Uus tase!",
-    "badge": "Uus märk!",
-    "postApproved": "Sinu soovitus on avaldatud",
-    "postApprovedPoints": "+{{paws}}"
+    "firstMeetingTitle": "Esimene kohtumine?",
+    "firstMeetingBody": "Küsi enne omanikult ja anna koertele ruumi omas tempos tutvuda."
+  },
+  "reviews": {
+    "title": "Teiste käpaliste mõtted",
+    "basedOn": {
+      "one": "{count} külastuse hinnang · näidisandmed",
+      "other": "{count} külastuse hinnang · näidisandmed"
+    },
+    "add": "Lisa oma kogemus"
+  },
+  "place": {
+    "todayAt": "Täna {time}",
+    "tomorrowAt": "Homme {time}",
+    "freeTimes": "Vabad ajad",
+    "earnPaws": {
+      "one": "Teeni {count} käpp",
+      "other": "Teeni {count} käppa"
+    },
+    "earnBody": "Broneeri Käpa kaudu. {points} käpaga saad −{discount}%.",
+    "services": "Teenused",
+    "bookAt": "Broneeri {time}",
+    "communitySays": "Kogukond soovitab",
+    "openCommunity": "Vaata kogukonna soovitusi",
+    "serviceDetails": "{rating} · {reviews} · alates {price}"
+  },
+  "services": {
+    "kind": {
+      "grooming": "Koerte hooldus",
+      "training": "Treening",
+      "clinic": "Kliinik",
+      "other": "Muu"
+    },
+    "title": "Natuke hoolt. Palju rõõmu.",
+    "subtitle": "Teenused sinu käpalisele · kontseptsioon",
+    "filter": {
+      "grooming": "Hooldus",
+      "training": "Treening",
+      "clinic": "Kliinik",
+      "other": "Muu"
+    },
+    "summary": "{district} · alates {price} · näidisteenus",
+    "futureTitle": "Tuleviku vaade",
+    "futureBody": "Teenusepakkujad, hinnad ja ajad on disaini näidisandmed.",
+    "addedByYou": "lisasid sina",
+    "addOwn": "Lisa teenus, mida siin pole",
+    "addOwnHint": "Hooldaja, treener, kliinik, koerahotell või muu"
   },
   "community": {
-    "nameWithDogs": "{{name}} ja {{dogs}}"
+    "title": "Koerasõbralikud kohad.",
+    "subtitle": "Kogukonna soovitused sinu lähedal.",
+    "map": "Kaart",
+    "explore": "Avasta",
+    "nearby": "Lähedal",
+    "filter": {
+      "cafe": "Kohvikud",
+      "park": "Pargid",
+      "beach": "Rannad"
+    },
+    "empty": "Siin pole veel soovitusi.",
+    "suggest": "Soovita kohta"
+  },
+  "feed": {
+    "hoursAgo": {
+      "one": "{count} h tagasi",
+      "other": "{count} h tagasi"
+    },
+    "yesterday": "eile",
+    "action": {
+      "recommends": "soovitab",
+      "addedPlace": "lisas uue koha"
+    },
+    "like": "Meeldib",
+    "comments": "Kommentaarid",
+    "save": "Salvesta",
+    "onMap": "Kaardil"
+  },
+  "amenities": {
+    "dogsInside": "Koerad sees",
+    "waterBowl": "Veekauss",
+    "dogTreat": "Koeraküpsis",
+    "terrace": "Terrass",
+    "fenced": "Aiaga ala",
+    "offLeash": "Rihmata ala",
+    "stream": "Oja",
+    "shade": "Vari"
+  },
+  "suggest": {
+    "title": "Soovita kohta.",
+    "subtitle": "Aita teistel leida koerasõbralikke kohti.",
+    "name": "Koha nimi",
+    "location": "Asukoht",
+    "category": "Kategooria",
+    "categories": {
+      "cafe": "Kohvik",
+      "park": "Park",
+      "beach": "Rand",
+      "service": "Pood"
+    },
+    "whatMakesItFriendly": "Mis teeb selle koerasõbralikuks?",
+    "earn": {
+      "one": "Teenid {count} käpa",
+      "other": "Teenid {count} käppa"
+    },
+    "earnBody": "Kui koht on kinnitatud. Fotodelt eemaldatakse asukohaandmed automaatselt.",
+    "post": "Postita soovitus",
+    "reviewNote": "Soovitus ilmub kogukonnale pärast kontrollimist.",
+    "nameNeeded": "Lisa koha nimi.",
+    "sent": "Aitäh! Vaatame soovituse üle."
+  },
+  "breeds": {
+    "cardiganCorgi": "Cardigan corgi",
+    "frenchBulldog": "Prantsuse buldog",
+    "retriever": "Retriiver",
+    "goldenRetriever": "Kuldne retriiver",
+    "beagle": "Beagle",
+    "pug": "Mops",
+    "jackRussell": "Jack Russelli terjer",
+    "corgi": "Corgi"
+  },
+  "traits": {
+    "friendly": "Sõbralik",
+    "playful": "Mänguline",
+    "shy": "Veidi arg",
+    "calm": "Rahulik",
+    "energetic": "Energiline",
+    "social": "Sotsiaalne"
+  },
+  "traitsLower": {
+    "friendly": "sõbralik",
+    "playful": "mänguhimuline",
+    "shy": "veidi arg",
+    "calm": "rahulik",
+    "energetic": "energiline",
+    "social": "sotsiaalne"
+  },
+  "dogs": {
+    "ageMonths": {
+      "one": "{count} kuu",
+      "other": "{count} kuud"
+    },
+    "ageYearsShort": {
+      "one": "{count} a",
+      "other": "{count} a"
+    },
+    "ageYears": {
+      "one": "{count} aasta",
+      "other": "{count} aastat"
+    },
+    "sex": {
+      "male": "Isane",
+      "female": "Emane"
+    }
+  },
+  "checkIn": {
+    "title": "Oletegi kohal!",
+    "whoCame": "Kes täna mängima tuli?",
+    "selectedDog": "Valitud · {breed}",
+    "mood": {
+      "play": "Mängime",
+      "calm": "Rahulikult",
+      "meet": "Tutvume"
+    },
+    "showUs": "Näita meid pargi külastajatele",
+    "expires": "Kohalolek aegub 60 minuti pärast. Saad selle igal ajal lõpetada.",
+    "submit": "Märgi kohalolek"
+  },
+  "activeVisit": {
+    "endedTitle": "Külastus on lõppenud.",
+    "title": "Head mängimist!",
+    "subtitle": "{dog} on {park} pargis.",
+    "visibleUntil": "Olete nähtavad kuni {time}",
+    "othersInPark": {
+      "one": "Pargis on veel {count} koer. Kõige toredamad tutvused algavad väikesest tere’st.",
+      "other": "Pargis on veel {count} koera. Kõige toredamad tutvused algavad väikesest tere’st."
+    },
+    "seePlaymates": "Vaata mängusõpru",
+    "end": "Lõpeta külastus"
+  },
+  "plan": {
+    "title": "Teeme mänguplaani.",
+    "subtitle": "Anna sõpradele teada, millal tuled.",
+    "defaultMessage": "Ootame rahulikke mängusõpru!",
+    "changePark": "Vali või muuda parki",
+    "date": "Kuupäev",
+    "today": "Täna, {date}",
+    "time": "Kellaaeg",
+    "dogComes": "Tuleb mängima",
+    "message": "Sõnum sõpradele",
+    "notifyFriends": "Teavita minu sõpru"
+  },
+  "planned": {
+    "title": "Plaan on paigas.",
+    "subtitle": "Väike seiklus, suur rõõm.",
+    "dogWaits": "{dog} ootab mängusõpru.",
+    "inviteFriends": "Kutsu sõpru kaasa",
+    "friendsList": "{names} ja teised",
+    "change": "Muuda plaani"
+  },
+  "visits": {
+    "title": "Meie jalajäljed",
+    "subtitle": "Iga käik on üks väike lugu.",
+    "filter": {
+      "all": "Kõik",
+      "planned": "Planeeritud",
+      "done": "Käidud"
+    },
+    "emptyTitle": "Siin on veel tühi",
+    "emptyBody": "Vali park ja aeg — esimene plaan on mõne puudutuse kaugusel.",
+    "planNew": "Planeeri uus külastus",
+    "today": "Täna",
+    "planned": "planeeritud",
+    "active": "praegu pargis",
+    "hours": {
+      "one": "{count} tund",
+      "other": "{count} tundi"
+    },
+    "minutes": {
+      "one": "{count} min",
+      "other": "{count} min"
+    },
+    "rating": {
+      "veryGood": "väga hea",
+      "good": "hea",
+      "poor": "kehv"
+    },
+    "ratingChip": {
+      "veryGood": "Väga hea",
+      "good": "Hea",
+      "poor": "Kehv"
+    }
+  },
+  "review": {
+    "title": "Kuidas teil läks?",
+    "yourExperience": "Sinu kogemus",
+    "hint": "Sõbralikud koerad ja mõnus jalutuskäik.",
+    "photoHint": "Vali foto oma telefonist",
+    "share": "Jaga kogemust teistega",
+    "save": "Salvesta külastus",
+    "saved": "Külastus salvestatud. +5 käppa!",
+    "noticedProblem": "Märkasid probleemi?"
+  },
+  "report": {
+    "title": "Hoiame pargid mõnusad.",
+    "kind": {
+      "glass": "Klaas",
+      "equipment": "Varustus",
+      "other": "Muu"
+    },
+    "whatHappened": "Mis juhtus?",
+    "hint": "Kirjelda ohtu ja selle täpset asukohta",
+    "photoHint": "Foto aitab teistel kohta ära tunda",
+    "showOnPark": "Näita teadet pargi lehel",
+    "calmTitle": "Kirjelda olukorda rahulikult",
+    "calmBody": "Lisa kontrollitavad asjaolud. Vahetu ohu korral hoia ise ja oma koer ohutus kauguses.",
+    "send": "Saada teavitus",
+    "sent": "Aitäh! Teade on saadetud.",
+    "describeFirst": "Kirjelda enne saatmist, mis juhtus."
+  },
+  "myDogs": {
+    "title": "Minu käpalised",
+    "subtitle": "Sinu parimad sõbrad, ühes kohas.",
+    "add": "Lisa koer",
+    "addBody": "Veel üks sõber meie kampa",
+    "introTitle": "Tutvusta oma koera",
+    "introBody": "Iseloom ja mängueelistused aitavad leida sobivat seltskonda."
+  },
+  "dogProfile": {
+    "health": "Tervis ja vaktsiinid",
+    "healthSubtitle": "Privaatne · ainult sulle",
+    "photos": "Fotod",
+    "photosSubtitle": "Meie väikesed seiklused",
+    "edit": "Muuda profiili"
+  },
+  "editDog": {
+    "title": "Räägi oma sõbrast.",
+    "subtitle": "Need detailid aitavad leida mängukaaslasi.",
+    "name": "Koera nimi",
+    "breed": "Tõug",
+    "birthDate": "Sünnikuupäev",
+    "weight": "Kaal",
+    "character": "Iseloom ja eelistused",
+    "characterHint": "Alguses veidi arg, hiljem väga mänguline.",
+    "save": "Salvesta profiil",
+    "saved": "Profiil salvestatud.",
+    "nameNeeded": "Lisa koera nimi."
+  },
+  "health": {
+    "title": "{dog} tervis",
+    "subtitle": "Privaatne tervisepäevik.",
+    "infoTitle": "Kõik oluline, ühes kohas",
+    "infoBody": "Siia saad talletada loomaarsti antud info ja dokumendid.",
+    "vaccinations": "Vaktsineerimised",
+    "documentAdded": "dokument lisatud",
+    "addVaccination": "Lisa vaktsineerimine",
+    "vetVisits": "Loomaarsti külastused",
+    "weight": "kaal {kg} kg",
+    "addVetVisit": "Lisa arstivisiit",
+    "privateFor": "{dog} · privaatne"
+  },
+  "vaccination": {
+    "title": "Lisa vaktsineerimine",
+    "name": "Vaktsiini nimi",
+    "nameHint": "Marutaud",
+    "nextDue": "Järgmine tähtaeg",
+    "nextDueHint": "Loomaarsti märgitud kuupäev",
+    "document": "Dokument",
+    "documentHint": "Lisa foto vaktsineerimispassist",
+    "remind": "Tuleta tähtaega meelde",
+    "nameNeeded": "Lisa vaktsiini nimi."
+  },
+  "vetVisit": {
+    "title": "Loomaarsti külastus",
+    "name": "Visiidi nimetus",
+    "nameHint": "Üldkontroll",
+    "clinic": "Kliinik",
+    "clinicHint": "Lisa kliiniku nimi",
+    "notes": "Märkmed",
+    "notesHint": "Kontrolli tulemused ja loomaarsti juhised",
+    "files": "Failid",
+    "fileAdded": "Fail lisatud",
+    "filesHint": "Lisa analüüs või visiidikokkuvõte",
+    "save": "Salvesta visiit",
+    "titleNeeded": "Lisa visiidi nimetus."
+  },
+  "photos": {
+    "title": "{dog} fotoalbum",
+    "subtitle": "Väikesed hetked, mida alles hoida.",
+    "added": "Foto lisatud albumisse."
   },
   "friends": {
     "title": "Oma kamp",
     "subtitle": "Järgmine jalutuskäik võiks olla koos.",
     "search": "Otsi sõpru",
-    "searchPlaceholder": "Nimi või koera nimi",
-    "searchHint": "Sisesta vähemalt {{min}} tähte.",
-    "noResults": "Kedagi ei leitud. Proovi teist nime või koera nime.",
-    "requestSent": "Kutse saadetud",
-    "accept": "Võta vastu",
-    "decline": "Keeldu",
-    "requestsOff": "Ei võta sõbrakutseid vastu",
-    "add": "Saada sõbrakutse",
-    "incoming": "Sõbrakutsed",
-    "outgoing": "Saadetud kutsed",
-    "cancelRequest": "Tühista kutse",
-    "myFriends": "Sõbrad",
-    "emptyTitle": "Uued tutvused algavad pargist",
-    "emptyBody": "Pargi lehel näed, kes on praegu kohal. Ava nende profiil või otsi sõpra nime järgi."
+    "searchHint": "Nimi või koera nimi",
+    "planTogether": "Planeeri ühine külastus",
+    "newTitle": "Uued tutvused algavad pargist",
+    "newBody": "Ava koera profiil ja saada omanikule sõbrakutse.",
+    "activity": {
+      "plannedToday": "Täna {park} pargis kell {time}",
+      "seenYesterday": "Viimati {park} pargis · eile",
+      "lookingForCalmFriends": "Ootab rahulikke mängusõpru",
+      "none": "Pargisõber"
+    },
+    "requests": "Sõbrakutsed",
+    "yourFriends": "Sinu sõbrad",
+    "wantsToBeFriends": "Soovib sinuga sõbraks saada",
+    "accept": "Kinnita",
+    "findNew": "Leia uusi sõpru",
+    "add": "Lisa",
+    "sent": "Kutse saadetud"
   },
-  "userProfile": {
-    "friendsSince": "Sõbrad alates {{date}}",
+  "friendProfile": {
+    "since": "Tallinn · sõbrad alates {date}",
     "message": "Saada sõnum",
     "invite": "Kutsu parki",
-    "addFriend": "Saada sõbrakutse",
-    "acceptRequest": "Võta sõbrakutse vastu",
-    "dogProfile": "Koer {{name}}",
-    "friendsOnlyDetails": "Tutvustust ja koerte iseloomu näevad ainult sõbrad.",
+    "dogProfile": "{dog} profiil",
     "reportOrBlock": "Teavita või blokeeri",
-    "reportOrBlockSub": "Halda oma suhtluse piire",
-    "unfriend": "Eemalda sõprade hulgast",
-    "unfriendTitle": "Eemaldada {{name}} sõprade hulgast?",
-    "unfriendBody": "Vestlus jääb alles, aga uusi sõnumeid saata ei saa."
-  },
-  "safety": {
-    "title": "Hoiame kampa sõbralikuna.",
-    "subtitle": "Teavita kasutajast või piira suhtlust.",
-    "selectedUser": "Valitud kasutaja",
-    "reasons": {
-      "spam": "Rämpspost",
-      "harassment": "Ahistamine",
-      "other": "Muu"
-    },
-    "what": "Mis juhtus?",
-    "whatPlaceholder": "Kirjelda olukorda võimalikult täpselt",
-    "privateTitle": "Sinu teavitus on privaatne",
-    "privateBody": "Vaatame olukorra üle. Blokeerimisel ei saa see kasutaja sulle enam sõnumeid saata.",
-    "send": "Saada teavitus",
-    "block": "Blokeeri kasutaja",
-    "blockTitle": "Blokeerida kasutaja?",
-    "blockBody": "Te ei näe enam teineteist otsingus, pargis ega sõnumites ning sõprus lõpeb. Blokeeringu saad eemaldada privaatsusseadetes.",
-    "thanksTitle": "Aitäh!",
-    "thanksBody": "Vaatame teavituse üle. Kasutaja ei saa teada, kes teavitas."
+    "reportOrBlockBody": "Halda oma suhtluse piire",
+    "addFriend": "Saada sõbrakutse",
+    "requestSent": "Sõbrakutse saadetud",
+    "requestSentBody": "{name} näeb kutset oma teadetes. Kui ta kinnitab, saate teineteisele kirjutada ja koos parki minna.",
+    "cancelRequest": "Tühista kutse",
+    "requestReceived": "{name} soovib sinuga sõbraks saada",
+    "requestReceivedBody": "Sõbrad saavad teineteisele kirjutada ja näevad, millal teine parki läheb.",
+    "accept": "Kinnita sõbrakutse",
+    "decline": "Keeldu"
   },
   "inbox": {
     "title": "Väikesed tere’d",
     "subtitle": "Suhtle oma pargisõpradega.",
     "search": "Otsi vestlust",
-    "searchPlaceholder": "Sõbra nimi",
-    "empty": "Vestlusi veel pole. Ava sõbra profiil ja vajuta „Saada sõnum“.",
-    "noMessages": "Sõnumeid veel pole",
-    "unread_one": "{{count}} lugemata sõnum",
-    "unread_other": "{{count}} lugemata sõnumit",
-    "emptyAction": "Leia mängusõbrad"
+    "searchHint": "Sõbra nimi"
   },
   "conversation": {
-    "empty": "Ütle tere!",
-    "a11y": "{{who}}, {{time}}: {{text}}",
+    "repliesWithinDay": "Tavaliselt vastab päeva jooksul.",
+    "sharedPlan": "Ühine mänguplaan",
     "message": "Sõnum",
-    "placeholder": "Kirjuta sõnum…",
+    "hint": "Kirjuta sõnum…",
     "send": "Saada",
-    "notFriends": "Te pole enam sõbrad, seega uusi sõnumeid saata ei saa.",
-    "deletedUser": "Kustutatud kasutaja",
-    "accountDeleted": "See kasutaja on oma konto kustutanud, uusi sõnumeid saata ei saa."
+    "you": "Sina"
+  },
+  "notifications": {
+    "title": "Mis uut?",
+    "subtitle": "Head uudised sinu väikesele kambale.",
+    "filter": {
+      "all": "Kõik",
+      "friends": "Sõbrad",
+      "parks": "Pargid"
+    },
+    "friendPlan": "{dog} läheb täna parki",
+    "friendRequest": "Uus sõbrakutse",
+    "friendRequestBody": "{who} tahavad sõbraks saada",
+    "parkAlert": "Sinu lemmikpargis on teade",
+    "parkAlertBody": "{park} · vaata enne minekut",
+    "message": "{name} saatis sõnumi",
+    "newFriend": "Uus sõber",
+    "newFriendBody": "{who} on nüüd sinu sõbrad"
+  },
+  "favorites": {
+    "title": "Meie lemmikpaigad",
+    "subtitle": "Paigad, kuhu ikka tagasi tulla.",
+    "discoverMore": "Avasta veel parke",
+    "planToday": "järgmine plaan täna",
+    "emptyTitle": "Lemmikuid veel pole",
+    "emptyBody": "Puuduta pargi kaardil südant, et see siia lisada."
+  },
+  "meetups": {
+    "title": "Veel üks tühi kalender.",
+    "subtitle": "Teeme siia mõne toreda plaani.",
+    "body": "Sul pole veel planeeritud kohtumisi. Vali park, aeg ja kutsu sõbrad kaasa.",
+    "createFirst": "Loo esimene mänguplaan",
+    "seeNearby": "Vaata lähedal olevaid parke"
+  },
+  "safety": {
+    "title": "Hoiame kampa sõbralikuna.",
+    "subtitle": "Teavita kasutajast või piira suhtlust.",
+    "selectedUser": "Valitud kasutaja",
+    "reason": {
+      "spam": "Rämpspost",
+      "harassment": "Ahistamine",
+      "other": "Muu"
+    },
+    "hint": "Kirjelda olukorda võimalikult täpselt",
+    "privateTitle": "Sinu teavitus on privaatne",
+    "privateBody": "Vaatame olukorra üle. Blokeerimisel ei saa see kasutaja sulle enam sõnumeid saata.",
+    "block": "Blokeeri kasutaja",
+    "reported": "Aitäh! Vaatame teavituse üle.",
+    "blocked": "Kasutaja on blokeeritud."
+  },
+  "service": {
+    "chooseTime": "Vali sobiv aeg",
+    "from": "alates {price}",
+    "ownTitle": "Sinu lisatud teenus",
+    "ownNoNotes": "Märkmeid pole lisatud.",
+    "ownNote": "See teenusepakkuja ei ole veel Käpa partner, seega siin broneerida ei saa.",
+    "remove": "Eemalda teenus",
+    "removed": "Teenus eemaldatud"
+  },
+  "booking": {
+    "title": "Aeg iseendale. Ja puhtale karvale.",
+    "subtitle": "{service} · näidisbroneering",
+    "defaultNote": "Esimene külastus, alguses veidi arg.",
+    "note": "Märkus teenusepakkujale",
+    "price": "Hind alates {price}",
+    "priceNote": "Täpne hind kinnitatakse teenusepakkujaga.",
+    "confirm": "Kinnita broneering"
+  },
+  "bookingConfirmed": {
+    "title": "Kohtumiseni!",
+    "subtitle": "Sinu broneering on kirjas.",
+    "dogTime": "{dog} hooldusaeg",
+    "findInProfile": "Broneeringu info leiad oma profiilist.",
+    "seeBookings": "Vaata broneeringuid"
+  },
+  "bookings": {
+    "title": "Hoolt on plaanis.",
+    "subtitle": "Sinu koera järgmised kohtumised.",
+    "upcoming": "Tulevased",
+    "past": "Varasemad",
+    "emptyTitle": "Broneeringuid pole",
+    "emptyBody": "Leia sobiv teenus ja vali aeg.",
+    "done": "toimunud",
+    "confirmed": "kinnitatud",
+    "findNew": "Leia uus teenus"
+  },
+  "addPark": {
+    "title": "Tead head kohta?",
+    "subtitle": "Aita teistelgi see üles leida.",
+    "name": "Pargi nimi",
+    "nameHint": "Lisa koertepargi nimi",
+    "location": "Asukoht",
+    "locationHint": "Aadress või vali kaardilt",
+    "description": "Kirjeldus",
+    "descriptionHint": "Mis teeb selle paiga mõnusaks?",
+    "photo": "Foto",
+    "photoHint": "Lisa pargist ülevaatlik pilt",
+    "fenced": "Aiaga piiratud koerteala",
+    "reviewTitle": "Vaatame info üle",
+    "reviewBody": "Uus park ilmub kaardile pärast andmete kontrollimist.",
+    "send": "Saada lisamiseks",
+    "sent": "Aitäh! Park on kontrollimisel.",
+    "missing": "Lisa pargi nimi ja asukoht."
+  },
+  "profile": {
+    "greeting": "Tere, {name}.",
+    "subtitle": "Sinu ja {dog} väike maailm.",
+    "dogs": {
+      "one": "{count} koer",
+      "other": "{count} koera"
+    },
+    "visits": {
+      "one": "{count} külastus",
+      "other": "{count} külastust"
+    },
+    "friends": {
+      "one": "{count} sõber",
+      "other": "{count} sõpra"
+    },
+    "myDogs": "Minu koerad",
+    "myVisits": "Minu külastused",
+    "myVisitsBody": "Plaanid ja mälestused",
+    "friendsAndMessages": "Sõbrad ja sõnumid",
+    "friendsAndMessagesBody": "Sinu väike kamp",
+    "paws": "Käpad",
+    "shop": "Pood",
+    "shopBody": "Partnerite soodustused käppadega",
+    "bookings": "Minu broneeringud",
+    "bookingsBody": "Hooldus ja kohtumised",
+    "favorites": "Lemmikpargid",
+    "favoritesBody": "Alati hea tagasi tulla",
+    "settings": "Seaded",
+    "settingsBody": "Tee Käpp enda omaks"
+  },
+  "editProfile": {
+    "title": "Täpselt sinu moodi.",
+    "subtitle": "Muuda oma profiili.",
+    "name": "Nimi",
+    "region": "Piirkond",
+    "bio": "Tutvustus",
+    "interests": "Huvid",
+    "interest": {
+      "walking": "Jalutamine",
+      "nature": "Loodus",
+      "dogs": "Koerad",
+      "training": "Treening"
+    },
+    "save": "Salvesta muudatused",
+    "nameNeeded": "Lisa oma nimi."
   },
   "privacy": {
     "title": "Sinu piirid loevad.",
     "subtitle": "Vali, millist infot teistega jagad.",
     "healthTitle": "Sinu koera terviseinfo on privaatne",
     "healthBody": "Vaktsiine ja arstivisiite näed ainult sina.",
-    "allowRequests": "Luba sõbrakutseid",
-    "allowRequestsHint": "Välja lülitatuna ei saa keegi sulle uut sõbrakutset saata.",
+    "profileVisible": "Profiil nähtav pargisõpradele",
+    "friendRequests": "Luba sõbrakutseid",
     "presence": "Kohaloleku jagamine",
-    "presenceHint": "Kes näeb, kui oled pargis. Sama valik kehtib plaanidele: avalehe pargitegevuses näevad sinu nime ainult sõbrad, teised ainult arvu.",
+    "presenceBody": "Ainult pärast sinu kinnitust",
     "blocked": "Blokeeritud kasutajad",
-    "blockedHint": "Halda oma suhtluse piire",
-    "blockedEmpty": "Sa pole kedagi blokeerinud.",
-    "unblock": "Eemalda blokeering"
+    "blockedBody": "Halda oma suhtluse piire",
+    "blockedCount": {
+      "one": "{count} blokeeritud kasutaja",
+      "other": "{count} blokeeritud kasutajat"
+    },
+    "safety": "Kogukonna turvalisus",
+    "safetyBody": "Abi ja teavitamine"
   },
   "notificationSettings": {
     "title": "Ainult head märguanded.",
     "subtitle": "Vali, millest soovid kuulda.",
     "messages": "Sõnumid sõpradelt",
-    "friendPlans": "Sõbrad lähevad parki",
-    "friendRequests": "Sõbrakutsed",
-    "feedNote": "Teadete vahekaardil näed alati kõike; need lülitid puudutavad ainult tõuketeavitusi.",
-    "save": "Salvesta eelistused",
-    "bookings": "Broneeringute uuendused",
-    "rewards": "Käpad ja märgid"
+    "friendsGoing": "Sõbrad lähevad parki",
+    "parkAlerts": "Lemmikpargi ohuteated",
+    "visitReminders": "Külastuse meeldetuletused",
+    "bookingUpdates": "Broneeringute uuendused",
+    "healthReminders": "Tervise meeldetuletused",
+    "save": "Salvesta eelistused"
   },
-  "invite": {
-    "title": "Kutsu parki: {{name}}",
-    "subtitle": "Vali park, siis aeg. Kutse läheb sõbrale sõnumina.",
-    "favorite": "Lemmikpark",
-    "message": "Lähen parki {{park}}: {{day}} kell {{from}}. Tule ka!"
-  },
-  "pushPrompt": {
-    "title": "Kas anname märku?",
-    "body": "Teatame, kui sõber kirjutab, saadab sõbrakutse või läheb parki. Märguannete jaoks küsib telefon kohe luba.",
-    "deniedBody": "Märguanded on telefoni seadetes välja lülitatud. Luba need seadetes, kui soovid sõpradelt teateid.",
-    "allow": "Luba märguanded",
-    "notNow": "Mitte praegu"
-  },
-  "push": {
-    "channelName": "Sõbrad ja sõnumid"
-  },
-  "services": {
-    "title": "Natuke hoolt. Palju rõõmu.",
-    "subtitle": "Teenused sinu käpalisele",
-    "categories": {
-      "all": "Kõik",
-      "grooming": "Hooldus",
-      "training": "Treening",
-      "vet": "Kliinik",
-      "other": "Muu"
-    },
-    "kind": {
-      "grooming": "koerte hooldus",
-      "training": "koerte treening",
-      "vet": "loomakliinik",
-      "other": "teenus koertele"
-    },
-    "kindTitle": {
-      "grooming": "Koerte hooldus",
-      "training": "Koerte treening",
-      "vet": "Loomakliinik",
-      "other": "Teenus koertele"
-    },
-    "rowTitle": "{{name}} · {{kind}}",
-    "rating": "★ {{rating}}",
-    "ratingA11y": "hinnang {{rating}} viiest, {{reviews}}",
-    "demoNote": "Teenusepakkujad, hinnad ja ajad on näidisandmed.",
-    "empty": "Selles kategoorias pole veel teenusepakkujaid.",
-    "distanceNote": "Kaugused on arvutatud Tallinna kesklinnast."
-  },
-  "provider": {
-    "serviceMeta": "{{duration}} · {{price}}",
-    "serviceHint": "Valib selle teenuse",
-    "chooseTime": "Vali sobiv aeg",
-    "noServices": "Sellel teenusepakkujal pole praegu broneeritavaid teenuseid."
-  },
-  "booking": {
-    "title": {
-      "grooming": "Aeg iseendale. Ja puhtale karvale.",
-      "training": "Aeg koos õppida.",
-      "vet": "Aeg tervisele.",
-      "other": "Aeg sinu käpalisele."
-    },
-    "serviceLine": "{{service}} · {{duration}}",
-    "date": "Kuupäev",
-    "time": "Kellaaeg",
-    "dayFull": "Sel päeval vabu aegu pole.",
-    "noSlots": "Lähima nädala jooksul vabu aegu pole.",
-    "timeZoneNote": "Kellaajad on teenusepakkuja aja järgi ({{zone}}).",
-    "who": "Kes tuleb?",
-    "noDogs": "Broneerimiseks lisa esmalt oma koer.",
-    "addDog": "Lisa koer",
-    "note": "Märkus teenusepakkujale",
-    "notePlaceholder": "Esimene külastus, alguses veidi arg.",
-    "price": "Hind {{price}}",
-    "priceNote": "Täpne hind kinnitatakse teenusepakkujaga.",
-    "cancelRule_one": "Tühistada saab kuni {{count}} tund enne algust.",
-    "cancelRule_other": "Tühistada saab kuni {{count}} tundi enne algust.",
-    "submit": "Kinnita broneering",
-    "chooseTime": "Vali kellaaeg",
-    "confirmed": {
-      "title": "Kohtumiseni!",
-      "subtitle": "Sinu broneering on kirjas.",
-      "card": "{{dogs}} · {{service}}",
-      "info": "Broneeringu info leiad oma profiilist.",
-      "viewBookings": "Vaata broneeringuid",
-      "home": "Tagasi avalehele"
-    },
-    "usePaws": "Kasuta käppi: −{{percent}}%",
-    "usePawsCost": "Kulub {{cost}}",
-    "usePawsShort": "Vaja {{cost}}, sul on {{balance}}",
-    "usePawsCode": "Kasutame sinu koodi {{code}}",
-    "usePawsNote": "Soodushind (−{{percent}}%) kinnitub broneeringuga. Maksad ikka partneri juures.",
-    "discounted": "Hind käppadega: {{price}} (−{{percent}}%)"
-  },
-  "bookings": {
-    "title": "Hoolt on plaanis.",
-    "subtitle_zero": "Sinu järgmised kohtumised.",
-    "subtitle_one": "Sinu koera järgmised kohtumised.",
-    "subtitle_other": "Sinu koerte järgmised kohtumised.",
-    "upcoming": "Tulevased",
-    "past": "Varasemad",
-    "emptyUpcoming": "Plaanis pole veel ühtegi kohtumist.",
-    "emptyPast": "Varasemaid broneeringuid pole.",
-    "findService": "Leia uus teenus",
-    "status": {
-      "confirmed": "Kinnitatud",
-      "cancelled": "Tühistatud",
-      "completed": "Toimunud"
-    },
-    "when": "{{date}}, {{from}}–{{to}}",
-    "note": "Märkus: {{note}}",
-    "cancel": "Tühista broneering",
-    "cancelUntil": "Tühistamise tähtaeg: {{date}}, {{time}}.",
-    "cancelClosed": "Tühistamise aeg on möödas. Kui sa ei saa tulla, anna teenusepakkujale teada.",
-    "cancelTitle": "Tühistada broneering?",
-    "cancelBody": "{{service}}, {{provider}} · {{when}}. Aeg vabaneb teistele.",
-    "cancelConfirm": "Tühista",
-    "keep": "Jäta alles"
-  },
-  "points": {
-    "balance_one": "{{count}} käpp",
-    "balance_other": "{{count}} käppa",
-    "paws_one": "{{value}} käpp",
-    "paws_other": "{{value}} käppa",
-    "openHint": "Avab käppade vaate"
-  },
-  "parkCard": {
-    "tag": {
-      "fenced": "Aiaga",
-      "smallDogArea": "Väikeste ala",
-      "water": "Ujumine",
-      "lighting": "Valgustus"
-    },
-    "ratingA11y": "hinne {{rating}} viiest"
-  },
-  "nearestPark": {
-    "label": "Lähim park",
-    "hereNow": "Oled siin",
-    "checkInHint": "Märgib kohaloleku: {{name}}",
-    "open": "Vaata parki",
-    "directionsHint": "Avab kaardirakenduse jalgsi teejuhistega"
-  },
-  "mapSheet": {
-    "freeTimes": "Vabad ajad",
-    "discountTitle": "−{{percent}}% käppadega",
-    "discountBody": "Broneerimisel saad kasutada {{cost}}.",
-    "discountBodyBalance": "Broneerimisel saad kasutada {{cost}}. Sul on {{balance}}.",
-    "services": "Teenused",
-    "book": "Broneeri",
-    "bookAt": "Broneeri {{time}}"
-  },
-  "explore": {
-    "title": "Koerasõbralikud kohad.",
-    "subtitle": "Kogukonna soovitused sinu lähedal.",
-    "switchLabel": "Kaart või Avasta",
-    "switchMap": "Kaart",
-    "switchFeed": "Avasta",
-    "communityEntry": "Kogukonna soovitused",
-    "communityEntryHint": "Avab Avasta voo",
-    "filters": {
-      "near": "Lähedal",
-      "nearFallbackHint": "Asukohata arvestame Tallinna kesklinnast",
-      "cafe": "Kohvikud",
-      "park": "Pargid",
-      "beach": "Rannad",
-      "shop": "Poed",
-      "friends": "Sõbrad"
-    },
-    "categories": {
-      "cafe": "Kohvik",
-      "park": "Park",
-      "beach": "Rand",
-      "shop": "Pood",
-      "other": "Muu"
-    },
-    "amenities": {
-      "dogs_inside": "Koerad sees",
-      "water_bowl": "Veekauss",
-      "terrace": "Terrass",
-      "dog_treats": "Koeraküpsis",
-      "fenced_area": "Aiaga ala",
-      "off_leash": "Ilma rihmata",
-      "shade": "Vari",
-      "stream": "Oja või vesi"
-    },
-    "emptyTitle": "Siin pole veel ühtegi soovitust.",
-    "emptyFriendsTitle": "Sõbrad pole veel midagi soovitanud.",
-    "emptyBody": "Tead mõnda kohta, kus koerad on oodatud? Jaga seda teistega.",
-    "suggest": "Soovita kohta",
-    "suggestHint": "Avab vormi uue koha soovitamiseks",
-    "pendingInfoTitle": "Ootab kinnitust",
-    "pendingInfoBody_one": "Vaatame soovituse üle. Kui see avaldatakse, saad {{count}} käpa.",
-    "pendingInfoBody_other": "Vaatame soovituse üle. Kui see avaldatakse, saad {{count}} käppa.",
-    "pendingInfoBodyNoPoints": "Vaatame soovituse üle. Teised näevad seda pärast kinnitamist.",
-    "post": {
-      "you": "Sina",
-      "meta": "soovitab · {{when}}",
-      "byline": "{{name}} soovitab, {{when}}",
-      "pending": "Ootab kinnitust",
-      "rejected": "Tagasi lükatud",
-      "earnedShort": "+{{points}}",
-      "earned_one": "Teenisid {{count}} käpa",
-      "earned_other": "Teenisid {{count}} käppa",
-      "more": "Rohkem valikuid",
-      "openHint": "Avab soovituse",
-      "like": "Meeldib",
-      "unlike": "Eemalda meeldimine",
-      "likes_one": "{{count}} meeldimine",
-      "likes_other": "{{count}} meeldimist",
-      "save": "Salvesta",
-      "unsave": "Eemalda salvestatutest",
-      "onMap": "Kaardil",
-      "onMapHint": "Näitab kohta kaardil"
-    },
-    "delete": {
-      "action": "Kustuta soovitus",
-      "title": "Kustutada soovitus?",
-      "body": "Soovitust „{{name}}” ei saa taastada.",
-      "failed": "Kustutamine ebaõnnestus"
-    },
-    "report": {
-      "action": "Teavita soovitusest",
-      "author": "Teavita või blokeeri: {{name}}",
-      "title": "Mis selle soovitusega lahti on?",
-      "why": "Põhjus",
-      "reasons": {
-        "spam": "Rämpspost",
-        "inappropriate": "Sobimatu sisu",
-        "wrong_info": "Vale info",
-        "other": "Muu"
-      },
-      "placeholder": "Näiteks: koht on suletud või koerad pole seal lubatud",
-      "thanksTitle": "Teavitus on kohal",
-      "thanksBody": "Vaatame soovituse üle. Autor ei saa teada, kes teavitas."
-    },
-    "mine": {
-      "title": "Minu soovitused",
-      "subtitle": "Sinu soovitatud ja salvestatud kohad.",
-      "tabMine": "Soovitatud",
-      "tabSaved": "Salvestatud",
-      "emptyMine": "Sa pole veel ühtegi kohta soovitanud.",
-      "emptySaved": "Salvestatud kohti veel pole. Vajuta soovitusel järjehoidjat, et koht siia jätta."
-    }
-  },
-  "suggest": {
-    "title": "Soovita kohta.",
-    "subtitle": "Aita teistel leida koerasõbralikke kohti.",
-    "addPhoto": "Lisa foto",
-    "addPhotoHint": "Kuni {{max}} fotot",
-    "photoNote": "Kuni {{max}} fotot, esimene on kaanepilt. Fotodelt eemaldatakse asukohaandmed automaatselt.",
-    "photoTitle": "Foto {{position}}/{{total}}",
-    "photoA11y": "Foto {{position}}/{{total}}",
-    "photoCoverA11y": "Foto {{position}}/{{total}}, kaanepilt",
-    "photoHint": "Ava valikud: kaanepilt või eemaldamine",
-    "makeCover": "Tee kaanepildiks",
-    "removePhoto": "Eemalda foto",
-    "cameraDenied": "Luba seadetes kaamera kasutamine, et kohast pilti teha.",
-    "name": "Koha nimi",
-    "namePlaceholder": "Näiteks Kohvik Kalamaja Kiri",
-    "address": "Aadress",
-    "addressPlaceholder": "Näiteks Kotzebue 9, Kalamaja",
-    "where": "Asukoht kaardil",
-    "whereHint": "Liiguta kaarti, kuni nööpnõel on koha peal.",
+  "locationSettings": {
+    "title": "Sinu ümbrus. Sinu valik.",
+    "subtitle": "Asukoht aitab leida sobiva pargi.",
     "useMyLocation": "Kasuta minu asukohta",
-    "locationDenied": "Luba seadetes asukoht või liiguta kaarti käsitsi.",
-    "locationFailed": "Asukohta ei õnnestunud leida. Liiguta kaarti käsitsi.",
-    "choosePoint": "Liiguta kaarti, et nööpnõel oleks koha peal.",
-    "category": "Kategooria",
-    "chooseCategory": "Vali kategooria",
-    "amenities": "Mis teeb selle koerasõbralikuks?",
-    "body": "Sinu kogemus",
-    "bodyPlaceholder": "Freddy sai kohe kausi vett ja küpsise.",
-    "earnTitle_one": "Teenid {{count}} käpa",
-    "earnTitle_other": "Teenid {{count}} käppa",
-    "earnTitleNoPoints": "Vaatame soovituse üle",
-    "earnBody": "Kui soovitus avaldatakse. Fotodelt eemaldatakse asukohaandmed automaatselt.",
-    "uploading": "Laen fotot {{done}}/{{total}}…",
-    "submit": "Saada soovitus",
-    "sent": "Soovitus saadetud. See ootab kinnitust."
+    "region": "Eelistatud piirkond",
+    "radius": "Otsinguraadius",
+    "onlyWhenTitle": "Jagad ainult siis, kui soovid",
+    "onlyWhenBody": "Asukoha kasutamine ei märgi sind automaatselt pargis kohalolijaks.",
+    "save": "Salvesta asukohaeelistus"
   },
-  "rewards": {
-    "title": "Sinu käpad.",
-    "subtitle": "Teeni pargis käies, kasuta partnerite juures.",
-    "balance": "Saldo",
-    "levelPill": "{{level}} · tase {{number}}",
-    "pawsWord_one": "käpp",
-    "pawsWord_other": "käppa",
-    "toNext": "Veel {{paws}} tasemeni {{level}}",
-    "topLevel": "Kõrgeim tase on käes!",
-    "balanceA11y": "Saldo {{paws}}. {{level}}, tase {{number}}. {{next}}",
-    "useInShop": "Kasuta poes",
-    "streak_one": "{{count}} päev järjest pargis",
-    "streak_other": "{{count}} päeva järjest pargis",
-    "streakNone": "Alusta seeriat pargis",
-    "perDay": "+{{points}} päevas",
-    "weekA11y_one": "Viimase 7 päeva jooksul {{count}} päev pargis",
-    "weekA11y_other": "Viimase 7 päeva jooksul {{count}} päeva pargis",
-    "howToEarn": "Kuidas teenida",
-    "plus": "+{{points}}",
-    "plusA11y": "pluss {{paws}}",
-    "withLimit_one": "{{body}} · kuni {{count}} kord päevas",
-    "withLimit_other": "{{body}} · kuni {{count}} korda päevas",
-    "badgesTitle": "Märgid",
-    "badgeUnlocked": "Käes!",
-    "badgeProgress": "{{progress}} / {{target}}",
-    "badgeProgressShort": "{{progress}}/{{target}}",
-    "historyTitle": "Ajalugu",
-    "historySubtitle": "Kõik teenitud ja kasutatud käpad.",
-    "historyEmpty": "Ajalugu on veel tühi. Esimesed käpad tulevad pargikülastusega.",
-    "historyAll": "Vaata kogu ajalugu",
-    "historyDelta": "{{delta}} käppa",
-    "honestyTitle": "Ausus ennekõike",
-    "honestyBody": "Käpad tulevad kinnitatud tegevustest. Topelt-kohalolekud ja liiga lühikesed külastused ei loe.",
-    "levels": {
-      "puppy": "Kutsikas",
-      "park_friend": "Pargisõber",
-      "park_legend": "Pargilegend",
-      "pack_leader": "Karjajuht"
+  "help": {
+    "title": "Kuidas saame aidata?",
+    "subtitle": "Ka headel jalutuskäikudel tekib küsimusi.",
+    "search": "Otsi abi",
+    "searchHint": "Kirjuta oma küsimus",
+    "presence": {
+      "title": "Kuidas kohalolek töötab?",
+      "subtitle": "Märkimine, nähtavus ja aegumine",
+      "answer": "Pargis olles vajuta „Oleme siin“. Teised näevad sinu koera pargi külastajate seas 60 minutit või kuni lõpetad külastuse. Kohalolekut ei märgita kunagi automaatselt."
     },
-    "badges": {
-      "early_bird": {
-        "name": "Varajane linnuke",
-        "body": "Pargis enne kella 8"
-      },
-      "ten_parks": {
-        "name": "Kümme parki",
-        "body": "Käinud 10 erinevas pargis"
-      },
-      "explorer": {
-        "name": "Avastaja",
-        "body": "3 kinnitatud soovitust"
-      },
-      "kadriorg_legend": {
-        "name": "Püsikülaline",
-        "body": "20 külastust samas pargis"
-      }
+    "friends": {
+      "title": "Kuidas sõpru leida?",
+      "subtitle": "Väikesest tere’st ühise jalutuskäiguni",
+      "answer": "Vaata pargi külastajaid, ava koera profiil ja saada omanikule sõnum. Ühise plaani saad teha nupuga „Kutsu parki“."
     },
-    "reasons": {
-      "check_in": {
-        "title": "Pargis kohal",
-        "body": "Vähemalt 20 minutit pargis"
-      },
-      "streak": {
-        "title": "Seeria",
-        "body": "Pargis täna ja eile"
-      },
-      "plan_honoured": {
-        "title": "Plaan peetud",
-        "body": "Tulid pargi plaanitud ajal"
-      },
-      "review": {
-        "title": "Arvustus",
-        "body": "Esimene hinnang pargile"
-      },
-      "place_post": {
-        "title": "Uus koht",
-        "body": "Kui soovitus avaldatakse"
-      },
-      "invite": {
-        "title": "Sõber liitub",
-        "body": "Sinu kutsel, pärast tema esimest pargikülastust"
-      },
-      "redemption": {
-        "title": "Lunastatud soodustus",
-        "body": "Kasutatud poes"
-      },
-      "redemption_refund": {
-        "title": "Tagastatud",
-        "body": "Kood tühistati"
-      }
+    "problem": {
+      "title": "Teavita probleemist",
+      "subtitle": "Pargis või kogukonnas"
     },
-    "invite": {
-      "title": "Kutsu sõber",
-      "body": "Kui sõber liitub sinu koodiga ja käib esimest korda pargis, saad {{paws}}.",
-      "codeA11y": "Sinu kutsekood: {{code}}",
-      "share": "Jaga koodi",
-      "shareMessage": "Tule Käppa! Minu kutsekood: {{code}}",
-      "claimLabel": "Said koodi sõbralt?",
-      "claimPlaceholder": "Näiteks ABCD2345",
-      "claim": "Kasuta koodi",
-      "claimed": "Kood on kirjas. Sõber saab käpad, kui käid esimest korda pargis."
-    }
+    "user": {
+      "title": "Teavita kasutajast",
+      "subtitle": "Blokeerimine ja teavitamine"
+    },
+    "writeUs": "Kirjuta meile",
+    "writeUsBody": "Rakenduse tugivormis saad kirjeldada probleemi ja lisada kuvatõmmise."
   },
   "shop": {
     "title": "Pood.",
     "subtitle": "Kohalikud partnerid, käppadega soodsamalt.",
-    "tabServices": "Teenused",
-    "tabProducts": "Tooted",
-    "balance": "Sul on {{paws}}",
-    "balanceSub": "Kuni −{{percent}}% partnerite juures.",
-    "myCodes": "Minu koodid",
-    "myCodesSub": "Lunastatud sooduskoodid",
-    "tiles": {
+    "services": "Teenused",
+    "products": "Tooted",
+    "youHave": "Sul on {paws}",
+    "upTo": "Kuni −15% kõigi partnerite juures.",
+    "kind": {
       "grooming": "Hooldus",
       "training": "Treening",
-      "vet": "Tervis"
+      "clinic": "Tervis"
     },
-    "tileHint": "Avab teenusepakkujad",
-    "nearbyMap": "Lähedal kaardil",
+    "nearbyOnMap": "Lähedal kaardil",
     "openMap": "Ava kaart",
-    "openMapHint": "Avab kaardi teenustega",
     "popularServices": "Populaarsed teenused",
-    "partnerHint": "Avab teenusepakkuja",
-    "noPartners": "Partnereid veel pole.",
     "partnerProducts": "Partnerite tooted",
-    "allProducts": "Vaata kõiki tooteid",
-    "noProducts": "Selles kategoorias tooteid pole.",
-    "discount": "−{{percent}}%",
-    "discountA11y": "−{{percent}}% käppadega, {{paws}}",
-    "productA11y": "{{name}}, {{price}}, −{{percent}}% käppadega, {{partner}}",
-    "productCategories": {
-      "all": "Kõik",
-      "food": "Toit",
-      "treats": "Maiused",
-      "toys": "Mänguasjad",
-      "accessories": "Tarvikud",
-      "care": "Hooldus"
-    },
-    "priceAtPartner": "Hind partneri juures",
-    "priceWithPaws": "Käppadega",
-    "cost": "Maksab",
-    "youHave": "Sul on {{paws}}",
-    "short": "Puudu on {{paws}}",
-    "redeem_one": "Lunasta {{value}} käpaga",
-    "redeem_other": "Lunasta {{value}} käpaga",
-    "confirmTitle": "Lunastada soodustus?",
-    "confirmBody_one": "Kulub {{paws}}. Saad −{{percent}}% sooduskoodi partnerile {{partner}}. Kood kehtib {{count}} päeva.",
-    "confirmBody_other": "Kulub {{paws}}. Saad −{{percent}}% sooduskoodi partnerile {{partner}}. Kood kehtib {{count}} päeva.",
-    "confirmAction": "Lunasta",
-    "howTitle": "Kuidas see käib?",
-    "howBody_one": "Näita koodi partneri juures. Äpis makseid pole. Kasutamata koodi saad {{count}} päeva jooksul tühistada ja käpad tagasi.",
-    "howBody_other": "Näita koodi partneri juures. Äpis makseid pole. Kasutamata koodi saad {{count}} päeva jooksul tühistada ja käpad tagasi.",
-    "noPayments": "Hinnad on informatiivsed, maksad partneri juures. Partnerid ja tooted on näidisandmed."
+    "addToCart": "Lisa ostukorvi: {product}",
+    "added": "Lisatud ostukorvi."
   },
-  "redemptions": {
-    "title": "Minu koodid",
-    "subtitle": "Näita koodi partneri juures.",
-    "empty": "Sul pole veel ühtegi sooduskoodi.",
-    "toShop": "Ava pood",
-    "productTitle": "{{name}} · −{{percent}}%",
-    "bookingTitle": "Broneeringu soodustus · −{{percent}}%",
-    "codeLabel": "Sooduskood",
-    "codeA11y": "Sooduskood {{code}}, {{status}}",
-    "status": {
-      "active": "Aktiivne",
-      "used": "Kasutatud",
-      "cancelled": "Tühistatud",
-      "expired": "Aegunud"
-    },
-    "validUntil": "Kehtib kuni: {{date}}",
-    "howTitle": "Kuidas kasutada",
-    "howProduct": "Näita koodi partneri {{partner}} juures maksmisel. Kood kehtib ühe korra.",
-    "howBooking": "Broneeri teenus partneri {{partner}} juures ja lülita sisse „Kasuta käppi”. Kood kehtib ühe korra.",
-    "bookNow": "Broneeri aeg",
-    "cancelAction": "Tühista ja tagasta käpad",
-    "cancelTitle": "Tühistada kood?",
-    "cancelBody": "Kood kaob ja saad tagasi {{paws}}.",
-    "cancelled": "Kood tühistatud, {{paws}} on tagasi.",
-    "allCodes": "Kõik minu koodid"
-  },
-  "legal": {
-    "title": "Privaatsus ja tingimused",
-    "subtitle": "Mida me sinu andmetega teeme ja millised on Käpa reeglid.",
-    "privacy": "Privaatsuspoliitika",
-    "terms": "Kasutustingimused",
-    "version": "Versioon {{version}}",
-    "openHint": "Avab dokumendi",
-    "yourData": "Sinu andmed",
-    "export": "Laadi minu andmed alla",
-    "exportSub": "Kõik, mida Käpp sinu kohta hoiab, JSON-kujul",
-    "exportShareTitle": "Minu Käpa andmed",
-    "deleteHint": "Konto kustutamise leiad Seadetest jaotisest „Konto“.",
-    "consentTitleNew": "Enne alustamist",
-    "consentTitleUpdated": "Tingimused on uuenenud",
-    "consentBodyNew": "Käpa kasutamiseks loe läbi kasutustingimused ja privaatsuspoliitika ning nõustu nendega. Käppa võib kasutada alates 13. eluaastast.",
-    "consentBodyUpdated": "Uuendasime kasutustingimusi või privaatsuspoliitikat. Palun loe need läbi ja nõustu, et Käppa edasi kasutada.",
-    "accept": "Nõustun",
-    "signOut": "Logi välja",
-    "back": "Tagasi"
-  },
-  "account": {
-    "deleteTitle": "Kustuta konto",
-    "deleteSubtitle": "See on jäädav: kustutatud kontot ega andmeid ei saa taastada.",
-    "whatGoes": "Mis kustutatakse",
-    "items": {
-      "profile": "Sinu profiil, e-post ja sisselogimised",
-      "dogs": "Koerad, nende fotod ja tervisekirjed",
-      "visits": "Kohalolekud, plaanid, hinnangud ja lemmikpargid",
-      "community": "Sõbrad, kutsed, blokeeringud ja teavitused",
-      "explore": "Kohasoovitused, meeldimised ja salvestused",
-      "services": "Broneeringud (tulevased tühistatakse), Käpad ja sooduskoodid",
-      "reports": "Sinu esitatud teated"
-    },
-    "messagesNote": "Sinu saadetud sõnumid jäävad vestluskaaslasele nähtavaks nime „Kustutatud kasutaja“ all, ilma sinu nimeta.",
-    "afterNote": "Saadame kinnituse sinu e-posti aadressile. Fotod kustutatakse failihoidlast mõne minuti jooksul ja varukoopiatest hiljemalt 30 päeva pärast.",
-    "exportFirst": "Soovid andmed enne alles hoida?",
-    "passwordLabel": "Parool",
-    "passwordPlaceholder": "Kinnita oma parooliga",
-    "reauthTitle": "Logi uuesti sisse",
-    "reauthBody": "Turvalisuse huvides logi Apple’i või Google’iga uuesti sisse. Seejärel saad konto 10 minuti jooksul kustutada.",
-    "reauthDone": "Sisse logitud. Võid nüüd konto kustutada.",
-    "reauthUnavailable": "Logi välja ja uuesti sisse, seejärel ava see vaade 10 minuti jooksul uuesti.",
-    "submit": "Kustuta konto jäädavalt",
-    "confirmTitle": "Kustutada konto jäädavalt?",
-    "confirmBody": "Kõik sinu andmed kustutatakse kohe. Seda ei saa tagasi võtta.",
-    "confirmAction": "Kustuta",
-    "deletedNotice": "Sinu konto on kustutatud. Aitäh, et olid Käpaga!"
-  },
-  "verifyEmail": {
-    "title": "Kinnita oma e-post",
-    "body": "Saatsime kinnituslingi aadressile {{email}}.",
-    "resend": "Saada uuesti",
-    "sent": "Saadetud! Vaata postkasti, vajadusel ka rämpsposti kausta."
+  "addService": {
+    "title": "Lisa teenus",
+    "subtitle": "Kas sinu lemmikut pole nimekirjas? Lisa see ise.",
+    "name": "Nimi",
+    "nameHint": "nt Karvasõbra hoolitsus",
+    "kind": "Mis teenus see on?",
+    "district": "Piirkond või aadress",
+    "districtHint": "nt Kalamaja",
+    "notes": "Märkmed (valikuline)",
+    "notesHint": "Lahtiolekuajad, telefon, mis meeldis",
+    "note": "Broneerida saab ainult Käpa partnerite juures. Sinu lisatud teenus jääb nimekirja, et see oleks alati käepärast.",
+    "save": "Lisa teenus",
+    "done": "Teenus lisatud"
   }
 }

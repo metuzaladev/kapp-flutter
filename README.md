@@ -1,33 +1,39 @@
 # Käpp (Flutter)
 
-Flutter port of the Käpp dog park app (TalTech ICD0018). The React Native original and the API live in
-[ICD0018-kapp](https://github.com/metuzaladev/ICD0018-kapp); this app talks to the same API.
+Koerapargi ja koerahoolduse äpp (TalTech ICD0018). Rakendus teostab Figma faili
+„Käpp — Dog Park App · Design System & Screens“ kõik vaated ning töötab näidisandmetega:
+serverit ei ole vaja.
 
-## Run
+* 60 Figma vaadet, igaüks oma failis kaustas `lib/screens/`
+* kolm keelt: eesti, inglise, vene (seadetes saab vahetada)
+* hele ja tume välimus
+* päris kaart (OpenStreetMap, rakenduse värvides), pargid, koerad, külastused, sõbrad ja
+  sõbrakutsed, sõnumid, teenused ja broneeringud, käpad ja pood
 
-1. Start the API from ICD0018-kapp: `npm run db:up && npm run db:migrate && npm run db:seed && npm run dev:api`.
-2. `flutter pub get`
-3. `flutter run` (iOS simulator uses `http://localhost:3000`; on a phone: `--dart-define=API_URL=http://<computer-ip>:3000`).
-   Social sign-in: `--dart-define=AUTH_APPLE=true` / `AUTH_GOOGLE=true` when the API has credentials.
+## Käivitamine
 
-## Structure
+```
+flutter pub get
+flutter run
+```
 
-- `lib/core` — API client, Better Auth client (session cookie in the Keychain), a small TanStack-Query-style
-  cache (`core/query`), i18n (same JSON tables as the RN app), theme tokens, formatting, pure logic.
-- `lib/hooks` — data hooks (flutter_hooks), one per RN hook file.
-- `lib/components`, `lib/screens` — Figma components and all screens of the RN app.
-- `assets/i18n`, `assets/data` — translations and legal texts exported from `packages/shared`.
+Kaardi taust vajab internetti, ülejäänud rakendus töötab ka ilma.
 
-## Tests
+## Kontroll
 
-- `flutter test` — unit tests for the pure logic, formatting and plural rules, the cookie store, the
-  query cache, the stores and the auth redirect (ported from the React Native app's Vitest suite).
-- `flutter test integration_test/app_flow_test.dart -d <simulator>` and `screens_tour_test.dart` —
-  end-to-end walks against a running development API, simulator language English: sign-up, the tabs,
-  a dog with health records, parks and check-in, services and booking, Käpad and the shop, community,
-  language and dark mode. Each `STEP:` line in the output marks a screen worth a screenshot.
+```
+flutter analyze
+flutter test
+```
 
-## Known gaps
+`test/screens_test.dart` avab iga vaate telefoni suuruses aknas kõigis kolmes keeles ja kontrollib,
+et midagi ei jookseks üle serva ega jääks tõlkimata.
 
-- Push notifications are not wired up (the API expects Expo push tokens).
-- Maps use OpenFreeMap vector tiles via flutter_map; zoom levels are MapLibre + 1.
+## Ülesehitus
+
+Lühidalt: `theme/` (Figma värvid, tekstid, vahed), `widgets/` (Figma komponendid), `screens/`
+(vaated), `data/` (mudelid, näidisandmed ja olek), `l10n/` (tõlked ja vormindus), `router.dart`
+(kõik teed). Täpsem selgitus, andmevoog ja Figma vaadete tabel on failis
+[docs/ARHITEKTUUR.md](docs/ARHITEKTUUR.md).
+
+Värvide muutmiseks piisab failist `lib/theme/colors.dart`.
