@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
@@ -33,7 +34,7 @@ class _ShopScreenState extends State<ShopScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     // Only Käpp partners give a discount, not the services the user added.
     final services = app.services.where((s) => !s.addedByUser && (_kind == null || s.kind == _kind));
     return KappScreen(

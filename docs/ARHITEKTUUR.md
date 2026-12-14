@@ -24,7 +24,6 @@ lib/
 │   ├── models.dart          andmeklassid (Park, Dog, Visit, Booking …)
 │   ├── demo_data.dart       näidisandmed Figma järgi
 │   ├── app_state.dart       kogu rakenduse olek + meetodid (ChangeNotifier)
-│   ├── app_scope.dart       teeb oleku kättesaadavaks igale vaatele
 │   └── connection.dart      internetiühenduse kontroll
 ├── widgets/                 Figma komponendid Flutteri vidinatena
 └── screens/                 vaated Figma sektsioonide kaupa
@@ -47,19 +46,21 @@ Reegel: **üks vaade = üks fail**, faili nimi vastab Figma kaadri nimele (vt ta
                                │  meetodid: checkIn(), toggleFavorite(), book() …
                                │  iga meetodi lõpus notifyListeners()
                                ▼
-                           AppScope (InheritedNotifier)
+             ChangeNotifierProvider<AppState> (pakett provider, app.dart)
                                │
               ┌────────────────┼────────────────┐
               ▼                ▼                ▼
          HomeScreen        MapScreen        ProfileScreen …
-   AppScope.of(context)  → loeb andmeid ja ehitab end uuesti, kui olek muutub
-   AppScope.read(context) → kutsub nupuvajutusel meetodit (ei telli muutusi)
+   context.watch<AppState>() → loeb andmeid ja ehitab end uuesti, kui olek muutub
+   context.read<AppState>()  → kutsub nupuvajutusel meetodit (ei telli muutusi)
 ```
 
 * **Miks üks klass?** Rakendus on väike ja ilma serverita. Üks `AppState` on kõige lihtsam
   seletada ja testida (`test/app_state_test.dart` testib seda ilma ühegi vidinata).
-* **Miks `InheritedNotifier`, mitte provider/riverpod?** See on Flutteri sisseehitatud
-  mehhanism (sama, millele provider tugineb). Lisapaketti pole vaja, `app_scope.dart` on 15 rida.
+* **Miks provider?** See on Flutteri meeskonna soovitatud lihtsaim olekuhaldus ja kursus nõuab
+  pubspec'is deklareeritud paketti. `ChangeNotifierProvider.value` failis `app.dart` annab ühe
+  `AppState`'i kõigile vaadetele; `watch` tellib muutused, `read` mitte (nupuvajutustes, et vaade
+  ei ehitaks end asjata uuesti).
 * Vaate enda ajutine olek (näiteks valitud filter või tekstiväli) on `StatefulWidget`'i sees,
   sest see ei puuduta teisi vaateid.
 

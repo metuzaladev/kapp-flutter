@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -49,7 +50,7 @@ class _PlanVisitScreenState extends State<PlanVisitScreen> {
   }
 
   Future<void> _pickPark() async {
-    final parks = AppScope.read(context).parks;
+    final parks = context.read<AppState>().parks;
     final chosen = await showKappSheet<String>(
       context,
       (sheetContext) => SafeArea(
@@ -89,14 +90,14 @@ class _PlanVisitScreenState extends State<PlanVisitScreen> {
   }
 
   void _save() {
-    final app = AppScope.read(context);
+    final app = context.read<AppState>();
     app.planVisit(parkId: _parkId, dogId: app.myDog.id, start: _start, message: _message.text.trim());
     context.pushReplacement(Routes.visitPlanned);
   }
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final dog = app.myDog;
     final f = context.format;
     final now = DateTime.now();

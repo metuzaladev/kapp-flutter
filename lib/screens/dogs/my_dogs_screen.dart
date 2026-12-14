@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/describe.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -15,7 +16,7 @@ class MyDogsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dogs = AppScope.of(context).myDogs;
+    final dogs = context.watch<AppState>().myDogs;
     return KappScreen(
       title: context.t('myDogs.title'),
       subtitle: context.t('myDogs.subtitle'),

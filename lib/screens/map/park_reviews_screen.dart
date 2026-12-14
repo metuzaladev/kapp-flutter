@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
@@ -22,7 +23,7 @@ class ParkReviewsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final park = app.park(parkId);
     return KappScreen(
       title: context.t('reviews.title'),
@@ -54,7 +55,7 @@ class _ReviewRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dog = AppScope.of(context).dogByName(review.dogName);
+    final dog = context.watch<AppState>().dogByName(review.dogName);
     return ListRow(
       photo: dog?.photo,
       title:

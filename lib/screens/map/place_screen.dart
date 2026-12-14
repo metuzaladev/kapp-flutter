@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
@@ -48,7 +49,7 @@ class _PlaceScreenState extends State<PlaceScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final place = app.place(widget.placeId);
     final service = app.services.where((s) => s.id == place.id).firstOrNull;
     final screenHeight = MediaQuery.sizeOf(context).height;
@@ -105,7 +106,7 @@ class _PlaceScreenState extends State<PlaceScreen> {
   }
 
   List<Widget> _serviceContent(BuildContext context, Service service) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final slots = _slots;
     String slotLabel(DateTime t) =>
         context.t(t.day == DateTime.now().day ? 'place.todayAt' : 'place.tomorrowAt', {'time': context.format.time(t)});
@@ -143,7 +144,7 @@ class _PlaceScreenState extends State<PlaceScreen> {
   }
 
   List<Widget> _placeContent(BuildContext context, Place place) {
-    final post = AppScope.of(context).feed.where((p) => p.placeId == place.id).firstOrNull;
+    final post = context.watch<AppState>().feed.where((p) => p.placeId == place.id).firstOrNull;
     return [
       if (post != null) InfoCard(title: context.t('place.communitySays'), body: post.text),
       KappButton(label: context.t('place.openCommunity'), onPressed: () => context.push(Routes.community)),

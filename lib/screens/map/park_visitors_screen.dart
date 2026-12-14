@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/describe.dart';
 import '../../l10n/translations.dart';
@@ -41,7 +42,7 @@ class _ParkVisitorsScreenState extends State<ParkVisitorsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final park = app.park(widget.parkId);
     final visitors = app.visitorsOf(park.id);
     return KappScreen(

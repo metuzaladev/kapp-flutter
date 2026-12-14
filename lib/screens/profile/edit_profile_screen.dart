@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../theme/text_styles.dart';
 import '../../widgets/buttons.dart';
@@ -38,7 +39,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_filled) return;
-    final profile = AppScope.read(context).profile;
+    final profile = context.read<AppState>().profile;
     _name.text = profile.name;
     _email.text = profile.email;
     _region.text = profile.region;
@@ -57,7 +58,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   void _save() {
     if (_name.text.trim().isEmpty) return showDone(context, 'editProfile.nameNeeded');
-    final app = AppScope.read(context);
+    final app = context.read<AppState>();
     app.updateProfile(
       app.profile.copyWith(
         name: _name.text.trim(),

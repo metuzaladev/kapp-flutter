@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
 import '../../theme/colors.dart';
@@ -47,7 +48,7 @@ class _HelpScreenState extends State<HelpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final topics = [
       (icon: KappIcons.sparkles, key: 'demo', onTap: () => context.push(Routes.demoGuide)),
       (icon: KappIcons.pawPrint, key: 'paws', onTap: () => context.push(Routes.earn)),

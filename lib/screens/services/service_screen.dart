@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
@@ -22,7 +23,7 @@ class ServiceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final service = AppScope.of(context).service(serviceId);
+    final service = context.watch<AppState>().service(serviceId);
     return KappScreen(
       title: service.name,
       subtitle: '${context.t('services.kind.${service.kind.name}')} · ${service.district}',
@@ -66,7 +67,7 @@ class ServiceScreen extends StatelessWidget {
         style: ButtonStyleKind.secondary,
         icon: KappIcons.trash,
         onPressed: () {
-          AppScope.read(context).removeService(service.id);
+          context.read<AppState>().removeService(service.id);
           showDone(context, 'service.removed');
           context.pop();
         },

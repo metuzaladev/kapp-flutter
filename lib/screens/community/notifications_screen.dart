@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
 import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/describe.dart';
@@ -40,7 +40,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     return KappScreen(
       showBack: false,
       title: context.t('notifications.title'),
@@ -82,7 +82,7 @@ class _NotificationRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final n = notification;
     final person = n.personId == null ? null : app.person(n.personId!);
     final park = n.parkId == null ? null : app.park(n.parkId!);

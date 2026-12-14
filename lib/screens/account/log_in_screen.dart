@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
 import '../../theme/colors.dart';
@@ -36,13 +37,13 @@ class _LogInScreenState extends State<LogInScreen> {
   void _logIn() {
     final error = validateCredentials(_email.text, _password.text);
     if (error != null) return showDone(context, error);
-    AppScope.read(context).signIn();
+    context.read<AppState>().signIn();
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final park = app.nearestPark;
     return KappScreen(
       title: context.t('logIn.title'),
@@ -80,7 +81,7 @@ class _LogInScreenState extends State<LogInScreen> {
           label: context.t('logIn.withApple'),
           icon: KappIcons.apple,
           style: ButtonStyleKind.apple,
-          onPressed: () => AppScope.read(context).signIn(),
+          onPressed: () => context.read<AppState>().signIn(),
         ),
         OrDivider(context.t('auth.orWithEmail')),
         KappTextField(

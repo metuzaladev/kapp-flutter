@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../data/app_scope.dart';
+import '../data/app_state.dart';
 import '../data/models.dart';
 import '../l10n/format.dart';
 import '../l10n/translations.dart';
@@ -25,7 +26,7 @@ class ParkCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final favorite = app.isFavorite(park.id);
     final visitors = app.visitorsOf(park.id);
     return KappCard(
@@ -47,7 +48,7 @@ class ParkCard extends StatelessWidget {
                     button: true,
                     label: context.t(favorite ? 'park.removeFavorite' : 'park.addFavorite'),
                     child: GestureDetector(
-                      onTap: () => AppScope.read(context).toggleFavorite(park.id),
+                      onTap: () => context.read<AppState>().toggleFavorite(park.id),
                       child: Container(
                         width: 34,
                         height: 34,
@@ -95,7 +96,7 @@ class ParkCard extends StatelessWidget {
 
 /// "1,2 km · 6 koera praegu" or "8,2 km · praegu vaikne".
 String parkDistanceAndDogs(BuildContext context, Park park) {
-  final dogs = AppScope.of(context).visitorsOf(park.id).length;
+  final dogs = context.watch<AppState>().visitorsOf(park.id).length;
   final activity = dogs == 0 ? context.t('park.quietNow') : context.plural('park.dogsNow', dogs);
   return '${context.format.km(park.distanceKm)} · $activity';
 }
@@ -175,7 +176,7 @@ class NearestParkCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final dogs = AppScope.of(context).visitorsOf(park.id).length;
+    final dogs = context.watch<AppState>().visitorsOf(park.id).length;
     return KappCard(
       onTap: onOpen,
       shadow: true,

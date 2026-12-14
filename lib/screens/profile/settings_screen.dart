@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
 import '../../theme/colors.dart';
@@ -21,7 +22,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final currentLanguage = _languages[context.languageCode]!;
     return KappScreen(
       title: context.t('settings.title'),
@@ -101,7 +102,7 @@ class SettingsScreen extends StatelessWidget {
           icon: KappIcons.user,
           title: context.t('settings.logOut'),
           subtitle: context.t('settings.logOutBody'),
-          onTap: () => AppScope.read(context).signOut(),
+          onTap: () => context.read<AppState>().signOut(),
         ),
         ListRow(
           icon: KappIcons.triangleAlert,

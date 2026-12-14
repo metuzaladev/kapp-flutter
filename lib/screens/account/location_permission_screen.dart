@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
 import '../../widgets/buttons.dart';
@@ -17,7 +18,7 @@ class LocationPermissionScreen extends StatelessWidget {
   const LocationPermissionScreen({super.key});
 
   void _choose(BuildContext context, {required bool allow}) {
-    AppScope.read(context).allowLocation(allow);
+    context.read<AppState>().allowLocation(allow);
     context.go(allow ? Routes.home : Routes.locationSettings);
   }
 

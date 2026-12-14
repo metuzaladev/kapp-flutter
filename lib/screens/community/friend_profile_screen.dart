@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/describe.dart';
 import '../../l10n/translations.dart';
@@ -27,7 +28,7 @@ class FriendProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final person = app.person(personId);
     final dog = app.dog(person.dogId);
     final friendship = app.friendshipWith(person.id);
@@ -56,7 +57,7 @@ class FriendProfileScreen extends StatelessWidget {
   }
 
   List<Widget> _actions(BuildContext context, Person person, Friendship friendship) {
-    final app = AppScope.read(context);
+    final app = context.read<AppState>();
     return switch (friendship) {
       Friendship.friends => [
         KappButton(

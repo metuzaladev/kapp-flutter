@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../widgets/buttons.dart';
 import '../../widgets/cards.dart';
@@ -43,7 +44,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final park = AppScope.of(context).park(widget.parkId);
+    final park = context.watch<AppState>().park(widget.parkId);
     return KappScreen(
       title: context.t('report.title'),
       subtitle: park.name,

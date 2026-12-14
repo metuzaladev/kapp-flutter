@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../theme/colors.dart';
 import '../../theme/spacing.dart';
@@ -33,7 +34,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
 
   void _delete() {
     if (_password.text.length < 8) return showDone(context, 'deleteAccount.passwordNeeded');
-    AppScope.read(context).deleteAccount();
+    context.read<AppState>().deleteAccount();
   }
 
   @override

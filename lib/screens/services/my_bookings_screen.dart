@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -24,7 +25,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final bookings = _showPast ? app.pastBookings : app.upcomingBookings;
     final f = context.format;
     return KappScreen(

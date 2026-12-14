@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/describe.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
@@ -24,7 +25,7 @@ class _InboxScreenState extends State<InboxScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final conversations = app.conversations.where(
       (c) => app.person(c.personId).name.toLowerCase().contains(_query.toLowerCase()),
     );

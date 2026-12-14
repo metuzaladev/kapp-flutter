@@ -9,7 +9,7 @@ import 'models.dart';
 /// (for example [toggleFavorite] or [checkIn]). Every method ends with
 /// [notifyListeners], so all screens that show the changed data rebuild themselves.
 ///
-/// Screens get the state with `AppScope.of(context)` (see app_scope.dart).
+/// Screens get the state with `context.watch<AppState>()` (provided in app.dart).
 class AppState extends ChangeNotifier {
   AppState({DateTime? now}) : this._fromDemo(DemoData(now ?? DateTime.now()));
 

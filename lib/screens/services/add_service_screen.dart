@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/translations.dart';
 import '../../theme/colors.dart';
@@ -39,7 +40,7 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
   bool get _canSave => _name.text.trim().isNotEmpty && _district.text.trim().isNotEmpty;
 
   void _save() {
-    AppScope.read(context).addService(
+    context.read<AppState>().addService(
       name: _name.text.trim(),
       kind: _kind,
       district: _district.text.trim(),

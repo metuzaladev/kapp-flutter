@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
 import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/describe.dart';
@@ -37,7 +37,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final requests = app.friendRequests.where((p) => _matches(app, p)).toList();
     final friends = app.friends.where((p) => _matches(app, p));
     final others = app.otherPeople.where((p) => _matches(app, p)).toList();
@@ -99,7 +99,7 @@ class _PersonRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final sent = app.friendshipWith(person.id) == Friendship.requestSent;
     return ListRow(
       photo: person.avatar,
@@ -122,7 +122,7 @@ class _PersonRow extends StatelessWidget {
 
 /// "Täna Politseiaia pargis kell 17.00", "Viimati Karjamaa pargis · eile" …
 String friendActivity(BuildContext context, Person person) {
-  final app = AppScope.of(context);
+  final app = context.watch<AppState>();
   final park = person.activityParkId == null ? null : app.park(person.activityParkId!);
   final now = DateTime.now();
   return switch (person.activity) {

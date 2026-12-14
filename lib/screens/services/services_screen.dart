@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/demo_data.dart';
 import '../../data/models.dart';
 import '../../l10n/format.dart';
@@ -37,7 +38,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final services = app.services.where((s) => _kind == null || s.kind == _kind);
     return KappScreen(
       title: context.t('services.title'),

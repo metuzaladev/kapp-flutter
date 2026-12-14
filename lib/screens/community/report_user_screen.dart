@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/describe.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -42,14 +43,14 @@ class _ReportUserScreenState extends State<ReportUserScreen> {
   }
 
   void _block() {
-    AppScope.read(context).block(widget.personId);
+    context.read<AppState>().block(widget.personId);
     showDone(context, 'safety.blocked');
     context.go(Routes.friends);
   }
 
   @override
   Widget build(BuildContext context) {
-    final person = AppScope.of(context).person(widget.personId);
+    final person = context.watch<AppState>().person(widget.personId);
     return KappScreen(
       title: context.t('safety.title'),
       subtitle: context.t('safety.subtitle'),

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/translations.dart';
 import '../../widgets/buttons.dart';
@@ -34,7 +35,7 @@ class _AddVaccinationScreenState extends State<AddVaccinationScreen> {
 
   void _save() {
     if (_name.text.trim().isEmpty) return showDone(context, 'vaccination.nameNeeded');
-    AppScope.read(context).addVaccination(
+    context.read<AppState>().addVaccination(
       Vaccination(name: _name.text.trim(), date: _date, nextDue: _nextDue, hasDocument: _document, remind: _remind),
     );
     showDone(context, 'common.saved');
@@ -43,7 +44,7 @@ class _AddVaccinationScreenState extends State<AddVaccinationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final dog = AppScope.of(context).dog(widget.dogId);
+    final dog = context.watch<AppState>().dog(widget.dogId);
     return KappScreen(
       title: context.t('vaccination.title'),
       subtitle: context.t('health.privateFor', {'dog': dog.name}),

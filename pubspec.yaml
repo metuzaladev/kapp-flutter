@@ -20,6 +20,7 @@ dependencies:
   go_router: ^18.1.0
   # Number and date formatting per language.
   intl: ^0.20.3
+  provider: ^6.1.6
 
 dev_dependencies:
   flutter_test:

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/translations.dart';
 import '../../widgets/buttons.dart';
@@ -36,7 +37,7 @@ class _VetVisitScreenState extends State<VetVisitScreen> {
 
   void _save() {
     if (_title.text.trim().isEmpty) return showDone(context, 'vetVisit.titleNeeded');
-    AppScope.read(context).addVetVisit(
+    context.read<AppState>().addVetVisit(
       VetVisit(title: _title.text.trim(), date: _date, clinic: _clinic.text.trim(), notes: _notes.text.trim()),
     );
     showDone(context, 'common.saved');
@@ -45,7 +46,7 @@ class _VetVisitScreenState extends State<VetVisitScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final dog = AppScope.of(context).dog(widget.dogId);
+    final dog = context.watch<AppState>().dog(widget.dogId);
     return KappScreen(
       title: context.t('vetVisit.title'),
       subtitle: context.t('health.privateFor', {'dog': dog.name}),

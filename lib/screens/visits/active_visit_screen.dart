@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -15,7 +16,7 @@ class ActiveVisitScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final visit = app.activeVisit;
     if (visit == null) {
       // The visit has ended (for example on another screen): offer the way home.
@@ -45,7 +46,7 @@ class ActiveVisitScreen extends StatelessWidget {
           label: context.t('activeVisit.end'),
           style: ButtonStyleKind.secondary,
           onPressed: () {
-            AppScope.read(context).endVisit();
+            context.read<AppState>().endVisit();
             context.pushReplacement(Routes.addReview(park.id));
           },
         ),

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../widgets/buttons.dart';
 import '../../widgets/cards.dart';
@@ -13,7 +14,7 @@ class NotificationSettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     return KappScreen(
       title: context.t('notificationSettings.title'),
       subtitle: context.t('notificationSettings.subtitle'),

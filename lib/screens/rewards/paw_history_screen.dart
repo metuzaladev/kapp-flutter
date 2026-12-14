@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../theme/colors.dart';
 import '../../theme/spacing.dart';
@@ -16,7 +17,7 @@ class PawHistoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final history = app.pawHistory;
     final earned = history.where((e) => e.amount > 0).fold(0, (sum, e) => sum + e.amount);
     final spent = history.where((e) => e.amount < 0).fold(0, (sum, e) => sum - e.amount);

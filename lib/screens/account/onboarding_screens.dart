@@ -2,8 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/demo_data.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
@@ -94,7 +95,7 @@ class _PhotoCollage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final mari = app.person('mari');
     final park = app.nearestPark;
     final today = DateTime.now();

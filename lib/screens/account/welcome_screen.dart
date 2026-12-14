@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/demo_data.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -78,7 +79,7 @@ class WelcomeScreen extends StatelessWidget {
                     label: context.t('auth.continueWithApple'),
                     icon: KappIcons.apple,
                     style: ButtonStyleKind.apple,
-                    onPressed: () => AppScope.read(context).signIn(),
+                    onPressed: () => context.read<AppState>().signIn(),
                   ),
                   KappLink(
                     label: context.t('welcome.haveAccount'),
@@ -92,7 +93,7 @@ class WelcomeScreen extends StatelessWidget {
                     style: ButtonStyleKind.secondary,
                     small: true,
                     onPressed: () {
-                      AppScope.read(context).signIn();
+                      context.read<AppState>().signIn();
                       context.go(Routes.demoGuide);
                     },
                   ),
@@ -134,7 +135,7 @@ class _LiveParkCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final park = app.nearestPark;
     final dogs = app.visitorsOf(park.id);
     return KappCard(

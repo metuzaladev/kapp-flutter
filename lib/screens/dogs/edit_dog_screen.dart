@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/demo_data.dart';
 import '../../data/models.dart';
 import '../../l10n/describe.dart';
@@ -37,7 +38,7 @@ class _EditDogScreenState extends State<EditDogScreen> {
     super.didChangeDependencies();
     if (_isNew || _dog != null) return;
     // Fill the form once with the current data.
-    final dog = AppScope.read(context).dog(widget.dogId);
+    final dog = context.read<AppState>().dog(widget.dogId);
     _dog = dog;
     _name.text = dog.name;
     _breed.text = breedName(context, dog);
@@ -82,7 +83,7 @@ class _EditDogScreenState extends State<EditDogScreen> {
             weightKg: weight,
             bio: _bio.text.trim(),
           );
-    AppScope.read(context).saveDog(dog);
+    context.read<AppState>().saveDog(dog);
     showDone(context, 'editDog.saved');
     context.pop();
   }

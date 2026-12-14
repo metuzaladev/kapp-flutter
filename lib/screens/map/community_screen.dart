@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -29,13 +30,13 @@ class _CommunityScreenState extends State<CommunityScreen> {
 
   bool _matches(FeedPost post) {
     if (_filter == null) return true;
-    final category = AppScope.of(context).place(post.placeId).category;
+    final category = context.watch<AppState>().place(post.placeId).category;
     return category == _filter || (_filter == PlaceCategory.park && category == PlaceCategory.trail);
   }
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final posts = app.feed.where(_matches).toList();
     return Stack(
       children: [

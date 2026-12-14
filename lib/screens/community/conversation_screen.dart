@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/describe.dart';
 import '../../l10n/format.dart';
@@ -39,13 +40,13 @@ class _ConversationScreenState extends State<ConversationScreen> {
   void _send() {
     final text = _text.text.trim();
     if (text.isEmpty) return;
-    AppScope.read(context).sendMessage(widget.personId, text);
+    context.read<AppState>().sendMessage(widget.personId, text);
     _text.clear();
   }
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final person = app.person(widget.personId);
     final conversation = app.conversationWith(person.id);
     final planPark = conversation.sharedPlanParkId;

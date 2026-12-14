@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
 import '../../theme/text_styles.dart';
@@ -30,7 +31,7 @@ class _LocationSettingsScreenState extends State<LocationSettingsScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_filled) return;
-    final app = AppScope.read(context);
+    final app = context.read<AppState>();
     _useLocation = app.useMyLocation;
     _radius = app.searchRadiusKm;
     _region.text = app.preferredRegion;
@@ -44,7 +45,7 @@ class _LocationSettingsScreenState extends State<LocationSettingsScreen> {
   }
 
   void _save() {
-    AppScope.read(context).setLocationPrefs(
+    context.read<AppState>().setLocationPrefs(
       useLocation: _useLocation,
       region: _region.text.trim().isEmpty ? 'Tallinn' : _region.text.trim(),
       radiusKm: _radius,

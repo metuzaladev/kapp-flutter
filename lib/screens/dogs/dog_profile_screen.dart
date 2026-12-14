@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/describe.dart';
 import '../../l10n/translations.dart';
@@ -33,7 +34,7 @@ class DogProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final dog = AppScope.of(context).dog(dogId);
+    final dog = context.watch<AppState>().dog(dogId);
     return KappScreen(
       title: dog.name,
       subtitle: [breedName(context, dog), context.t('dogs.sex.${dog.sex.name}'), dogAge(context, dog)].join(' · '),

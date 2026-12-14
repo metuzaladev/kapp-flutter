@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
 import '../../theme/colors.dart';
@@ -43,14 +44,14 @@ class ConsentScreen extends StatelessWidget {
           KappButton(
             label: context.t('legal.agree'),
             onPressed: () {
-              AppScope.read(context).acceptTerms();
+              context.read<AppState>().acceptTerms();
               context.go(Routes.locationPermission);
             },
           ),
           KappLink(
             label: context.t('settings.logOut'),
             center: true,
-            onPressed: () => AppScope.read(context).signOut(),
+            onPressed: () => context.read<AppState>().signOut(),
           ),
         ],
       ),

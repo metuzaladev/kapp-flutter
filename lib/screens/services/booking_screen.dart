@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -61,7 +62,7 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   void _confirm() {
-    final app = AppScope.read(context);
+    final app = context.read<AppState>();
     final service = app.service(widget.serviceId);
     final booking = app.book(
       serviceId: service.id,
@@ -74,7 +75,7 @@ class _BookingScreenState extends State<BookingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final service = app.service(widget.serviceId);
     final offer = service.offers[_offer % service.offers.length];
     final dog = app.myDog;

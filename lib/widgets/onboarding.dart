@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:provider/provider.dart';
 
-import '../data/app_scope.dart';
+import '../data/app_state.dart';
 import '../data/demo_data.dart';
 import '../l10n/translations.dart';
 import '../theme/colors.dart';
@@ -78,7 +79,7 @@ class DogMapPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final parks = app.parks.where((p) => p.dogsNow > 0).toList();
     return ClipRRect(
       borderRadius: KappRadius.card,

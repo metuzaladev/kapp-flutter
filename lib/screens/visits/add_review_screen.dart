@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -35,14 +36,14 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
   }
 
   void _save() {
-    AppScope.read(context).rateVisit(parkId: widget.parkId, rating: _rating, text: _share ? _text.text : '');
+    context.read<AppState>().rateVisit(parkId: widget.parkId, rating: _rating, text: _share ? _text.text : '');
     showDone(context, 'review.saved');
     context.go(Routes.park(widget.parkId));
   }
 
   @override
   Widget build(BuildContext context) {
-    final park = AppScope.of(context).park(widget.parkId);
+    final park = context.watch<AppState>().park(widget.parkId);
     return KappScreen(
       title: context.t('review.title'),
       subtitle: park.name,

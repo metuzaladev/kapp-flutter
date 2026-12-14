@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../data/app_scope.dart';
+import '../data/app_state.dart';
 import '../data/models.dart';
 import '../l10n/describe.dart';
 import '../l10n/format.dart';
@@ -43,7 +44,7 @@ class _FeedPostCardState extends State<FeedPostCard> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final post = widget.post;
     final author = app.person(post.personId);
     final place = app.place(post.placeId);

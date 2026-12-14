@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
@@ -17,7 +18,7 @@ class FavoriteParksScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final parks = app.favoriteParks;
     return KappScreen(
       title: context.t('favorites.title'),
@@ -33,7 +34,7 @@ class FavoriteParksScreen extends StatelessWidget {
 
   /// "6 koera praegu · järgmine plaan täna" when a visit is planned there today, otherwise the distance.
   String _caption(BuildContext context, Park park) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final dogs = app.visitorsOf(park.id).length;
     final plannedToday = app.nextPlannedVisit?.parkId == park.id;
     return [

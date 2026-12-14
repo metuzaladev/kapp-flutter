@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
 import '../../theme/colors.dart';
@@ -37,13 +38,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
   void _createAccount() {
     final error = validateCredentials(_email.text, _password.text);
     if (error != null) return showDone(context, error);
-    AppScope.read(context).signUp(name: _name.text.trim(), email: _email.text.trim());
+    context.read<AppState>().signUp(name: _name.text.trim(), email: _email.text.trim());
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     return KappScreen(
       title: context.t('signUp.title'),
       subtitle: context.t('signUp.subtitle'),
@@ -65,7 +66,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           label: context.t('auth.continueWithApple'),
           icon: KappIcons.apple,
           style: ButtonStyleKind.apple,
-          onPressed: () => AppScope.read(context).signUp(name: '', email: ''),
+          onPressed: () => context.read<AppState>().signUp(name: '', email: ''),
         ),
         OrDivider(context.t('auth.orWithEmail')),
         KappTextField(label: context.t('signUp.name'), hint: context.t('signUp.nameHint'), controller: _name),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import 'data/app_scope.dart';
 import 'data/app_state.dart';
 import 'l10n/translations.dart';
 import 'router.dart';
@@ -33,8 +33,12 @@ class _KappAppState extends State<KappApp> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScope(
-      state: _state,
+    // ChangeNotifierProvider (package provider) makes the one AppState available to every
+    // screen. Screens read it with context.watch<AppState>() (rebuilds on change) or
+    // context.read<AppState>() (button handlers that only call a method).
+    // `.value` is used because the state is created and disposed by this widget.
+    return ChangeNotifierProvider<AppState>.value(
+      value: _state,
       // ListenableBuilder rebuilds MaterialApp when the language or appearance changes.
       child: ListenableBuilder(
         listenable: _state,

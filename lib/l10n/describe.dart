@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
 
-import '../data/app_scope.dart';
+import '../data/app_state.dart';
 import '../data/models.dart';
 import 'translations.dart';
 
@@ -32,6 +33,6 @@ String dogSummary(BuildContext context, Dog dog, {bool withWeight = false}) {
 
 /// "Mari ja Luna" — a person together with their dog.
 String personAndDog(BuildContext context, Person person) {
-  final dog = AppScope.of(context).dog(person.dogId);
+  final dog = context.watch<AppState>().dog(person.dogId);
   return context.t('common.ownerAndDog', {'owner': person.name, 'dog': dog.name});
 }

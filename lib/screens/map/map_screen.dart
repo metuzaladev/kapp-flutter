@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/connection.dart';
 import '../../data/demo_data.dart';
 import '../../data/models.dart';
@@ -61,7 +62,7 @@ class _MapScreenState extends State<MapScreen> {
       (_category == PlaceCategory.park && category == PlaceCategory.trail);
 
   List<Marker> _markers(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     return [
       if (_shows(PlaceCategory.park))
         for (final park in app.parks)
@@ -101,7 +102,7 @@ class _MapScreenState extends State<MapScreen> {
   /// the map that the search bar, the chips and the buttons at the bottom leave free.
   /// The right side leaves room for the pin labels.
   CameraFit _startView(BuildContext context) {
-    final app = AppScope.read(context);
+    final app = context.read<AppState>();
     final insets = MediaQuery.paddingOf(context);
     return CameraFit.coordinates(
       coordinates: [
@@ -118,7 +119,7 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final nearest = app.nearestPark;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     return Scaffold(

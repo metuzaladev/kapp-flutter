@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../l10n/format.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -18,7 +19,7 @@ class VisitPlannedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final visit = app.nextPlannedVisit;
     final friends = app.friends.map((p) => app.dog(p.dogId).name).toList();
     return KappScreen(

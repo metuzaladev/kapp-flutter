@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../data/app_scope.dart';
+import '../../data/app_state.dart';
 import '../../data/models.dart';
 import '../../l10n/translations.dart';
 import '../../router.dart';
@@ -25,7 +26,7 @@ class _ParkListScreenState extends State<ParkListScreen> {
   ParkListMode _mode = ParkListMode.nearby;
 
   List<Park> _parks(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     return switch (_mode) {
       ParkListMode.nearby => app.filteredParks,
       ParkListMode.active => [...app.parks]..sort((a, b) => app.visitorsOf(b.id).length - app.visitorsOf(a.id).length),
@@ -35,7 +36,7 @@ class _ParkListScreenState extends State<ParkListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final app = AppScope.of(context);
+    final app = context.watch<AppState>();
     final parks = _parks(context);
     return KappScreen(
       title: context.t('parkList.title'),
