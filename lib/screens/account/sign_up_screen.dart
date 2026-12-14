@@ -66,7 +66,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
           label: context.t('auth.continueWithApple'),
           icon: KappIcons.apple,
           style: ButtonStyleKind.apple,
-          onPressed: () => context.read<AppState>().signUp(name: '', email: ''),
+          // Sign in with Apple needs a paid Apple developer account; disabled until then.
+          onPressed: null,
         ),
         OrDivider(context.t('auth.orWithEmail')),
         KappTextField(label: context.t('signUp.name'), hint: context.t('signUp.nameHint'), controller: _name),

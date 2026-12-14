@@ -65,7 +65,8 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         KappButton(
           label: context.t('deleteAccount.download'),
           style: ButtonStyleKind.secondary,
-          onPressed: () => showDone(context, 'deleteAccount.downloadReady'),
+          // Data export is not built yet, so the button is shown disabled (honest buttons rule).
+          onPressed: null,
         ),
         KappTextField(
           label: context.t('auth.password'),

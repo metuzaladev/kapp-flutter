@@ -81,7 +81,8 @@ class _LogInScreenState extends State<LogInScreen> {
           label: context.t('logIn.withApple'),
           icon: KappIcons.apple,
           style: ButtonStyleKind.apple,
-          onPressed: () => context.read<AppState>().signIn(),
+          // Sign in with Apple needs a paid Apple developer account; disabled until then.
+          onPressed: null,
         ),
         OrDivider(context.t('auth.orWithEmail')),
         KappTextField(

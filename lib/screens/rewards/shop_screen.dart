@@ -158,11 +158,14 @@ class _ProductCard extends StatelessWidget {
               Positioned(
                 right: 8,
                 top: 8,
+                // There is no shopping cart yet, so the "+" button is shown disabled (dimmed and
+                // not tappable) instead of pretending that something was added.
                 child: Semantics(
                   button: true,
+                  enabled: false,
                   label: context.t('shop.addToCart', {'product': product.name}),
-                  child: GestureDetector(
-                    onTap: () => showDone(context, 'shop.added'),
+                  child: Opacity(
+                    opacity: 0.35,
                     child: Container(
                       width: 32,
                       height: 32,

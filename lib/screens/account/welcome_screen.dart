@@ -79,7 +79,8 @@ class WelcomeScreen extends StatelessWidget {
                     label: context.t('auth.continueWithApple'),
                     icon: KappIcons.apple,
                     style: ButtonStyleKind.apple,
-                    onPressed: () => context.read<AppState>().signIn(),
+                    // Sign in with Apple needs a paid Apple developer account; disabled until then.
+                    onPressed: null,
                   ),
                   KappLink(
                     label: context.t('welcome.haveAccount'),

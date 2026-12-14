@@ -38,6 +38,7 @@ class _ReportUserScreenState extends State<ReportUserScreen> {
 
   void _report() {
     if (_text.text.trim().isEmpty) return showDone(context, 'report.describeFirst');
+    context.read<AppState>().sendReport(kind: 'person', about: widget.personId, text: _text.text);
     showDone(context, 'safety.reported');
     context.pop();
   }

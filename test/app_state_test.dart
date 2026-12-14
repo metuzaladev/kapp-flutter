@@ -161,4 +161,10 @@ void main() {
     app.removeService('kapakoda');
     expect(app.services.length, count);
   });
+
+  test('a report is stored when it is sent', () {
+    app.sendReport(kind: 'parkIssue', about: 'politseiaia', text: '  Broken gate  ');
+    expect(app.sentReports.single.kind, 'parkIssue');
+    expect(app.sentReports.single.text, 'Broken gate');
+  });
 }

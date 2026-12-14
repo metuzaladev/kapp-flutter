@@ -148,7 +148,12 @@ class _PhotoCollage extends StatelessWidget {
                       ],
                     ),
                   ),
-                  KappButton(label: context.t('onboarding.inviteAccept'), onPressed: () {}, expand: false, small: true),
+                  KappButton(
+                    label: context.t('onboarding.inviteAccept'),
+                    onPressed: null, // only an example invite in the intro: disabled, not tappable
+                    expand: false,
+                    small: true,
+                  ),
                 ],
               ),
             ),

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../../data/app_state.dart';
 
 import '../../data/demo_data.dart';
 import '../../data/models.dart';
@@ -42,7 +45,9 @@ class _SuggestPlaceScreenState extends State<SuggestPlaceScreen> {
 
   void _post() {
     if (_name.text.trim().isEmpty) return showDone(context, 'suggest.nameNeeded');
-    // Paws are added only after the community has confirmed the place, so nothing changes yet.
+    // Paws are added only after the community has confirmed the place, so only the
+    // suggestion itself is stored.
+    context.read<AppState>().sendReport(kind: 'place', about: _name.text.trim(), text: _address.text);
     showDone(context, 'suggest.sent');
     context.pop();
   }

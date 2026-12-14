@@ -602,3 +602,16 @@ class Redemption {
   /// Coupons are valid for 30 days.
   DateTime get validUntil => time.add(const Duration(days: 30));
 }
+
+/// One report or suggestion the user has sent (see [AppState.sendReport]).
+class SentReport {
+  const SentReport({required this.kind, required this.about, required this.text, required this.sentAt});
+
+  /// 'parkIssue', 'person', 'place' or 'park'.
+  final String kind;
+
+  /// The park id, person id or the name of the suggested place.
+  final String about;
+  final String text;
+  final DateTime sentAt;
+}

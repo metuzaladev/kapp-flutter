@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../../data/app_state.dart';
 
 import '../../l10n/translations.dart';
 import '../../widgets/buttons.dart';
@@ -32,6 +35,7 @@ class _AddParkScreenState extends State<AddParkScreen> {
 
   void _send() {
     if (_name.text.trim().isEmpty || _address.text.trim().isEmpty) return showDone(context, 'addPark.missing');
+    context.read<AppState>().sendReport(kind: 'park', about: _name.text.trim(), text: _address.text);
     showDone(context, 'addPark.sent');
     context.pop();
   }

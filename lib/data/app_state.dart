@@ -375,6 +375,16 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Everything the user has sent to the Käpp team: problem reports about a park, reports
+  /// about a person, suggested places and new parks. Kept here so that sending really stores
+  /// something; with Firebase these become documents in Firestore.
+  final List<SentReport> sentReports = [];
+
+  void sendReport({required String kind, required String about, required String text}) {
+    sentReports.add(SentReport(kind: kind, about: about, text: text.trim(), sentAt: DateTime.now()));
+    notifyListeners();
+  }
+
   // ---------------------------------------------------------------------------
   // Services, bookings, Käpad and the shop
   // ---------------------------------------------------------------------------

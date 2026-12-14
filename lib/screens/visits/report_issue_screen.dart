@@ -38,6 +38,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
 
   void _send() {
     if (_text.text.trim().isEmpty) return showDone(context, 'report.describeFirst');
+    context.read<AppState>().sendReport(kind: 'parkIssue', about: widget.parkId, text: _text.text);
     showDone(context, 'report.sent');
     context.pop();
   }
