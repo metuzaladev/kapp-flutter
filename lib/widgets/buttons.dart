@@ -64,20 +64,26 @@ class KappButton extends StatelessWidget {
         if (trailingArrow) ...[const SizedBox(width: 12), KappIcon(KappIcons.arrowRight, size: 20, color: foreground)],
       ],
     );
+    // A disabled button of any style is drawn faded, so it is clear that it cannot be used
+    // (the primary style also turns grey above).
     return Semantics(
       button: true,
+      enabled: enabled,
       label: label,
       excludeSemantics: true,
-      child: Material(
-        color: background,
-        shape: const StadiumBorder(),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: onPressed,
-          child: Container(
-            height: small ? 48 : 52,
-            padding: EdgeInsets.symmetric(horizontal: small ? KappSpace.s12 : KappSpace.s16),
-            child: content,
+      child: Opacity(
+        opacity: enabled || style == ButtonStyleKind.primary ? 1 : 0.4,
+        child: Material(
+          color: background,
+          shape: const StadiumBorder(),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onPressed,
+            child: Container(
+              height: small ? 48 : 52,
+              padding: EdgeInsets.symmetric(horizontal: small ? KappSpace.s12 : KappSpace.s16),
+              child: content,
+            ),
           ),
         ),
       ),
